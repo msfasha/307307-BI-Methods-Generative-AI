@@ -16,6 +16,7 @@ REPO_URL = "https://github.com/msfasha/307307-BI-Methods-Generative-AI"
 
 # (slug, folder, title, part)
 MODULES = [
+    ("module-0", "Module 0 - Software Setup", "Software Setup", "Getting started"),
     ("module-1", "Module 1 - What is an AI Agent", "What is an AI Agent", "Agentic AI"),
     ("module-2-1", "Module 2.1 - LLMs and Reasoning", "LLMs and Reasoning", "Agentic AI"),
     ("module-2-2", "Module 2.2 - Accessing LLMs thought APIs", "Accessing LLMs through APIs", "Agentic AI"),

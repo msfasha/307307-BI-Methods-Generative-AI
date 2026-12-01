@@ -11,6 +11,11 @@ A course about Natural Language Processing and Text Mining, Large Language Model
 Everything below downloads from this page, in case the course website is blocked on your network.
 PDFs and ZIPs download when clicked; notebooks open in the browser.
 
+### Getting started
+
+- **Module 0: Software Setup**
+  - [Lecture notes (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-0-notes.pdf)
+
 ### Agentic AI
 
 - **Module 1: What is an AI Agent**
