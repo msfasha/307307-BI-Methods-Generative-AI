@@ -94,6 +94,8 @@ def main():
             for p in (s / "support files").rglob("*"):
                 if p.is_file():
                     nb_bundle.append((p, f"{slug}/support files/{p.relative_to(s / 'support files')}"))
+        if slug == "module-0":
+            add("Installation video", "Watch", "https://1drv.ms/v/c/29f960dd4fcda274/IQDSZ7-4kQHZSZc3gp9wMcFlAcM9r9hyUoKnvTcNPN9QM0g?e=qLiGJr")
         cards[slug] = (title, part, links)
 
     # homepage + per-module pages
@@ -118,7 +120,7 @@ def main():
         num = slug.replace("module-", "").replace("-", ".")
         sections.setdefault(part, []).append(f"- [Module {num} - **{title}**]({slug}/index.qmd)")
     body = ["---", 'title: "307307 BI Methods for Generative AI"',
-            'subtitle: "First semester 2025/2026 (20261) - Agentic AI and AI Governance"', "toc: false", "---", ""]
+            'subtitle: "First semester 2025/2026 (20261) - Agentic AI and AI Governance"', "toc: false", "---", "", "## Start here", "", "- [Set up VS Code, Python, Jupyter and Copilot](module-0/index.qmd) - [Watch the installation video](https://1drv.ms/v/c/29f960dd4fcda274/IQDSZ7-4kQHZSZc3gp9wMcFlAcM9r9hyUoKnvTcNPN9QM0g?e=qLiGJr)", ""]
     for part, items in sections.items():
         body += [f"## {part}", ""] + items + [""]
     body += ["## Downloads", "",
