@@ -23,7 +23,7 @@ An **AI risk assessment** takes those impacts and makes them measurable: how lik
 Different frameworks use different words (ISO/IEC 42001, the EU AI Act for high-risk systems, the NIST AI RMF, and GDPR data protection impact assessments), but they agree on the basics: find harm early, focus on the people affected, match the effort to the level of risk, write things down, and keep reviewing.
 
 ## 2. Eight areas of impact
-A good assessment looks beyond technical performance. The book lists these areas (our scholarship-tool examples in brackets):
+A good assessment looks beyond technical performance. An assessment should cover these areas (our scholarship-tool examples in brackets):
 1. **Individuals and fundamental rights** — unfair treatment, privacy, ability to challenge a decision. *(A transfer student is rejected with no appeal.)*
 2. **Ethics and society** — trust, exclusion, over-reliance on automation.
 3. **Legal and regulatory** — data protection, equal treatment, contracts.
@@ -65,7 +65,7 @@ One situation can involve several types, and reputational risk often amplifies t
 ![Four risk assessment steps: identification, analysis, evaluation, mitigation](img/fig10_1_risk_steps.png)
 *Figure 10.1 — risk assessment steps. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
-- **Identify** what could go wrong. Useful techniques: expert workshops, risk checklists, learning from past incidents, stakeholder impact analysis, technical review, model documentation review, and checking every lifecycle stage. (Try the free *AI Incident Database*, incidentdatabase.ai, and the *MIT AI Risk Repository*, airisk.mit.edu/risks, both cited in the book.)
+- **Identify** what could go wrong. Useful techniques: expert workshops, risk checklists, learning from past incidents, stakeholder impact analysis, technical review, model documentation review, and checking every lifecycle stage. (Try the free *AI Incident Database*, incidentdatabase.ai, and the *MIT AI Risk Repository*, airisk.mit.edu/risks, both cited in Doshi (2026).)
 - **Analyse** how likely each risk is and how serious it would be.
 - **Evaluate** the result against the organization's risk criteria: is it acceptable, or does it need action?
 - **Treat** (mitigate) the risks that need it.
@@ -85,7 +85,7 @@ Rate **likelihood** and **impact** from 1 (Low) to 3 (High) and multiply:
 | 4–6 | Medium | Needs attention, defined controls and periodic review |
 | Above 6 | High | Immediate action, strong controls, senior management oversight |
 
-*Scoring scheme as in Tables 10.1 and 10.2 of the book. Each organization defines its own scales.* Worked example: a biased ranking with impact 3 and likelihood 3 scores 9, so it is **High**.
+*Scoring scheme as in Tables 10.1 and 10.2 (Doshi, 2026). Each organization defines its own scales.* Worked example: a biased ranking with impact 3 and likelihood 3 scores 9, so it is **High**.
 
 ## 7. Treating risks and recording them
 For each risk the organization chooses one of four responses:

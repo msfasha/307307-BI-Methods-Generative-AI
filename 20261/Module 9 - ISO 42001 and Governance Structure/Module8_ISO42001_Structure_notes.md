@@ -32,7 +32,7 @@ By the end of this module you should be able to:
 | 9 | Performance evaluation | Monitoring, measurement, internal audit, management review |
 | 10 | Improvement | Corrective action and continual improvement |
 
-*Based on Table 5.1 of the book.* **Clauses 4–10 are mandatory** for certification.
+*Based on Table 5.1 (Doshi, 2026).* **Clauses 4–10 are mandatory** for certification.
 
 ## 3. Annex A and the Statement of Applicability
 There are four annexes: **A** reference AI controls, **B** implementation guidance, **C** mapping to other standards (such as ISO/IEC 27001), **D** sector and use-case considerations.
@@ -50,7 +50,7 @@ The **Statement of Applicability (SoA)** lists, for every Annex A control, wheth
 4. **Implement and keep evidence**: risk and impact assessments, data checks, bias tests, documentation, human review, monitoring.
 5. **Certification audit** by an accredited body.
 
-The book's case: a lender using AI for loans found no AI-specific impact assessment, an incomplete inventory, weak data quality and bias checks, limited explainability, and no defined human oversight or monitoring, and assigned each gap to an owner.
+Case study: a lender using AI for loans found no AI-specific impact assessment, an incomplete inventory, weak data quality and bias checks, limited explainability, and no defined human oversight or monitoring, and assigned each gap to an owner.
 
 ## 5. What auditors look for
 The auditor does not only check that documents exist. They want **objective evidence** that the system is established, followed, monitored and improved, and may interview staff.
@@ -77,7 +77,7 @@ IT-only ownership · chasing the certificate · policies on paper · incomplete 
 | Need a formal, organization-wide, auditable system, maybe certification | ISO/IEC 42001 | Management system with roles, controls and audit |
 | Serve people in the EU | EU AI Act | It is law: first check whether it applies |
 
-*Based on Chapter 11.* The instruments are **complementary**: OECD says what good looks like, NIST says which risk activities to run, ISO says how to build them into the organization, and the law says what you must do. The book argues ISO has a practical advantage because it is a management system, is implementation-oriented, supports audit evidence, gives enterprise-wide consistency and fits lifecycle thinking. In its mapping tables, the OECD principles and NIST's Govern, Map, Measure and Manage correspond to ISO clauses and Annex A controls, so a well-run ISO system covers much of both. *Counter-view for discussion:* a small organization may find a full management system too heavy, and may start with NIST or the OECD principles.
+*Based on Chapter 11.* The instruments are **complementary**: OECD says what good looks like, NIST says which risk activities to run, ISO says how to build them into the organization, and the law says what you must do. ISO has a practical advantage because it is a management system, is implementation-oriented, supports audit evidence, gives enterprise-wide consistency and fits lifecycle thinking. In its mapping tables, the OECD principles and NIST's Govern, Map, Measure and Manage correspond to ISO clauses and Annex A controls, so a well-run ISO system covers much of both. *Counter-view for discussion:* a small organization may find a full management system too heavy, and may start with NIST or the OECD principles.
 
 ## 8. Build on ISO/IEC 27001
 If you already have an information security management system, you can reuse much of it, though 42001 is not only an extension (security and responsible AI have different goals):

@@ -103,8 +103,8 @@ There are hundreds of models. Two practical axes:
 
 The unlock: almost all of them expose an **OpenAI-compatible endpoint** — the same request shape (`base_url`, `api_key`, `model`, `messages`). So one small wrapper class can talk to *any* of them by swapping the URL and model name. **In this course we use Google Gemini's free tier** through that endpoint — the same setup as your Practical folder.
 
-## 8. The book's teaching philosophy (worth knowing)
-Newer models can do reasoning and tool calls **natively** (built-in fields). That's convenient but "magical" — it hides *how* it works. So the book (and this course) often builds these behaviors **by prompting first**, so you understand the mechanics, then shows the native version. That's why early modules sometimes "do it the hard way" on purpose.
+## 8. How this course teaches (worth knowing)
+Newer models can do reasoning and tool calls **natively** (built-in fields). That's convenient but "magical" — it hides *how* it works. So this course often builds these behaviors **by prompting first**, so you understand the mechanics, then shows the native version. That's why early modules sometimes "do it the hard way" on purpose.
 
 ## 9. Common Misconceptions
 - **"The LLM looks things up."** No — it predicts likely tokens from patterns learned in training. It can be confidently wrong (a **hallucination**).

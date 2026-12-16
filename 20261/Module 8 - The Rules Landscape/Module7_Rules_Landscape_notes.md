@@ -35,7 +35,7 @@ A standard or framework becomes mandatory when a law, a contract or a certificat
 | IEEE 7000 series | Framework | IEEE | Ethical design of AI and autonomous systems |
 | WEF AI Governance Playbooks | Framework | World Economic Forum | Board-level and industry good practice |
 
-*Based on Table 4.1 of the book.* **Update:** the book lists the 2023 US executive order, but it was withdrawn in January 2025. US practice now relies on agency guidance and voluntary frameworks such as NIST.
+*Based on Table 4.1 (Doshi, 2026).* **Update:** the table lists the 2023 US executive order, but it was withdrawn in January 2025. US practice now relies on agency guidance and voluntary frameworks such as NIST.
 
 **GDPR in one paragraph.** Because most AI systems use personal data, GDPR matters: organizations need a lawful basis, a clear purpose, only the data necessary, accurate data, retention limits, security, a data protection impact assessment for high-risk processing, and safeguards (information, human intervention, the right to contest) for solely automated decisions with significant effects.
 
@@ -52,7 +52,7 @@ The world's first comprehensive AI law. It is **legally binding** and **risk-bas
 - **Importer**: brings a non-EU provider's system onto the EU market.
 - **Distributor**: makes a system available without changing it.
 
-Example from the book: a company that builds an employment-screening system is the provider; the organization that uses it to screen applicants is the deployer. This is the same logic as the A, B, C case in Module 6.
+Example: a company that builds an employment-screening system is the provider; the organization that uses it to screen applicants is the deployer. This is the same logic as the A, B, C case in Module 6.
 
 ### Four risk levels
 | Level | Rule | Examples |
@@ -62,7 +62,7 @@ Example from the book: a company that builds an employment-screening system is t
 | **Limited** (transparency risk) | Tell people it is AI | Chatbots, AI-generated images, audio and video |
 | **Minimal** | No special legal duties | Spam filters, video games, movie and music recommendations |
 
-*Based on Tables 8.1 and 8.2 of the book.* **The category depends on the purpose and context, not only on the technology.** Facial recognition used to unlock an office door has limited rules; the same technology used for real-time identification in public spaces is prohibited. Always get legal advice for the final classification.
+*Based on Tables 8.1 and 8.2 (Doshi, 2026).* **The category depends on the purpose and context, not only on the technology.** Facial recognition used to unlock an office door has limited rules; the same technology used for real-time identification in public spaces is prohibited. Always get legal advice for the final classification.
 
 ### Classify it in four steps
 1. **Define the purpose**: what is the system for, and how are its outputs used?
@@ -70,7 +70,7 @@ Example from the book: a company that builds an employment-screening system is t
 3. **In a high-risk area?** Recruitment, credit, health, education, biometrics, essential services. If yes, strict rules apply.
 4. **A transparency duty?** Chatbot or AI-generated content: limited risk. Otherwise: minimal risk.
 
-Write down your reasoning, and **reassess** when a feature or the purpose changes. (The book's example: a bank assistant that gives general information later gains a creditworthiness feature and becomes high risk.)
+Write down your reasoning, and **reassess** when a feature or the purpose changes. (Example: a bank assistant that gives general information later gains a creditworthiness feature and becomes high risk.)
 
 ### What high-risk providers must do
 Risk management system (Art. 9) · data governance (Art. 10) · technical documentation (Art. 11) · automatic record-keeping (Art. 12) · information for deployers (Art. 13) · human oversight (Art. 14) · accuracy, robustness and cybersecurity (Art. 15) · conformity assessment and CE marking, post-market monitoring and serious-incident reporting. **Deployers** must use the system as instructed, keep human oversight, monitor it, and make sure its use is not unlawful or discriminatory.
@@ -85,7 +85,7 @@ Risk management system (Art. 9) · data governance (Art. 10) · technical docume
 | High-risk obligations not met | €15 million or 3% of worldwide annual turnover |
 | Misleading information to authorities | €7.5 million or 1.5% of annual turnover |
 
-*Table 8.3 of the book.* National authorities can investigate, audit, order corrective action, and restrict or withdraw systems, in a proportionate, risk-based way. Anyone can complain to their national market surveillance authority. *Check the official EU page for the Act's application dates, which are phased in.*
+*Table 8.3 (Doshi, 2026).* National authorities can investigate, audit, order corrective action, and restrict or withdraw systems, in a proportionate, risk-based way. Anyone can complain to their national market surveillance authority. *Check the official EU page for the Act's application dates, which are phased in.*
 
 ## 4. The NIST AI Risk Management Framework
 NIST is a US government standards agency, **not a regulator**. Its AI RMF is **voluntary, flexible and technology-neutral**, yet widely used. It rests on **seven traits of trustworthy AI**: valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed.
@@ -98,7 +98,7 @@ It is organized as **Functions → Categories → Subcategories** (4 functions, 
 | **Measure** | 4 | 22 | Measure and monitor risks, performance and trustworthiness |
 | **Manage** | 4 | 13 | Prioritize and treat risks; respond, recover and improve |
 
-*Table 6.1 of the book.* You do **not** have to apply every subcategory: an organization that only buys third-party AI may skip those about building its own models.
+*Table 6.1 (Doshi, 2026).* You do **not** have to apply every subcategory: an organization that only buys third-party AI may skip those about building its own models.
 
 **Putting it to work.**
 - **Profiles**: a *current profile* says what you do now, a *target profile* says what you want. The difference is your gap and your to-do list. (Example: for GOVERN 1.1, current "AI laws are identified but not documented or reviewed", target "documented, assigned to owners and reviewed periodically".)
@@ -125,7 +125,7 @@ Practice examples: assess social impact before approving a hiring tool; test for
 | Robustness, security and safety | Lifecycle controls, monitoring, incident management | Measure and Manage |
 | Accountability | Leadership, roles, governance structures, audits | Central to Govern |
 
-*Based on Table 7.1 of the book.* The book's Table 4.2 compares six sources (OECD, ISO/IEC 42001, NIST AI RMF, EU AI Act, WEF, IEEE) against the twelve Responsible AI principles. Accountability, fairness, transparency, explainability, security, safety, human oversight and compliance appear in all six. **Practical lesson:** do not build six programs. Find the common requirements, build shared controls once, then add the extras that a specific law demands.
+*Based on Table 7.1 (Doshi, 2026).* Table 4.2 (Doshi, 2026) compares six sources (OECD, ISO/IEC 42001, NIST AI RMF, EU AI Act, WEF, IEEE) against the twelve Responsible AI principles. Accountability, fairness, transparency, explainability, security, safety, human oversight and compliance appear in all six. **Practical lesson:** do not build six programs. Find the common requirements, build shared controls once, then add the extras that a specific law demands.
 
 ## 7. Common Misconceptions
 - **"All AI rules are laws."** No. Only regulations bind. Standards and frameworks are voluntary unless a law or contract requires them.

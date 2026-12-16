@@ -15,7 +15,7 @@ By the end of this module you should be able to:
 - Explain why an **AI audit must be independent**, what it examines, and what the AI GRC officer does (and does not do) during it.
 
 ## 1. Governance across the AI lifecycle
-Governance is not a gate at the end. It starts before the first line of code and continues after the system is switched off. The book divides the lifecycle into **seven stages**. It calls this an **illustrative** model: other organizations may use different names or split the stages differently.
+Governance is not a gate at the end. It starts before the first line of code and continues after the system is switched off. The lifecycle can be divided into **seven stages**. This is an **illustrative** model: other organizations may use different names or split the stages differently.
 
 ![The seven stages of the AI lifecycle](img/fig14_2_ai_lifecycle.png)
 *Figure 14.2 — the AI lifecycle. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
@@ -65,12 +65,12 @@ Chapter 15 is mostly for security specialists. For governance, it is enough to k
 ### What is an AI incident?
 An **AI incident** is an event where an AI system behaves in a way that **causes or may cause** harm, noncompliance or significant risk. The words *may cause* matter: a near miss is already an incident, and repeated small problems count too.
 
-The book opens with a bank where the **loan rejection rate for one customer group** rose after a data change. Nothing crashed and nothing was hacked, yet it is clearly an AI incident.
+Consider a bank where the **loan rejection rate for one customer group** rose after a data change. Nothing crashed and nothing was hacked, yet it is clearly an AI incident.
 
 When judging how seriously to take an event, consider: **criticality** of the system, **severity** of the effect, **sensitivity of the data**, **regulation** (a duty to report?), **AI-specific risks** (bias, drift, poisoning, prompt injection) and **recurrence**.
 
 ### Turning "serious" into numbers
-Written thresholds mean that two people reach the same severity. The book gives **illustrative** values; each organization sets its own.
+Written thresholds mean that two people reach the same severity. The values below are **illustrative**; each organization sets its own.
 
 | Area | Example trigger for higher severity |
 |---|---|
@@ -82,7 +82,7 @@ Written thresholds mean that two people reach the same severity. The book gives 
 | Security | Confirmed unauthorized access; a successful prompt injection that bypasses a control |
 | Compliance and governance | A regulatory breach; AI deployed or changed without approval |
 
-*Illustrative values based on Table 16.1 of the book.* Some triggers need no number at all: any sensitive data exposure is serious.
+*Illustrative values based on Table 16.1 (Doshi, 2026).* Some triggers need no number at all: any sensitive data exposure is serious.
 
 ### The framework
 ![Incident management framework with seven parts](img/fig16_2_incident_framework.png)
@@ -108,14 +108,14 @@ AI incidents go into the **common incident register**, tagged as AI (for example
 The AI GRC officer reviews the register for **repeat incidents, overdue actions and repeated control failures**. The aim is not to close incidents but to strengthen governance.
 
 ### Common pitfalls
-No clear definition · a separate process · delayed reporting · a technical-only view · unclear roles · poor escalation · incomplete records · **closing without root cause** · untracked corrective actions · ignoring third-party responsibilities · treating closure as the end. The book ends the chapter with a checklist of 22 items to test whether the process is both documented and working.
+No clear definition · a separate process · delayed reporting · a technical-only view · unclear roles · poor escalation · incomplete records · **closing without root cause** · untracked corrective actions · ignoring third-party responsibilities · treating closure as the end. A checklist of 22 items can test whether the process is both documented and working.
 
 ## 4. AI audit
 ![Cartoon: "Why not audit it ourselves?" "Because you shouldn't be the one grading your own homework!"](img/fig17_1_audit_independence.png)
 *Figure 17.1 — audit independence. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
 ### Why independent?
-The book's hospital has everything on paper: policy, roles, risk assessment, documentation, testing, oversight, monitoring, an incident process. What is missing is **independent oversight**. The people who run the system also judge it. An independent review might find that accuracy is fine overall but much lower for one patient group. AI audits also go deeper than IT audits: type of AI, training data, model behavior, explainability, human oversight and continuous monitoring.
+Take a hospital that has everything on paper: policy, roles, risk assessment, documentation, testing, oversight, monitoring, an incident process. What is missing is **independent oversight**. The people who run the system also judge it. An independent review might find that accuracy is fine overall but much lower for one patient group. AI audits also go deeper than IT audits: type of AI, training data, model behavior, explainability, human oversight and continuous monitoring.
 
 ### Who does what
 - **Audits:** the **internal audit** function, led by the **Chief Audit Officer (CAO)**, with AI knowledge. If skills are missing, an **independent external assessor** (the CAO checks independence and qualifications).
@@ -123,7 +123,7 @@ The book's hospital has everything on paper: policy, roles, risk assessment, doc
 - **Operates the controls:** system owners, technology leaders and the CISO, who provide evidence and fix findings.
 
 ### What an AI audit examines
-Governance and oversight · data quality and integrity · bias and fairness · transparency and explainability · security · privacy and compliance · model performance and reliability · human oversight and accountability · incident management. The auditor checks whether controls are **designed, implemented and operating**, not only whether policies exist. A detailed checklist is Template 11 in the book.
+Governance and oversight · data quality and integrity · bias and fairness · transparency and explainability · security · privacy and compliance · model performance and reliability · human oversight and accountability · incident management. The auditor checks whether controls are **designed, implemented and operating**, not only whether policies exist. A detailed checklist is Template 11 (Doshi, 2026).
 
 ### How an audit works
 Understand the control → obtain evidence → test the control → identify exceptions → assess the risk → document the finding → agree corrective action → follow up.

@@ -16,7 +16,7 @@ By the end of this module you should be able to:
 - List the **twelve Responsible AI principles** and explain accountability in a simple case.
 
 ## 1. A story to start with
-Imagine an email says your Citizen Credit Score has dropped. You may lose benefits and loans. You call, but the rules cannot be shared and there is no appeal. This story (fictional, from the book's opening) shows three failures: you **cannot see** how the score is worked out, **cannot understand** why it dropped, and **cannot challenge** the result. Governance is what prevents this.
+Imagine an email says your Citizen Credit Score has dropped. You may lose benefits and loans. You call, but the rules cannot be shared and there is no appeal. This story (fictional) shows three failures: you **cannot see** how the score is worked out, **cannot understand** why it dropped, and **cannot challenge** the result. Governance is what prevents this.
 
 ## 2. AI versus normal software
 | Aspect | Normal software | AI-based system |
@@ -28,7 +28,7 @@ Imagine an email says your Citizen Credit Score has dropped. You may lose benefi
 | Transparency | Logic is usually easy to follow | Logic can be complex or opaque |
 | Data | Limited use | Depends on large datasets |
 
-*Based on Table 1.1 of the book.* Example: a fixed rule flags every email containing "Free" as spam, while an AI filter learns from what users move back to the inbox. With normal software you review the code once. With AI the code can stay the same while the outputs change, so outputs must be watched all the time.
+*Based on Table 1.1 (Doshi, 2026).* Example: a fixed rule flags every email containing "Free" as spam, while an AI filter learns from what users move back to the inbox. With normal software you review the code once. With AI the code can stay the same while the outputs change, so outputs must be watched all the time.
 
 ## 3. Data, algorithm and model
 - **Data** is the raw material the system learns from.
@@ -53,15 +53,95 @@ A model is only as reliable as the data and algorithm behind it. **Risks start e
 - **Large language models (LLMs)** serve many purposes and add risks: **hallucinations, prompt attacks, data leakage, inappropriate outputs, misuse, copyright issues and third-party dependency**. You met several of these when building agents in the first half of the course.
 - **Where it runs matters**: **cloud** (easy to scale, data sits with a provider), **on-premises** (more control, more effort), **edge** (on the device: fast, works offline).
 
-## 6. What governance is: seven elements
-AI governance is **direction, control and accountability** for AI. It says who is responsible for what, how decisions are made, and how actions are checked. The book lists seven elements:
-1. **Governance committee**: a cross-functional group that guides key decisions.
-2. **Roles and responsibilities**: owners for decisions, outcomes and risks, in writing.
-3. **Policies and procedures**: the rules, and how to follow them.
-4. **Decision-making structure**: how use cases are approved, escalated or rejected.
-5. **Risk management**: find, assess and manage legal, ethical and operational risks.
-6. **Compliance management**: follow laws, regulations, standards and internal rules.
-7. **Audit**: independent assurance that the controls work.
+## 6. What governance is: direction, control and accountability
+AI governance is **direction, control and accountability** for AI. It says who is responsible for what, how decisions are made, and how actions are checked. Seven building blocks (the "elements") turn this definition into something an organization can actually run.
+
+### What "direction" means (and what it does not mean)
+"Direction" here is **not** an angle on a compass or a map, and it is **not simply "orders from management"**. It is the older, wider meaning: *which way are we going, and which waters are we not allowed to enter?*
+
+The word **govern** comes from the Greek *kybernan*, "to steer" (the same root as *cybernetics* and *governor*). Picture the captain of a ship. The captain does not row, does not tighten every rope, and does not repair the engine. The captain decides **the destination, the route rules and the limits** ("never sail into that storm"), and the crew works out the details.
+
+For AI, giving direction means deciding, in advance and in writing:
+- **Purpose:** what is this AI system for, and who is it for?
+- **Limits:** what must it never do? (for example, never decide grades or discipline)
+- **Values:** which principles must always be respected (fairness, privacy, human oversight)?
+- **Risk appetite:** how much risk are we willing to accept for which benefit?
+
+**How it differs from commanding.** A command says *"do this task now"*. Direction says *"this is what AI is for here, and this is never allowed"*, and leaves the *how* to others. Direction is set at the top (the board, senior leadership and the AI governance committee), so it is related to management, but it sits **above** it:
+
+| Level | What it does | Study Buddy example |
+|---|---|---|
+| **Direction** (governance) | Sets purpose, limits and values | "Study Buddy may help with timetables and deadlines. It never decides grades or discipline. Anything about fees must be checked by a person." |
+| **Management** | Plans and organizes inside those limits | The project manager schedules the build, assigns the teams and sets the budget. |
+| **Operations** | Does the daily work | The support team configures the bot, watches the chats and passes difficult cases to staff. |
+
+The other two words work the same way. **Control** does not mean "controlling people"; it means being able to **check and correct**, like brakes and a speedometer: logs, tests, monitoring, approval steps and a stop button. **Accountability** means being **answerable**: a named person or role who must explain and fix what happens, agreed before launch.
+
+**Memory hint:** direction = *steer*, control = *check*, accountability = *answer*.
+
+**Link to the first half of the course.** An agent that plans its own steps and calls tools can do many things. Direction tells it (and its owners) which of those things are allowed, control watches that it stays inside, and accountability names who answers when it does not.
+
+### The seven elements in detail
+For each element: what it is, why it matters, what goes wrong without it, and an example from our fictional campus chatbot, *Petra Study Buddy*.
+
+**1. Governance committee: a cross-functional group that guides key decisions.**
+- *What it is:* a standing group with a written mandate (terms of reference). It approves or rejects AI use cases, sets priorities, settles disagreements and receives reports about how AI is doing. It reports to senior management or the board.
+- *Who sits on it:* people with different viewpoints: IT and data, legal and compliance, the business owner, risk, security and privacy, ethics or academic staff and, where possible, user representatives.
+- *Why cross-functional:* a purely technical group sees what can be built; a mixed group also sees what is lawful, fair and wise.
+- *Without it:* decisions are made by whoever is most enthusiastic. A department launches a chatbot without legal or privacy review.
+- *Study Buddy:* a committee of IT, legal, student affairs, an academic and a student representative decides whether Study Buddy launches and with which limits.
+
+**2. Roles and responsibilities: owners for decisions, outcomes and risks, in writing.**
+- *What it is:* every AI system has named owners (a business owner, a technical owner, a data owner, a risk owner), and every key decision has one person who is accountable for it.
+- *Useful distinction:* the person who *does* the work (responsible) is not always the person who *answers* for the outcome (accountable). RACI tables, which we meet in Module 9, record this.
+- *Without it:* gaps (nobody checks the answers) or overlaps (everyone assumes somebody else does it).
+- *Study Buddy:* Student Affairs owns what the bot says about services, IT owns the system, the data protection officer owns privacy checks.
+- *Hint:* if everyone is responsible, nobody is.
+
+**3. Policies and procedures: the rules, and how to follow them.**
+- *Policy:* says **what** we expect and **why** (for example, "AI systems that talk to students must be reviewed regularly"). Short, general, approved at a senior level.
+- *Procedure:* says **how**, step by step, who does it and when (for example, "each month the owner samples 50 chats and reports the wrong-answer rate").
+- *Guideline:* recommended practice with some flexibility.
+- *Good practice:* each document has an owner, a version, an approval date and a review date, and people are trained on it.
+- *Without it:* people improvise and treat similar cases differently.
+- *Study Buddy:* policy "no personal data in prompts", with a procedure that explains how staff check and report it.
+
+**4. Decision-making structure: how use cases are approved, escalated or rejected.**
+- *What it is:* a defined path from idea to decision: someone proposes an AI use, it is screened for risk level, assessed, then approved, approved with conditions, or rejected. Low-risk cases can be decided by the owner; high-risk cases **escalate** to the committee.
+- *Good practice:* record each decision with the reasons, and make clear that "no" is a legitimate answer.
+- *Without it:* "shadow AI": staff adopt AI tools on their own and nobody knows they exist.
+- *Study Buddy:* a request to let the bot answer questions about grades goes to the committee, which asks for changes or says no.
+
+**5. Risk management: find, assess and manage legal, ethical and operational risks.**
+- *What it is:* a repeating cycle: **identify** what could go wrong, **analyze** how likely and how bad, **evaluate** against what the organization will accept, **treat** (reduce, avoid, transfer or accept), then **monitor** and repeat. Results go into a risk register with owners. Module 10 covers this in depth.
+- *Three families of risk:* legal (breaking a rule), ethical (treating people unfairly), operational (the system fails or is attacked). Reputation often suffers as a result.
+- *Without it:* risks are discovered by the public, after harm.
+- *Study Buddy:* risk "gives a wrong deadline". Control: it quotes the official page, shows the source and says "I am not sure" when unsure.
+
+**6. Compliance management: follow laws, regulations, standards and internal rules.**
+- *What it is:* knowing which laws and standards apply (for example data protection law, the EU AI Act, sector rules, ISO/IEC 42001), turning them into internal controls, keeping evidence, and tracking changes.
+- *Compliance versus ethics:* the law is the **minimum**. A system can be lawful and still be unfair, so compliance works together with the principles in section 10.
+- *Without it:* fines, forced withdrawal of the system and loss of trust.
+- *Study Buddy:* check data protection rules for student data and keep a record of the check.
+
+**7. Audit: independent assurance that the controls work.**
+- *What it is:* a check by people who did **not** build or run the system. They examine evidence, test whether the controls are well designed and really operating, and report findings that lead to corrective actions and follow-up. Internal audit does this inside the organization; external auditors and certification bodies do it from outside.
+- *Why independent:* you should not grade your own homework. Module 11 returns to this.
+- *Without it:* the team that runs the system is the only judge of the system.
+- *Study Buddy:* internal audit samples chats, tests the logs and checks that the monthly review really happened.
+
+### How the seven fit together
+A simple way to read them as one story: the **committee** (1) decides what is allowed, the **roles** (2) say who answers, the **policies and procedures** (3) write the rules, the **decision-making structure** (4) routes every new idea through them, **risk management** (5) and **compliance** (6) check that we stay safe and lawful, and **audit** (7) proves it independently.
+
+**Memory aid** (a way to sort the seven under the three words):
+
+| Word | Elements | Why |
+|---|---|---|
+| **Direction** | 1 committee, 3 policies and procedures, 4 decision-making structure | They decide where we go and what is allowed |
+| **Control** | 5 risk management, 6 compliance management | They check we stay inside the limits |
+| **Accountability** | 2 roles and responsibilities, and 7 audit | Roles name who answers; audit independently proves it works |
+
+*Quick test:* in the credit-score story, which element failed first? Good answers: no documented appeal procedure (policy), nobody accountable (roles), no independent check (audit).
 
 ## 7. Governance, management and operations
 - **Governance** sets the rules and boundaries (the committee decides that high-risk decisions need human review).
@@ -108,10 +188,10 @@ Customers are repeatedly rejected for loans and one sues. **Company A** built a 
 - B must meet the rules for high-risk systems (risk management, data governance, testing, documentation) and may share liability.
 - C holds the **primary accountability**: human oversight, lawful use, monitoring outcomes, handling complaints.
 
-*Illustrative reading of the book's case; not legal advice.* **Lesson:** agree on accountability **before** launch, through contracts, policies and risk assessments. Responsibility cannot be passed to the technology.
+*Illustrative reading of the case; not legal advice.* **Lesson:** agree on accountability **before** launch, through contracts, policies and risk assessments. Responsibility cannot be passed to the technology.
 
 ## 12. Measuring governance with KPIs
-Governance is only real if it can be measured. Examples from Table 2.1 of the book: AI systems in the inventory ≥ 95%; use cases approved by the committee 100%; high-risk systems with a completed assessment 100%; reviews on time ≥ 90%; models monitored for bias and drift ≥ 95%; critical incidents 0; governance issues closed within 30 days; staff trained ≥ 90%. Each organization sets its own targets.
+Governance is only real if it can be measured. Examples (Table 2.1, Doshi, 2026): AI systems in the inventory ≥ 95%; use cases approved by the committee 100%; high-risk systems with a completed assessment 100%; reviews on time ≥ 90%; models monitored for bias and drift ≥ 95%; critical incidents 0; governance issues closed within 30 days; staff trained ≥ 90%. Each organization sets its own targets.
 
 ## 13. Common Misconceptions
 - **"AI is just software, so IT governance is enough."** No — AI learns and changes, can be opaque, and affects people outside the organization.
