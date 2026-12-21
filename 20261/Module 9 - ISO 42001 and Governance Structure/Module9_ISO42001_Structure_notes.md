@@ -1,8 +1,8 @@
-# Module 8 — ISO/IEC 42001 and Governance Structure (Lecture Notes)
+# Module 9 — ISO/IEC 42001 and Governance Structure (Lecture Notes)
 **Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
 **Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 5, 11, 12 and 13.
 
-> Module 7 looked at the rules outside the organization. This module is about building governance **inside** it. We study the standard for an **AI management system (ISO/IEC 42001)**, learn how to **choose among frameworks**, see **who owns what** in a governance structure, and list the **documents** that turn policy into evidence. In the activity you set up AI governance for the fictional University of Petra.
+> Module 8 looked at the rules outside the organization. This module is about building governance **inside** it. We study the standard for an **AI management system (ISO/IEC 42001)**, learn how to **choose among frameworks**, see **who owns what** in a governance structure, and list the **documents** that turn policy into evidence. In the activity you set up AI governance for the fictional University of Petra.
 
 ![Cartoon: "What is the most difficult part of AIMS certification?" "The auditor."](img/fig5_1_auditor.png)
 *Figure 5.1 — certification means proving it works. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*

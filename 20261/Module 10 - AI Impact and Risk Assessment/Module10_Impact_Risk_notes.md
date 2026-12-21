@@ -1,4 +1,4 @@
-# Module 9 — AI Impact & Risk Assessment (Lecture Notes)
+# Module 10 — AI Impact & Risk Assessment (Lecture Notes)
 **Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
 **Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 9 and 10.
 

@@ -1,8 +1,8 @@
-# Module 10 — Lifecycle, Incidents and Audit (Lecture Notes)
+# Module 11 — Lifecycle, Incidents and Audit (Lecture Notes)
 **Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
 **Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 14, 15, 16 and 17.
 
-> Modules 6 to 9 built the foundations: principles, rules, the management system, the structure and the risk assessments. This last module follows an AI system **through time**. We govern it across its **lifecycle**, protect it against **AI-specific security threats**, respond when something goes wrong through **incident management**, and finally prove that it all works through an **independent audit**.
+> Modules 7 to 10 built the foundations: principles, rules, the management system, the structure and the risk assessments. This last module follows an AI system **through time**. We govern it across its **lifecycle**, protect it against **AI-specific security threats**, respond when something goes wrong through **incident management**, and finally prove that it all works through an **independent audit**.
 
 ![Cartoon: a manager celebrates "The AI is working again. Problem solved!" and the AI GRC officer answers "Not until we find out why it failed!"](img/fig16_1_incident_mgmt.png)
 *Figure 16.1 — fixing is not learning. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*

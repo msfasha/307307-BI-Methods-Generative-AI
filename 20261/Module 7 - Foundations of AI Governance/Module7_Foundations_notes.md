@@ -1,4 +1,4 @@
-# Module 6 — Foundations of AI Governance (Lecture Notes)
+# Module 7 — Foundations of AI Governance (Lecture Notes)
 **Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
 **Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 1, 2 and 3.
 

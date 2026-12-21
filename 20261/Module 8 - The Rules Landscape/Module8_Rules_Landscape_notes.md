@@ -1,8 +1,8 @@
-# Module 7 — The Rules Landscape: EU AI Act, NIST AI RMF and OECD (Lecture Notes)
+# Module 8 — The Rules Landscape: EU AI Act, NIST AI RMF and OECD (Lecture Notes)
 **Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
 **Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 4, 6, 7 and 8.
 
-> Module 6 explained what governance is inside an organization. This module looks outside: **which laws, standards and frameworks must an organization deal with, and how binding are they?** We learn the three kinds of rules, study the **EU AI Act** (a law), the **NIST AI RMF** (a framework) and the **OECD AI Principles** (shared values), and see why a smart organization builds **one program that meets many rules**. ISO/IEC 42001 gets its own module next. In the activity you apply the rules to six fictional campus AI tools.
+> Module 7 explained what governance is inside an organization. This module looks outside: **which laws, standards and frameworks must an organization deal with, and how binding are they?** We learn the three kinds of rules, study the **EU AI Act** (a law), the **NIST AI RMF** (a framework) and the **OECD AI Principles** (shared values), and see why a smart organization builds **one program that meets many rules**. ISO/IEC 42001 gets its own module next. In the activity you apply the rules to six fictional campus AI tools.
 
 ![Cartoon: a stressed professional behind a stack of books titled EU AI Act, GDPR, ISO/IEC 42001, NIST AI RMF, OECD AI Principles and IEEE 7000 Series](img/fig4_1_simplification.png)
 *Figure 4.1 — many rules at once. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
@@ -21,7 +21,7 @@ By the end of this module you should be able to:
 | **Standard** | No, unless required | Documented requirements for consistent practice; certification possible | ISO/IEC 42001 |
 | **Framework** | No, unless required | Structured guidance and good practice for one area | NIST AI RMF |
 
-A standard or framework becomes mandatory when a law, a contract or a certification commitment requires it. Almost every country has AI rules or is writing them, and they all build on the Responsible AI principles from Module 6.
+A standard or framework becomes mandatory when a law, a contract or a certification commitment requires it. Almost every country has AI rules or is writing them, and they all build on the Responsible AI principles from Module 7.
 
 ## 2. The landscape at a glance
 | Name | Type | Issued by | Main focus |
@@ -52,7 +52,7 @@ The world's first comprehensive AI law. It is **legally binding** and **risk-bas
 - **Importer**: brings a non-EU provider's system onto the EU market.
 - **Distributor**: makes a system available without changing it.
 
-Example: a company that builds an employment-screening system is the provider; the organization that uses it to screen applicants is the deployer. This is the same logic as the A, B, C case in Module 6.
+Example: a company that builds an employment-screening system is the provider; the organization that uses it to screen applicants is the deployer. This is the same logic as the A, B, C case in Module 7.
 
 ### Four risk levels
 | Level | Rule | Examples |
