@@ -76,6 +76,10 @@ PDFs and ZIPs download when clicked; notebooks open in the browser.
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-11-slides.pdf)
   - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-11-activity.pdf)
 
+- **Module 12: Professional Certifications and Career Pathways**
+  - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-12-slides.pdf)
+  - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-12-activity.pdf)
+
 ### Downloads
 
 - [All labs and data (ZIP)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/genai-labs-notebooks.zip)
@@ -87,7 +91,7 @@ PDFs and ZIPs download when clicked; notebooks open in the browser.
 
 ### Repository layout
 
-- `20261/` - current semester (Agentic AI modules 1-6, AI Governance modules 7-11). This is what the website publishes.
+- `20261/` - current semester (Agentic AI modules 1-6, AI Governance modules 7-12). This is what the website publishes.
   - `20261/site/` - website build (`build.py`, Quarto config, theme CSS).
 - `20242/`, `20243/`, `20251/`, `20252/` - earlier semesters (not published on the website).
 - `.github/workflows/publish-course.yml` - builds and deploys the website to GitHub Pages.

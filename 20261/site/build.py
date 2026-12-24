@@ -29,6 +29,7 @@ MODULES = [
     ("module-9", "Module 9 - ISO 42001 and Governance Structure", "ISO 42001 and Governance Structure", "AI Governance"),
     ("module-10", "Module 10 - AI Impact and Risk Assessment", "AI Impact and Risk Assessment", "AI Governance"),
     ("module-11", "Module 11 - Lifecycle, Incidents and Audit", "Lifecycle, Incidents and Audit", "AI Governance"),
+    ("module-12", "Module 12 - Professional Certifications and Career Pathways", "Professional Certifications and Career Pathways", "AI Governance"),
 ]
 
 def stage_for_html(src, dst):
