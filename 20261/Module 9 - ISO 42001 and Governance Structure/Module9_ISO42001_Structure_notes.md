@@ -1,115 +1,166 @@
-# Module 9 — ISO 42001 and Governance Structure
-**Course:** 307307 BI Methods for Generative AI · University of Petra · Semester 20261
+# Module 9 — ISO/IEC 42001 and Governance Structure (Lecture Notes)
+**Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
+**Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 5, 11, 12 and 13.
 
-> How does an organization turn principles and requirements into a management system?
+> Module 8 looked at the rules outside the organization. This module is about building governance **inside** it. We study the standard for an **AI management system (ISO/IEC 42001)**, learn how to **choose among frameworks**, see **who owns what** in a governance structure, and list the **documents** that turn policy into evidence. In the activity you set up AI governance for the fictional University of Petra.
 
-## Teaching map
-This module belongs to a continuous fictional bank case (LoanAssist). The course uses four categories: principles (what), organizational structure (who), processes and controls (how), and assurance (proof).
+![Cartoon: "What is the most difficult part of AIMS certification?" "The auditor."](img/fig5_1_auditor.png)
+*Figure 5.1 — certification means proving it works. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
-## Learning objectives
-- Explain ISO/IEC 42001 clauses 4–10, the reference controls and the Statement of Applicability.
-- Assign accountability with RACI and distinguish organizational roles, policies, procedures and evidence.
-- Explain how management-system implementation and certification differ.
+## Learning Objectives
+By the end of this module you should be able to:
+- Describe the structure of **ISO/IEC 42001**: clauses 4–10, Annex A controls and the **Statement of Applicability (SoA)**.
+- Explain the **road to certification** and what **auditors look for**.
+- **Choose** between the OECD principles, the NIST AI RMF and ISO/IEC 42001 for a given situation.
+- Assign governance roles with a **RACI matrix** and name the **documents** a governance program needs.
 
-## From policy intent to an operating system
+## 1. ISO/IEC 42001 at a glance
+- It is the **first international management-system standard for AI** (2023). It sets requirements for an **AI Management System (AIMS)**: the policies, processes, roles, responsibilities and controls used to manage AI in a structured way.
+- It is published by **ISO** (International Organization for Standardization, members in 160+ countries) and **IEC** (International Electrotechnical Commission). Standards are drafted by expert working groups, reviewed by member countries and approved by a two-thirds vote.
+- It uses the **same management-system structure as ISO/IEC 27001** (information security), so it fits with existing security, privacy and risk programs.
+- Organizations can be **certified** by an accredited certification body. Certification covers the standard **as a whole**; there is no partial certification.
 
-*Module 7 defined governance; Module 8 identified external expectations*
+## 2. Ten clauses
+| Clause | Title | In plain words |
+|---|---|---|
+| 1–3 | Scope, normative references, terms | Informational, not audited |
+| 4 | Context of the organization | Understand internal and external factors; define the AIMS scope |
+| 5 | Leadership | Top management commitment, AI policy, roles and accountability |
+| 6 | Planning | AI risk assessment, risk treatment, objectives |
+| 7 | Support | Resources, competence, awareness, communication, documents |
+| 8 | Operation | Operational controls across the AI lifecycle |
+| 9 | Performance evaluation | Monitoring, measurement, internal audit, management review |
+| 10 | Improvement | Corrective action and continual improvement |
 
-- **Governance framework:** Defines authority, commitments and the way decisions are made.
-- **AI management system (AIMS):** Institutionalizes those commitments through roles, processes, resources and evidence.
-- **ISO/IEC 42001:** Specifies requirements for establishing, maintaining and improving an AIMS.
+*Based on Table 5.1 (Doshi, 2026).* **Clauses 4–10 are mandatory** for certification.
 
-ISO and IEC publish the standard. Organizations can seek independent certification of their management system within a defined scope. Certification is not evidence that every model is flawless or that all laws are met. An AIMS can build on existing quality, information security and risk management systems.
+## 3. Annex A and the Statement of Applicability
+There are four annexes: **A** reference AI controls, **B** implementation guidance, **C** mapping to other standards (such as ISO/IEC 27001), **D** sector and use-case considerations.
 
-## Seven mandatory requirements clauses
+**Annex A control areas:** governance and accountability · AI risk management · data governance · AI lifecycle management · transparency and explainability · human oversight and intervention · security and resilience · monitoring, logging and performance evaluation · incident management and corrective action · third-party AI management.
 
-*Clauses 1–3 are introductory; clauses 4–10 establish the AIMS*
+The **Statement of Applicability (SoA)** lists, for every Annex A control, whether it is **applicable**, **why**, and **how it is implemented**. Exclusions must be justified. Auditors use it as key evidence that risks were assessed systematically.
 
-- **Plan: 4, 5, 6:** Context and scope; leadership and policy; planning and risk.
-- **Enable: 7:** Resources, competence, communication and documented information.
-- **Do: 8:** Operate the planned processes and controls.
-- **Check and improve: 9, 10:** Performance evaluation, internal audit, management review and continual improvement.
+*Campus example (invented):* Human oversight — applies, because admissions decisions affect people and a person reviews every decline. Third-party AI — applies, because the chatbot is bought and the vendor is assessed before contract. Model training — not applicable, because the university buys models and trains none (reason recorded).
 
-This grouping is a teaching interpretation of the standard's management-system cycle. Formal clause titles are: 4 Context of the organization; 5 Leadership; 6 Planning; 7 Support; 8 Operation; 9 Performance evaluation; 10 Improvement. Clauses 1–3 cover scope, normative references, and terms. Use authorized copies of the standard for exact requirements.
+## 4. The road to certification
+1. **Write an AI governance policy** aligned with the standard.
+2. **Run a gap assessment** against the requirements and assign fixes.
+3. **Prepare the SoA.**
+4. **Implement and keep evidence**: risk and impact assessments, data checks, bias tests, documentation, human review, monitoring.
+5. **Certification audit** by an accredited body.
 
-## Controls make the management system operational
+Case study: a lender using AI for loans found no AI-specific impact assessment, an incomplete inventory, weak data quality and bias checks, limited explainability, and no defined human oversight or monitoring, and assigned each gap to an owner.
 
-*Annex A helps select and justify controls*
+## 5. What auditors look for
+The auditor does not only check that documents exist. They want **objective evidence** that the system is established, followed, monitored and improved, and may interview staff.
+- **AI inventory**: systems in scope, purpose, owner, data, risk class, status.
+- **Risk assessment and treatment**: risks found, plans made, owners assigned, controls implemented.
+- **Roles and responsibilities**: assigned, understood, with authority and resources.
+- **Controls in operation**: data, oversight, transparency, security, lifecycle, monitoring, third parties.
+- **Policies and procedures**: approved, communicated, followed.
+- **Monitoring and measurement**: results, risk indicators, incident records.
+- **Incidents and corrective action**: recorded, investigated, fixed, re-checked.
+- **Internal audit and management review**: done on a schedule, with follow-up.
+- **Training, documented information and continual improvement.**
 
-- **Risk assessment:** Understand the risks and impact of using LoanAssist.
-- **Controls:** Choose appropriate measures for policy, data, lifecycle, accountability and monitoring.
-- **Statement of Applicability (SoA):** Record applicable controls, implementation status and justification for inclusion or exclusion.
-- **Evidence:** Show how the selected controls operate in practice.
+A well-written policy that is not followed leads to **findings (nonconformities)**.
 
-Annex A is the reference control set; B offers implementation guidance; C addresses AI-related organizational objectives and risk sources; D covers use across domains or sectors. Common control topics include policies, internal organization, resources, impact assessment, lifecycle, data, information for interested parties, use and third-party/customer relationships. The SoA records necessary controls and justifications; additional controls may be needed. An example: a vendor model is assessed even if the bank does not train its own models.
+## 6. Common pitfalls
+IT-only ownership · chasing the certificate · policies on paper · incomplete inventory · SoA as a formality · weak management support · ignoring third-party AI · treating it as a one-time project. *(Chapter 5.)* The goal is governance that keeps working after the audit.
 
-## Governance structure: who is accountable?
+## 7. Choosing a framework
+| Our situation | Good starting point | Why |
+|---|---|---|
+| Just starting with AI; no AI law applies yet | OECD AI Principles | Direction without heavy process |
+| Ready for detailed policies but want flexibility | NIST AI RMF | Four functions; you choose how to apply them |
+| Need a formal, organization-wide, auditable system, maybe certification | ISO/IEC 42001 | Management system with roles, controls and audit |
+| Serve people in the EU | EU AI Act | It is law: first check whether it applies |
 
-*Establish ownership rather than a separate committee for every issue*
+*Based on Chapter 11.* The instruments are **complementary**: OECD says what good looks like, NIST says which risk activities to run, ISO says how to build them into the organization, and the law says what you must do. ISO has a practical advantage because it is a management system, is implementation-oriented, supports audit evidence, gives enterprise-wide consistency and fits lifecycle thinking. In its mapping tables, the OECD principles and NIST's Govern, Map, Measure and Manage correspond to ISO clauses and Annex A controls, so a well-run ISO system covers much of both. *Counter-view for discussion:* a small organization may find a full management system too heavy, and may start with NIST or the OECD principles.
 
-- **Board and leadership:** Set direction, resources and risk appetite.
-- **Governance committee:** Approve or escalate significant AI uses and risks.
-- **System owner and delivery team:** Own the use case and implement the controls.
-- **Oversight and audit:** Challenge or support controls within their mandates; internal audit provides independent assurance.
+## 8. Build on ISO/IEC 27001
+If you already have an information security management system, you can reuse much of it, though 42001 is not only an extension (security and responsible AI have different goals):
+1. **Review the scope** (it need not be identical).
+2. **Align risk management**: add AI risk criteria (fairness, transparency, safety, oversight) to the existing method and register.
+3. **Align the committee**: widen the existing IT or security committee to include AI.
+4. **Align management review.**
+5. **Align internal audit**, adding AI expertise where needed.
 
-The AI GRC officer coordinates inventory, policies, risk communication and reporting; the officer does not own every system. Business owners, technical teams, data owners, privacy specialists and IT security have dedicated responsibilities. Build on existing committees if they have the mandate, capacity and authority. Independent audit must not run or approve the controls it audits.
+## 9. Governance structure
+![Cartoon: people in a meeting each say "I thought someone else was responsible"; one says "This is why we require a RACI matrix!"](img/fig12_1_raci_cartoon.png)
+*Figure 12.1 — role clarity. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
-## RACI specifies responsibility for an activity
+A structure answers **four questions**: who **owns** the AI system, who **approves** its use, who **monitors** its behavior, and who is **accountable** when something goes wrong. It should build on existing governance and risk arrangements.
 
-*One accountable role per decision, with clear escalation*
+| Role | Main job |
+|---|---|
+| Board and senior management | Set direction, approve policy, define risk appetite |
+| AI governance committee | Review high-risk use cases and significant risks (may be an existing committee) |
+| **AI GRC officer** | Coordinates governance: policies, inventory, risk register, regulation tracking. **Not** the owner of every system |
+| **AI system owner** | Accountable for one system's purpose, risks and lifecycle |
+| Business and AI development teams | Build and run systems; control data, bias and performance |
+| IT and information security | Secure environment, access, logging, incident response |
+| Risk and compliance | Second-line oversight; review high-risk use cases |
+| Legal and privacy | Laws, contracts, data protection, intellectual property |
+| Internal audit | Independent assurance; never runs AI systems |
 
-- **R: Responsible:** Performs the work: the model-validation team tests LoanAssist.
-- **A: Accountable:** Owns the outcome: the named system owner accepts responsibility for validation completion.
-- **C: Consulted:** Offers input: credit-risk, privacy and legal specialists.
-- **I: Informed:** Receives updates: the governance committee and relevant leadership.
+### RACI matrix
+**R**esponsible (does the work) · **A**ccountable (owns the outcome; one per activity) · **C**onsulted · **I**nformed. Selected rows of Table 12.1:
 
-RACI is a way to allocate roles, not an AI standard. One accountable role for each activity avoids ambiguity; responsibility can be shared where the process requires it. For high-risk launch, assign a separate approval activity: committee or delegated senior leader is accountable, owner prepares recommendation, risk and legal are consulted. Independence applies to internal audit.
+| Activity | Board | AI cttee | GRC officer | System owner | Dev team | Risk/ compl. | Legal/ privacy | Security | Audit |
+|---|---|---|---|---|---|---|---|---|---|
+| Approve AI governance policy | A | R | C | I | I | C | C | C | I |
+| Maintain AI inventory | I | I | R | A | C | C | I | C | I |
+| Conduct AI risk assessment | I | C | R | A | C | C | C | C | I |
+| Regulatory and legal assessment | I | C | R | C | I | C | A/R | I | I |
+| Approve high-risk AI system | A | R | C | C | C | C | C | C | I |
+| Monitor AI system | I | C | C | A | R | C | C | R | I |
+| Manage AI incidents | I | C | R | A | R | C | C | R | I |
+| Independent governance audit | I | I | C | C | I | C | C | C | A/R |
 
-## From policy to evidence
+Disagreements (for example between the business owner and Legal) are escalated to the committee or senior management. Customize the matrix: not every organization has all these roles.
 
-*Each document serves a distinct function*
+**Typical pitfalls:** a separate structure when an existing committee could do it · no named owner per system · the GRC officer becoming the owner of everything · a committee with no real authority · no escalation path · governance as a one-time activity · weak evidence · no independent assurance.
 
-- **Policy:** What and why: define approved use and required review.
-- **Procedure and guideline:** How and who: operational steps and recommended practices.
-- **Template and checklist:** Standardize how staff record decisions and assessments.
-- **Record and evidence:** Show what actually happened: approval, validation result, log or action.
+## 10. Governance documents
+![The five levels of AI governance documents: policy, procedures, guidelines, templates and checklists, records and evidence](img/fig13_2_doc_hierarchy.png)
+*Figure 13.2 — from intent to evidence. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
-The five levels are policy, procedures, guidelines, templates/checklists, and records/evidence. Typical governance documents include AI inventory, use-case proposal and approval, impact assessment, risk register, vendor assessment, model documentation, monitoring logs, incident records, change approvals, committee and training records, and audit evidence. The AI policy sets scope, objectives, principles, risk approach, roles, ownership, controls, oversight, exceptions, reviews and updates. Avoid creating documents that staff never use.
+**Policy** (what and why) → **Procedures** (how and who) → **Guidelines** (recommended practice) → **Templates and checklists** (make it repeatable) → **Records and evidence** (prove it was done).
 
-## A certification audit assesses the management system
+Documents a program typically needs: AI governance policy · use-case assessment and approval form · AI system inventory · impact assessment · risk assessment and risk register · vendor and third-party assessment · model and system documentation · monitoring and review records · incident procedure and records · change management records · committee records · training records · governance review and audit records.
 
-*The path to certification is a systematic evidence exercise*
+Example of change management: a loan model that only recommended now decides loans automatically. That is a significant change, so it needs a new risk and impact assessment and approval.
 
-- **Establish:** Scope, policy, roles, objectives and gap assessment.
-- **Implement:** Assess impacts and risks, select controls and prepare the SoA.
-- **Verify:** Monitor results, conduct internal audit and management review, correct gaps.
-- **External assessment:** An independent certification body assesses the AIMS against requirements.
+### What an AI governance policy contains
+Purpose and objectives · scope and applicability · governance principles · roles and responsibilities · AI risk management · AI use-case governance · data governance for AI · model and system governance · human oversight and accountability · third-party and vendor governance · security and resilience · compliance and legal alignment · incident management and response · documentation and record keeping · training and awareness · monitoring, review and continuous improvement · exceptions and non-compliance · policy approval, review and maintenance. *(Figure 13.3.)* The policy should cover built, bought and third-party AI, including generative AI tools.
 
-Certification is optional unless required by another obligation. The textbook's five steps are policy, gap assessment, SoA, implement and keep evidence, then certification audit; this slide groups the same process in operational order. Relevant evidence includes inventory, risk and impact assessment, working controls, ownership, monitoring, incident correction, training, review and audit. Passing a certification audit does not eliminate risk or replace compliance checks.
+## 11. Common Misconceptions
+- **"Certification means we have a policy."** No. Auditors want evidence that controls run in practice.
+- **"AI governance is an IT job."** No. It needs business, legal, risk, privacy, security and leadership.
+- **"The AI GRC officer owns every AI system."** No. The officer coordinates; owners are accountable.
+- **"We must build a brand-new committee."** Not necessarily. An existing risk, technology or compliance committee can take it on.
+- **"The SoA is a form to fill in."** No. It records which controls apply to real risks, with reasons.
+- **"One person can both run and audit the system."** No. Audit must be independent.
 
-## The first governance package for LoanAssist
+## 12. Summary
+- **ISO/IEC 42001** is a certifiable management-system standard for AI: clauses 4–10, Annex A controls and the SoA.
+- Certification needs **evidence** that governance works in practice.
+- OECD, NIST AI RMF, ISO/IEC 42001 and the law are **complementary**; first ask which laws apply.
+- A governance structure answers **who owns, approves, monitors and is accountable**; a **RACI matrix** makes it clear.
+- A **hierarchy of documents** turns policy into evidence; build on existing GRC systems.
 
-*Use a small set of linked records, not isolated paperwork*
+## Review Questions
+1. What is an AI Management System, and why is ISO/IEC 42001 called a management-system standard?
+2. Which clauses are mandatory for certification? Name three of them and their purpose.
+3. What is a Statement of Applicability and why do auditors value it?
+4. List the steps on the road to certification. Why is a gap assessment useful?
+5. Give four kinds of evidence an auditor may ask for.
+6. In which situations would you start with the OECD principles, the NIST AI RMF or ISO/IEC 42001?
+7. What do R, A, C and I stand for? Why should each activity have only one A?
+8. Why is the AI GRC officer not the owner of every AI system?
+9. Name the five levels of the document hierarchy and give one example of each.
 
-- **System inventory:** Purpose, scope, model/vendor, owner, status and risk class.
-- **Approval record:** Conditions, reasons, oversight plan and escalation authority.
-- **Risk register and SoA:** Risks, responses, selected controls, justifications and evidence.
-- **Review and audit schedule:** When to measure, reassess and independently test the system.
-
-Treat the package as a living set of records. When a tool changes from recommendation to automatic decisions, reassess impact/risk and seek appropriate approval. Align with ISO 27001 or existing GRC systems where applicable, especially scope, risk criteria, committee, review and audit. ISO 42001 focuses on AI management, whereas ISO 27001 focuses on information security.
-
-## Practical activity
-Build a governance package for LoanAssist: name its accountable owner, assign RACI for validation and launch approval, write one policy and one operational procedure, define three inventory fields, and describe one control and the evidence an independent reviewer needs. Explain why the system owner cannot independently audit their own work.
-
-## Review and discussion
-- What problem does this module solve within the overall governance system?
-- Explain two distinctions that would prevent ambiguity in practice.
-- Apply a concept to LoanAssist, and identify the responsible owner or evidence where relevant.
-
-## References and further reading
-
-- Doshi (2026), chapters 5, 11–13.
-- ISO/IEC 42001:2023: https://www.iso.org/standard/42001
-- ISO certification: https://www.iso.org/certification.html
-
-The fictional bank and examples are teaching illustrations, not actual organizations or legal advice. Check applicable law and current issuer requirements before acting.
+---
+*Figures in these notes and slides are reproduced from Hemang Doshi, AI Governance in Practice (Packt, 2026), for internal University of Petra classroom use. The University of Petra scenario in the activity is fictional.*
