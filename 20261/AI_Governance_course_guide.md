@@ -22,3 +22,14 @@ Start with the question on each cover. Introduce the fictional case, then explai
 ## Editing this course
 
 The source of the new lecture sequence is `AI_Governance_course_source.txt`. The generator `site/build_governance.py` builds the Markdown lecture notes, both slide palettes, and the activity PDFs. From the semester directory, execute `python site/build_governance.py` in a Python environment with ReportLab. For new content edits, change the source text and regenerate instead of modifying the PDF files directly. Keep legal and certification details under review and consult the official sources linked in the notes. The prior material remains recoverable from repository history.
+
+## Publishing changes
+
+Before committing changes to the module list or downloadable assets, regenerate the student download table using the existing course publishing scripts:
+
+```bash
+python3 20261/site/build.py
+python3 20261/site/publish_release.py --write-readme --no-push
+```
+
+Commit the regenerated README together with the changed course files. The publishing workflow requires the generated table to match exactly, including spacing. A change under `20261/` on `main` triggers a new site build and release update.
