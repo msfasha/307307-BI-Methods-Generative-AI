@@ -75,7 +75,6 @@ PDFs and ZIPs download when clicked; notebooks open in the browser.
 - **Module 11: Lifecycle, Incidents and Audit**
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-11-slides.pdf)
   - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-11-activity.pdf)
-
 - **Module 12: Professional Certifications and Career Pathways**
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-12-slides.pdf)
   - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-12-activity.pdf)
