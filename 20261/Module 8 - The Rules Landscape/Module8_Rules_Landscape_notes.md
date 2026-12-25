@@ -1,171 +1,190 @@
-# Module 8 — The Rules Landscape: EU AI Act, NIST AI RMF and OECD (Lecture Notes)
-**Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
-**Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 4, 6, 7 and 8.
+# Module 8 — The Rules Landscape
 
-> Module 7 explained what governance is inside an organization. This module looks outside: **which laws, standards and frameworks must an organization deal with, and how binding are they?** We learn the three kinds of rules, study the **EU AI Act** (a law), the **NIST AI RMF** (a framework) and the **OECD AI Principles** (shared values), and see why a smart organization builds **one program that meets many rules**. ISO/IEC 42001 gets its own module next. In the activity you apply the rules to six fictional campus AI tools.
+**307307 · University of Petra · BI Methods for Generative AI**
 
-![Cartoon: a stressed professional behind a stack of books titled EU AI Act, GDPR, ISO/IEC 42001, NIST AI RMF, OECD AI Principles and IEEE 7000 Series](img/fig4_1_simplification.png)
-*Figure 4.1 — many rules at once. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
+> The vendor says, “We follow NIST.” What evidence would convince you to let the bank use its lending model?
 
-## Learning Objectives
-By the end of this module you should be able to:
-- Tell apart a **regulation**, a **standard** and a **framework**, and say which are legally binding.
-- **Classify** an AI system under the EU AI Act's **four risk levels** and name the main duties of **providers and deployers**.
-- Describe the **four functions** of the NIST AI RMF and how **profiles** support a gap analysis.
-- Explain the **five OECD AI principles** and why governance programs share **common themes**.
+Module 7 asked who controls the model. This time the bank must identify which outside requirements apply, what risks to test and what it owes applicants. By the end, you should be able to defend a scope decision, distinguish the parties’ duties and use pilot data to recommend a response.
 
-## 1. Regulation, standard, framework
-| Kind | Legally binding? | What it is | Example |
-|---|---|---|---|
-| **Regulation** | Yes | Rules issued by governments or regulators, with penalties | EU AI Act, GDPR |
-| **Standard** | No, unless required | Documented requirements for consistent practice; certification possible | ISO/IEC 42001 |
-| **Framework** | No, unless required | Structured guidance and good practice for one area | NIST AI RMF |
+All bank facts and numbers are fictional. The EU exercise uses Regulation (EU) 2024/1689 as adopted. Assume the relevant provisions apply for the exercise. For a real decision, check the current text, dates, exemptions and sector rules with qualified counsel.
 
-A standard or framework becomes mandatory when a law, a contract or a certification commitment requires it. Almost every country has AI rules or is writing them, and they all build on the Responsible AI principles from Module 7.
+## 1. Sources of authority
 
-## 2. The landscape at a glance
-| Name | Type | Issued by | Main focus |
-|---|---|---|---|
-| EU AI Act | Regulation | European Union | Risk-based AI law for providers and deployers |
-| GDPR | Regulation | European Union | Privacy and data protection, including AI |
-| US Executive Order on AI (2023) | Directive | US government | National AI safety direction to agencies |
-| ISO/IEC 42001 | Standard | ISO and IEC | Management system for AI governance |
-| NIST AI RMF | Framework | NIST (USA) | Risk-based management of AI risks |
-| OECD AI Principles | Framework | OECD | High-level principles for trustworthy AI |
-| IEEE 7000 series | Framework | IEEE | Ethical design of AI and autonomous systems |
-| WEF AI Governance Playbooks | Framework | World Economic Forum | Board-level and industry good practice |
+*Doshi, AI Governance in Practice (2026), chapters 4, 6–8*
 
-*Based on Table 4.1 (Doshi, 2026).* **Update:** the table lists the 2023 US executive order, but it was withdrawn in January 2025. US practice now relies on agency guidance and voluntary frameworks such as NIST.
+### The Rules Landscape
 
-**GDPR in one paragraph.** Because most AI systems use personal data, GDPR matters: organizations need a lawful basis, a clear purpose, only the data necessary, accurate data, retention limits, security, a data protection impact assessment for high-risk processing, and safeguards (information, human intervention, the right to contest) for solely automated decisions with significant effects.
+A payroll system passed weekly income into a monthly field. A technically successful transfer understated income. Now an EU subsidiary wants the same product. A process claim tells us little about whether the error was fixed or which law applies.
 
-## 3. The EU AI Act
-The world's first comprehensive AI law. It is **legally binding** and **risk-based**.
+- **The bank** — A Jordanian bank tests a vendor’s lending model. Officers make the final decision.
+- **The claim** — “We follow the NIST AI Risk Management Framework.”
+- **Your decision** — Is that enough to launch? What would you ask the vendor to show you?
 
-**Who must comply?** Anyone whose AI system is placed on the EU market, put into service in the EU, or produces outputs that affect people in the EU, wherever the organization is based.
+**Start with the decision the model influences and the people affected.**
 
-**What is an AI system?** A machine-based system with some autonomy that infers from data how to produce predictions, recommendations or decisions. Fixed-rule software without learning or inference is generally not covered.
+### Which source answers which question?
 
-**Roles.** The duties you carry depend on your role:
-- **Provider**: develops an AI system or puts it on the market under its own name.
-- **Deployer**: uses an AI system in its own operations.
-- **Importer**: brings a non-EU provider's system onto the EU market.
-- **Distributor**: makes a system available without changing it.
+A procurement contract can require a supplier to deliver a risk report based on a voluntary framework. The agreed delivery duty comes from the contract. A certification also has a defined scope. Ask which business units and activities it covers before relying on it.
 
-Example: a company that builds an employment-screening system is the provider; the organization that uses it to screen applicants is the deployer. This is the same logic as the A, B, C case in Module 7.
+- **Regulation** — The EU AI Act sets binding duties within its scope. Who must do what?
+- **Standard** — ISO/IEC 42001 specifies requirements for an AI management system. How is oversight organized?
+- **Framework** — NIST AI RMF 1.0 offers voluntary guidance. How will the bank identify and manage risk?
+- **Principles** — OECD values guide judgment. What outcomes matter for people affected by AI?
 
-### Four risk levels
-| Level | Rule | Examples |
-|---|---|---|
-| **Prohibited** (unacceptable risk) | Banned | Social scoring, manipulative AI, real-time biometric surveillance in public (limited exceptions), emotion recognition at work or school |
-| **High** | Allowed only with strict requirements | Recruitment, credit scoring and loans, medical devices, exam and student assessment, critical infrastructure |
-| **Limited** (transparency risk) | Tell people it is AI | Chatbots, AI-generated images, audio and video |
-| **Minimal** | No special legal duties | Spam filters, video games, movie and music recommendations |
+**Ask who issued the document, whom it covers and what gives it force.**
 
-*Based on Tables 8.1 and 8.2 (Doshi, 2026).* **The category depends on the purpose and context, not only on the technology.** Facial recognition used to unlock an office door has limited rules; the same technology used for real-time identification in public spaces is prohibited. Always get legal advice for the final classification.
+### Where should the Jordanian bank start?
 
-### Classify it in four steps
-1. **Define the purpose**: what is the system for, and how are its outputs used?
-2. **Prohibited?** If yes, it cannot be used.
-3. **In a high-risk area?** Recruitment, credit, health, education, biometrics, essential services. If yes, strict rules apply.
-4. **A transparency duty?** Chatbot or AI-generated content: limited risk. Otherwise: minimal risk.
+Start with the regulated institution and the service. Ask compliance staff to identify applicable CBJ provisions and record their interpretation. National policy helps explain priorities. For a customer complaint, the reviewer still needs a specific procedure and authority to act.
 
-Write down your reasoning, and **reassess** when a feature or the purpose changes. (Example: a bank assistant that gives general information later gains a creditworthiness feature and becomes high risk.)
+- **Sector oversight** — Check Central Bank of Jordan (CBJ) expectations for ownership, risk review and customer explanations.
+- **National direction** — Jordan’s AI and Data Strategy describes national priorities and coordination across institutions.
+- **Bank evidence** — Request the named owner, review procedure and a file showing how an officer corrected an error.
 
-### What high-risk providers must do
-Risk management system (Art. 9) · data governance (Art. 10) · technical documentation (Art. 11) · automatic record-keeping (Art. 12) · information for deployers (Art. 13) · human oversight (Art. 14) · accuracy, robustness and cybersecurity (Art. 15) · conformity assessment and CE marking, post-market monitoring and serious-incident reporting. **Deployers** must use the system as instructed, keep human oversight, monitor it, and make sure its use is not unlawful or discriminatory.
+**A document called a framework can come from a sector regulator. Check its authority.**
 
-![Cartoon: a boardroom asks why the AI compliance budget is so big; the answer is that the EU AI Act has a bigger budget for penalties](img/fig8_1_eu_penalties.png)
-*Image 8.1 — penalties make compliance a board-level topic. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
+## 2. EU AI Act
 
-### Penalties and enforcement
-| Violation | Maximum fine (whichever is higher) |
-|---|---|
-| Prohibited AI practices | €35 million or 7% of worldwide annual turnover |
-| High-risk obligations not met | €15 million or 3% of worldwide annual turnover |
-| Misleading information to authorities | €7.5 million or 1.5% of annual turnover |
+*Regulation (EU) 2024/1689, Arts. 2, 3, 5, 6 and 50, Annex III point 5(b)*
 
-*Table 8.3 (Doshi, 2026).* National authorities can investigate, audit, order corrective action, and restrict or withdraw systems, in a proportionate, risk-based way. Anyone can complain to their national market surveillance authority. *Check the official EU page for the Act's application dates, which are phased in.*
+### Does the EU AI Act reach this use?
 
-## 4. The NIST AI Risk Management Framework
-NIST is a US government standards agency, **not a regulator**. Its AI RMF is **voluntary, flexible and technology-neutral**, yet widely used. It rests on **seven traits of trustworthy AI**: valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed.
+For the Amman pilot the facts establish no EU trigger. For the subsidiary, the deployer is established in the Union. Document the legal entity, where the system is offered and who uses the output. Check exclusions before classifying the use.
 
-It is organized as **Functions → Categories → Subcategories** (4 functions, 19 categories, 72 subcategories):
-| Function | Categories | Subcategories | Purpose |
-|---|---|---|---|
-| **Govern** | 6 | 19 | Policies, roles, accountability, culture, stakeholder and third-party processes |
-| **Map** | 5 | 18 | Understand context, purpose, stakeholders, risks, benefits and impacts |
-| **Measure** | 4 | 22 | Measure and monitor risks, performance and trustworthiness |
-| **Manage** | 4 | 13 | Prioritize and treat risks; respond, recover and improve |
+- **Amman pilot** — The bank operates in Jordan. Assume no EU market, establishment, output use or other EU connection.
+- **EU subsidiary** — An EU-based bank uses the same system to recommend decisions on personal loans.
+- **Cross-border variant** — The model runs in Amman, but an EU office uses its output. Check Article 2 even though the server is abroad.
 
-*Table 6.1 (Doshi, 2026).* You do **not** have to apply every subcategory: an organization that only buys third-party AI may skip those about building its own models.
+**The server location alone cannot settle territorial scope.**
 
-**Putting it to work.**
-- **Profiles**: a *current profile* says what you do now, a *target profile* says what you want. The difference is your gap and your to-do list. (Example: for GOVERN 1.1, current "AI laws are identified but not documented or reviewed", target "documented, assigned to owners and reviewed periodically".)
-- **Playbook**: practical suggestions for each subcategory.
-- **Crosswalks**: show how the AI RMF lines up with other frameworks such as ISO/IEC 27001, so you do not repeat work.
-- Treat the checklist as an **implementation tool, not a tick-box list**: pick relevant subcategories, assess current state, find gaps, assign owners, keep evidence, review again.
+### Four common labels for AI risk
 
-## 5. The OECD AI Principles
-The OECD has 38 member countries. Its AI Principles (adopted 2019, the first intergovernmental AI standard; updated May 2024 for generative AI, safety, information integrity, privacy, copyright and sustainability) are **not legally binding** but have shaped the EU AI Act and ISO/IEC 42001. They are technology-neutral and apply to developers, deployers and buyers across the lifecycle.
-1. **Inclusive growth, sustainable development and well-being**: benefit people and the planet, including AI's energy use.
-2. **Respect for the rule of law, human rights and democratic values, including fairness and privacy.**
-3. **Transparency and explainability**: people know when AI is used and can understand outcomes.
-4. **Robustness, security and safety** throughout the lifecycle.
-5. **Accountability**: clear roles for who answers for the system.
+The textbook uses “limited risk” for certain transparency cases. The Act sets separate tests. Check prohibited practices first, then high-risk routes under Article 6, then relevant disclosure duties. Article 50 includes an exception when the AI interaction is obvious in context.
 
-Practice examples: assess social impact before approving a hiring tool; test for bias across groups; disclose chatbot use; test regularly and monitor for drift; name an owner for each AI system and give people a way to appeal.
+- **Prohibited practices** — An example is workplace emotion inference outside the medical or safety exceptions.
+- **High risk** — A system that materially influences an individual’s creditworthiness assessment falls under Annex III 5(b).
+- **Specific transparency** — For a customer chatbot, check whether users must be told they are interacting with AI.
+- **Minimal risk** — An ordinary spam filter illustrates a use with few AI Act duties. Other laws may still apply.
 
-## 6. One program, many rules
-| OECD principle | ISO/IEC 42001 | NIST AI RMF |
-|---|---|---|
-| Inclusive growth and well-being | AI policy, objectives, risk assessment, continual improvement | Govern and Map: impacts, benefits and costs |
-| Human rights and fairness | Data governance, human oversight, bias controls | Map, Measure (bias), Manage |
-| Transparency and explainability | Documentation, communication, disclosure | Map, Measure (explainability), Manage |
-| Robustness, security and safety | Lifecycle controls, monitoring, incident management | Measure and Manage |
-| Accountability | Leadership, roles, governance structures, audits | Central to Govern |
+**These teaching labels can overlap. Transparency duties can also apply to high-risk systems.**
 
-*Based on Table 7.1 (Doshi, 2026).* Table 4.2 (Doshi, 2026) compares six sources (OECD, ISO/IEC 42001, NIST AI RMF, EU AI Act, WEF, IEEE) against the twelve Responsible AI principles. Accountability, fairness, transparency, explainability, security, safety, human oversight and compliance appear in all six. **Practical lesson:** do not build six programs. Find the common requirements, build shared controls once, then add the extras that a specific law demands.
+### One model, two intended uses
 
-## 7. Common Misconceptions
-- **"All AI rules are laws."** No. Only regulations bind. Standards and frameworks are voluntary unless a law or contract requires them.
-- **"The EU AI Act only applies to European companies."** No. It follows the system and its effects on people in the EU.
-- **"Risk level depends on the technology."** No. It depends on the purpose and context (facial recognition example).
-- **"A system keeps the same risk level for life."** No. Reassess when features or purpose change.
-- **"We bought the tool, so the vendor carries all duties."** No. The provider and the deployer each have duties.
-- **"The NIST AI RMF is a checklist to complete."** No. Use the relevant subcategories to find and close gaps, and keep evidence.
+Article 6(3) allows a narrow exception for certain low-impact Annex III tasks. An Annex III system that profiles people remains high risk. In this case the score materially affects access to credit. A human signature alone does not change that fact. Ask whether a fraud flag also changes a credit score.
 
-## Jordanian context: sector regulation and national strategy
+- **Creditworthiness** — A score changes whether a person gets a loan. It materially influences the decision even when an officer signs.
+- **Fraud detection only** — A tool flags suspected financial fraud. Annex III 5(b) expressly excludes this purpose.
 
-The **Central Bank of Jordan's Regulatory Framework for AI Uses in the Jordanian Banking Sector** (v1.0, July 2025) is a local example of sector-specific governance expectations. Sections 1 and 2 (pp. 10–13) describe an oversight committee or equivalent body, defined responsibilities, alignment with institutional objectives and risk appetite, risk classification (low, medium, high), human intervention for critical systems, transparency, explainability and periodic reviews for bias. This is the framework's own risk classification; it is not the EU AI Act's classification.
+**The fraud exception concerns one entry. Check other provisions before reaching a conclusion.**
 
-**Jordan's second-generation AI and Data Strategy 2027–2028** is a national strategic document, rather than a bank-level governance framework. Its governance model (p. 12) describes strategic oversight by the National Council for Future Technology, coordination and implementation support by the Ministry of Digital Economy and Entrepreneurship, implementation by government entities, and participation by private-sector, academic and research partners.
+### Who has to produce the evidence?
 
-| Document | Scope | Main governance lesson |
-|---|---|---|
-| CBJ banking AI framework | Banking sector | External expectations translate into institutional roles, risk controls and customer protections. |
-| Jordan AI and Data Strategy 2027–2028 | National | Leadership sets priorities, coordinating bodies guide implementation and responsible entities deliver and report. |
+A provider may commission development and market a system under its own name. A deployer uses the product professionally. For this high-risk credit case the bank must assess potential effects on fundamental rights before first use under the exercise assumptions. Consider affected groups, possible harms, review arrangements and complaint channels. Enforcement and penalties depend on the infringement and actor. See Article 99.
 
-**Discussion:** In Module 7's fictional bank, which governance elements would implement the CBJ expectations? In contrast, consider a hypothetical AI feature in a government digital service such as Sanad: how might public-service rights, access and accountability differ? This question does not claim that Sanad uses the hypothetical feature.
+- **Provider** — The vendor markets the model under its name. Ask for technical documentation, risk controls and conformity evidence.
+- **Deployer** — The bank uses the system under its authority. It assigns competent reviewers, follows instructions and monitors use.
+- **Role change** — If the bank substantially modifies the high-risk system, reassess whether it assumes provider duties.
 
-*Local references: Central Bank of Jordan, الإطار التنظيمي لاستخدامات الذكاء الاصطناعي للقطاع المصرفي الأردني, v1.0 (July 2025), §§1–2; الجيل الثاني من الاستراتيجية الأردنية للذكاء الاصطناعي والبيانات 2027–2028, p. 12.*
+**For the EU credit case, check the deployer’s fundamental rights impact assessment under Article 27.**
 
-## 8. Summary
-- Regulations bind; standards and frameworks guide, unless required by law or contract.
-- The **EU AI Act** is risk-based (prohibited, high, limited, minimal). Purpose and context set the level; your **role** sets your duties; fines can reach 7% of turnover.
-- The **NIST AI RMF** organizes AI risk work into **Govern, Map, Measure, Manage**, and **profiles** show the gap between now and target.
-- The **OECD principles** give five shared values that other rules build on.
-- Rules overlap heavily, so build **one program** with shared controls.
+## 3. Risk management
 
-## Review Questions
-1. What is the difference between a regulation, a standard and a framework? Give one example of each.
-2. Name the four EU AI Act risk levels and one example for each.
-3. Why can the same technology (for example facial recognition) fall into different risk levels?
-4. What is the difference between a provider and a deployer? Give an example of a duty for each.
-5. List the four NIST AI RMF functions and say in one sentence what each does.
-6. What are a current profile and a target profile, and how do they help?
-7. List the five OECD AI principles. Which one do you think is hardest to apply, and why?
-8. Why should an organization look for common themes across AI rules instead of building a separate program for each?
+*NIST AI RMF 1.0, sections 5–6 · Doshi, chapter 6, pp. 77–92*
 
----
-*Figures in these notes and slides are reproduced from Hemang Doshi, AI Governance in Practice (Packt, 2026), for internal University of Petra classroom use. The campus scenario in the activity is fictional. This module gives practical guidance, not legal advice.*
+### What would following NIST look like?
+
+These are four functions of the NIST AI Risk Management Framework. They describe risk work. Module 7’s seven elements describe how the organization assigns and supports that work. For example, a risk team measures errors while a committee decides whether the residual risk is acceptable.
+
+- **Govern** — Name the lending owner and give that person authority to pause recommendations.
+- **Map** — Trace the pay field from payslip to score. Identify applicants whose income may be understated.
+- **Measure** — Compare verified input errors across pay schedules using the same definition.
+- **Manage** — Correct the conversion, review affected decisions and retest before restarting.
+
+**Govern applies throughout. New evidence can send the team back to Map or Measure.**
+
+### Which group has the higher error rate?
+
+A reviewer checked each recorded monthly income against its payslip. Divide the number of incorrect files by all checked files in that group. The pooled rate weights the larger group more heavily. Equal error counts conceal unequal rates. This sample alone cannot establish a cause, discrimination or the impact on final decisions.
+
+- **Weekly pay** — 6 errors in 40 files — 6 ÷ 40 = 15%
+- **Monthly pay** — 6 errors in 160 files — 6 ÷ 160 = 3.75%
+- **All files** — 12 errors in 200 files — 12 ÷ 200 = 6%
+
+**The weekly rate is four times the monthly rate. The gap is 11.25 percentage points.**
+
+### How does a profile expose a gap?
+
+A use-case profile adapts the framework to a particular setting. Compare current and target outcomes to prioritize work. The manual sample gave us one comparison. It does not show that staff can detect the next failure routinely.
+
+- **Current profile** — Reviewers can see an overall rate but must inspect payslips manually to identify pay frequency.
+- **Target profile** — Every application records pay frequency. The system routes missing units to an officer before scoring.
+- **Gap and action** — The data owner adds a required field and tests missing, weekly and monthly inputs. Risk staff verify the results.
+
+**A profile describes desired or observed practices. A metric helps test whether they work.**
+
+## 4. OECD principles
+
+*OECD AI Principles, updated 2024, section 1 · Doshi, chapter 7, pp. 95–100*
+
+### What does the applicant stand to lose?
+
+The OECD groups values differently from Doshi’s twelve Responsible AI principles. For example, transparency and explainability appear together here. The useful question is whether a person can understand and contest an outcome. A notice saying only “AI was used” leaves the income error hidden.
+
+- **Inclusive growth** — Consider well-being and sustainable development. Can workers on irregular pay access the service?
+- **Rights and fairness** — Respect law, human rights, privacy and democratic values. Collect only necessary payroll data.
+- **Transparency** — Explain where AI contributed and how an applicant can challenge a recorded income.
+
+**These are three of the five OECD values-based principles.**
+
+### Who corrects the applicant’s record?
+
+Suppose the bank fixes future conversions but leaves earlier denials untouched. The system may pass fresh tests while existing applicants remain harmed. Ask the owner to identify earlier cases, reassess them and record the outcome.
+
+- **Robustness, security and safety** — Reject ambiguous units before scoring. Protect the source record and keep a manual route available.
+- **Accountability** — Assign a named owner to investigate complaints, correct records and document each reassessment.
+
+**The last two OECD principles connect a technical safeguard to a person who can act.**
+
+## 5. Evidence and decision
+
+*Case synthesis · Doshi, chapters 4 and 6–8 · CBJ §§1–2 · EU AI Act Arts. 26–27*
+
+### Can one record answer several questions?
+
+A crosswalk links a requirement or principle to a control, its owner and the evidence it produces. The mapping is rarely one-to-one. A log can support several reviews, but it may contain sensitive data. Restrict access and define how long the record is needed.
+
+- **Record** — An officer logs the original pay interval, corrected amount, model version, decision and reason.
+- **What it supports** — The log supports an oversight check, a NIST measurement task and an OECD accountability discussion.
+- **What is missing** — One file cannot establish the error rate for every group or replace a required impact assessment.
+
+**Reuse evidence where it fits. Record the remaining gap for each obligation.**
+
+### Would you authorize the next pilot?
+
+Use the fillable activity in groups of three or four. Assign a BI analyst, a lending owner and an applicant advocate. A fourth member can challenge the evidence as an auditor. Allow 30–35 minutes.
+
+- **Scope** — Compare the Jordanian and EU uses. Identify a duty for each party.
+- **Test** — Calculate the new sample rates in the worksheet. Give one alternative explanation for the gap.
+- **Decision** — Recommend a course of action. Name the owner, the evidence needed and a condition for reconsideration.
+
+**Module 9 asks how ISO/IEC 42001 makes this work repeatable.**
+
+## Review questions
+
+1. Why does a supplier’s NIST claim leave the legal question open?
+2. Which fact changes the scope analysis when the EU subsidiary adopts the model?
+3. How does financial fraud detection differ from credit scoring under Annex III?
+4. Give one document or record you would request from each party and explain why.
+5. How do the four NIST functions interact after an input error?
+6. Why did equal counts produce different rates? What does a current profile reveal?
+7. Which OECD principles support a complaint channel and a safe manual fallback?
+8. What can a review log show, and which conclusion would require additional evidence?
+
+## Further reading
+
+- Hemang Doshi, *AI Governance in Practice* (Packt, 2026), chapters 4, 6, 7 and 8.
+- [EU AI Act, adopted text](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), especially Articles 2, 6, 26, 27 and Annex III.
+- [NIST AI RMF 1.0](https://doi.org/10.6028/NIST.AI.100-1), Core and Profiles.
+- [OECD AI Principles](https://www.oecd.org/en/topics/sub-issues/ai-principles.html), five values-based principles.
+- Central Bank of Jordan, *الإطار التنظيمي لاستخدامات الذكاء الاصطناعي للقطاع المصرفي الأردني*, July 2025, sections 1–2. Jordan, *الجيل الثاني من الاستراتيجية الأردنية للذكاء الاصطناعي والبيانات 2027–2028*, p. 12.
+
