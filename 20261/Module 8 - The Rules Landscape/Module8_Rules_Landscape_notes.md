@@ -135,6 +135,21 @@ Practice examples: assess social impact before approving a hiring tool; test for
 - **"We bought the tool, so the vendor carries all duties."** No. The provider and the deployer each have duties.
 - **"The NIST AI RMF is a checklist to complete."** No. Use the relevant subcategories to find and close gaps, and keep evidence.
 
+## Jordanian context: sector regulation and national strategy
+
+The **Central Bank of Jordan's Regulatory Framework for AI Uses in the Jordanian Banking Sector** (v1.0, July 2025) is a local example of sector-specific governance expectations. Sections 1 and 2 (pp. 10–13) describe an oversight committee or equivalent body, defined responsibilities, alignment with institutional objectives and risk appetite, risk classification (low, medium, high), human intervention for critical systems, transparency, explainability and periodic reviews for bias. This is the framework's own risk classification; it is not the EU AI Act's classification.
+
+**Jordan's second-generation AI and Data Strategy 2027–2028** is a national strategic document, rather than a bank-level governance framework. Its governance model (p. 12) describes strategic oversight by the National Council for Future Technology, coordination and implementation support by the Ministry of Digital Economy and Entrepreneurship, implementation by government entities, and participation by private-sector, academic and research partners.
+
+| Document | Scope | Main governance lesson |
+|---|---|---|
+| CBJ banking AI framework | Banking sector | External expectations translate into institutional roles, risk controls and customer protections. |
+| Jordan AI and Data Strategy 2027–2028 | National | Leadership sets priorities, coordinating bodies guide implementation and responsible entities deliver and report. |
+
+**Discussion:** In Module 7's fictional bank, which governance elements would implement the CBJ expectations? In contrast, consider a hypothetical AI feature in a government digital service such as Sanad: how might public-service rights, access and accountability differ? This question does not claim that Sanad uses the hypothetical feature.
+
+*Local references: Central Bank of Jordan, الإطار التنظيمي لاستخدامات الذكاء الاصطناعي للقطاع المصرفي الأردني, v1.0 (July 2025), §§1–2; الجيل الثاني من الاستراتيجية الأردنية للذكاء الاصطناعي والبيانات 2027–2028, p. 12.*
+
 ## 8. Summary
 - Regulations bind; standards and frameworks guide, unless required by law or contract.
 - The **EU AI Act** is risk-based (prohibited, high, limited, minimal). Purpose and context set the level; your **role** sets your duties; fines can reach 7% of turnover.
