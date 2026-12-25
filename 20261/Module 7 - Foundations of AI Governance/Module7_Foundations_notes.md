@@ -31,6 +31,22 @@ AI governance builds on IT governance, adding attention to bias, explainability,
 ![The three core elements of an AI system: data, algorithm and model](img/fig1_1_core_elements.png)
 *Figure 1.1 — from AI Governance in Practice (Doshi, 2026).*
 
+### Why a working IT system can still make poor recommendations
+
+A bank can run a secure, available system that consistently underestimates the income of applicants paid weekly. The payment records load on time and the software runs as designed. The problem lies in what the model infers from those records.
+
+| Question | IT governance | Additional AI governance question |
+|---|---|---|
+| Can we trust the data? | Who can change an income record? | Does the income calculation work for every pay schedule? |
+| Can we trust a release? | Did the team test and authorize the change? | Did performance deteriorate for any applicant group? |
+| How do we detect failure? | Track outages and access errors. | Track incorrect recommendations and investigate disparities. |
+
+**Uncertainty.** Estimated repayment risk describes a prediction. Even a well-calibrated estimate of 10% default risk leaves uncertainty about this applicant. Among many comparable cases assigned that score, we would expect roughly one in ten to default over the specified period.
+
+**Opacity and bias.** An officer may see a score without knowing which inputs influenced it. Past decisions can also shape the training data. If the bank only observes repayment for approved loans, it has little direct evidence of how rejected applicants would have repaid. Removing a sensitive attribute alone leaves this selection problem unresolved.
+
+**Drift and autonomy.** A change in pay schedules can shift the distribution of inputs. A change in economic conditions can alter the relationship between income and default. Both warrant investigation even when code stays fixed. Giving the model authority to send a rejection automatically would also change the consequences of an error. That change needs a fresh approval decision.
+
 ## 2. What is AI governance?
 
 **AI governance is direction, control and accountability for AI.** It establishes who is responsible, how decisions are made and how actions are monitored (Doshi, Ch. 2, p. 15).
@@ -49,6 +65,12 @@ These three words define governance. They are not another list of components. Th
 | Management | Plans and organizes implementation | Assigns teams, resources and validation schedules. |
 | Operations | Carries out daily work | Credit officers review recommendations; technical staff monitor the system. |
 
+### How related concepts fit together
+
+Imagine the bank has access to detailed purchase histories. **AI ethics** asks whether using those records for this purpose is fair and proportionate. **Responsible AI** translates values into expectations such as privacy and fairness. **Governance** assigns the authority to approve or refuse that use and the responsibility to check it.
+
+**Risk management** examines possible harms and ways to reduce them. **Compliance** identifies the obligations that apply and checks adherence. **Assurance** gives decision makers confidence through evidence. An independent **audit** is one way to obtain that assurance. For example, an auditor could compare the approved input list to the fields actually used in a sample of scored applications.
+
 ## 3. The 12 principles of Responsible AI — what we aim to ensure
 
 ![Why intelligence alone is insufficient for Responsible AI](img/fig3_1_intelligence_not_enough.png)
@@ -56,20 +78,20 @@ These three words define governance. They are not another list of components. Th
 
 A technically accurate system can still be unfair, unsafe or difficult to explain. Responsible AI principles set expectations for design, deployment and use. The following **12 principles** are Doshi's synthesis (Chapter 3, pp. 28–45) of overlapping laws, standards and guidance. There is no universal rule that specifies exactly twelve principles.
 
-| # | Principle | Meaning | Bank example |
+| # | Principle | Meaning | What a failure looks like |
 |---|---|---|---|
-| 1 | Accountability | A named owner answers for decisions and outcomes. | Assign a lending-model owner to handle problems and complaints. |
-| 2 | Fairness and non-discrimination | Avoid unjust bias and discriminatory outcomes. | Investigate differences in recommendations for comparable applicants and relevant groups. |
-| 3 | Transparency | Disclose AI's use, purpose and limitations. | Inform customers that AI supports the lending assessment. |
-| 4 | Explainability | Give meaningful reasons for a particular output or decision. | Explain the relevant factors affecting a recommendation. |
-| 5 | Privacy and data protection | Protect personal information and limit its use. | Restrict access to customer financial records and unnecessary retention. |
-| 6 | Security and resilience | Resist attacks and recover from disruptions. | Protect the model and records; maintain a manual review fallback. |
-| 7 | Safety and reliability | Operate as intended and avoid harm. | Validate model performance and refer unreliable recommendations for review. |
-| 8 | Human oversight | Enable people to review, correct or stop the system. | A trained credit officer can override recommendations. |
-| 9 | Risk-based approach | Increase scrutiny as potential harm increases. | Give lending recommendations more scrutiny than a low-impact internal FAQ tool. |
-| 10 | Ethical and responsible use | Use AI for legitimate purposes consistent with organizational values. | Prohibit unauthorized profiling unrelated to credit assessment. |
-| 11 | Continuous monitoring and improvement | Detect problems and improve after deployment. | Monitor error rates, drift and bias; investigate deterioration. |
-| 12 | Compliance with laws and standards | Meet applicable legal and adopted standards requirements. | Identify relevant banking and data-protection obligations and maintain evidence. |
+| 1 | Accountability | A named owner answers for decisions and outcomes. | A complaint circulates between the bank and vendor because neither has authority to correct the decision. |
+| 2 | Fairness and non-discrimination | Avoid unjust bias and discriminatory outcomes. | A postcode acts as a proxy for disadvantage. Compare similar cases and investigate the reason for any gap. |
+| 3 | Transparency | Disclose AI's use, purpose and limitations. | The application form gives customers no indication that a model influences the assessment. |
+| 4 | Explainability | Give meaningful reasons for a particular output or decision. | A letter says only “low score.” A useful explanation identifies a verified factor, such as missing income records, and how to correct it. |
+| 5 | Privacy and data protection | Protect personal information and limit its use. | A team keeps complete purchase histories indefinitely for an unrelated future project. |
+| 6 | Security and resilience | Resist attacks and recover from disruptions. | A service outage leaves officers unable to retrieve records or process cases manually. |
+| 7 | Safety and reliability | Operate as intended and avoid harm. | The model treats missing income as zero and produces a confident rejection recommendation. |
+| 8 | Human oversight | Enable people to review, correct or stop the system. | An officer can click “approve” but lacks time, evidence or authority to challenge the recommendation. |
+| 9 | Risk-based approach | Increase scrutiny as potential harm increases. | The bank uses the same minimal review for a branch-hours assistant and a lending model. |
+| 10 | Ethical and responsible use | Use AI for legitimate purposes consistent with organizational values. | Staff reuse signs of financial distress to target customers with unsuitable offers. |
+| 11 | Continuous monitoring and improvement | Detect problems and improve after deployment. | The team reports an increase in errors every month without assigning anyone to investigate. |
+| 12 | Compliance with laws and standards | Meet applicable legal and adopted standards requirements. | The bank has a policy but cannot show how it checked the applicable requirements. |
 
 **Transparency** concerns what AI is used for and how it is used. **Explainability** concerns why a particular outcome occurred.
 
@@ -77,15 +99,15 @@ A technically accurate system can still be unfair, unsafe or difficult to explai
 
 Doshi introduces these as general organizational governance elements applied to AI (Chapter 2, pp. 16–17). They are organizational mechanisms, not technical AI components.
 
-| # | Governance element | What it does | Bank example |
+| # | Governance element | What it does | What can go wrong without it |
 |---|---|---|---|
-| 1 | Governance committee | Cross-functional oversight and direction. | Business, technology, risk and compliance representatives consider whether the lending model is ready. |
-| 2 | Documented roles and responsibilities | Names who owns decisions, outcomes and risks. | Lending owns the use case; model-risk and technology teams have defined duties. |
-| 3 | Documented policies and procedures | Establishes rules and how to follow them. | Require documented human review; specify the steps credit officers follow. |
-| 4 | Decision-making structure | Defines approval, escalation and rejection routes. | Material model changes require appropriate review and approval before deployment. |
-| 5 | Risk management | Identifies, assesses, treats and monitors risk. | Assess unfair rejection, data leakage, drift and inaccurate recommendations; implement controls. |
-| 6 | Compliance management | Identifies applicable requirements and retains evidence of compliance. | Review banking and data-protection obligations and vendor arrangements. |
-| 7 | Audit | Independently assesses the effectiveness of policies and controls. | Internal audit samples decisions and checks whether staff followed review procedures. |
+| 1 | Governance committee | Cross-functional oversight and direction. | A vendor release goes live on technical approval alone, without considering customer impact. |
+| 2 | Documented roles and responsibilities | Names who owns decisions, outcomes and risks. | The team detects an error but nobody owns the affected applications. |
+| 3 | Documented policies and procedures | Establishes rules and how to follow them. | Different branches handle the same appeal differently. |
+| 4 | Decision-making structure | Defines approval, escalation and rejection routes. | An officer finds a flawed recommendation but has no route for escalating a systemic issue. |
+| 5 | Risk management | Identifies, assesses, treats and monitors risk. | An income conversion error affects hundreds of files before anyone checks for it. |
+| 6 | Compliance management | Identifies applicable requirements and retains evidence of compliance. | A change in applicable requirements never reaches the operating procedure. |
+| 7 | Audit | Independently assesses the effectiveness of policies and controls. | The team that built the control is the only team judging its effectiveness. |
 
 ### Who does what?
 
@@ -148,11 +170,17 @@ The bank is the deployer, and the vendor supplies the system. The vendor should 
 
 | Measure | Example |
 |---|---|
-| Formula | Decisions with documented human review / sampled AI-assisted decisions × 100% |
+| Formula | Sampled decisions with documented human review / sampled AI-assisted decisions × 100% |
 | Illustrative target | 100%, consistent with the fictional bank's proposed policy |
 | Owner and frequency | Lending-system owner reports monthly; missed reviews trigger investigation and correction. |
 
 A KPI is evidence that a governance mechanism operates. It does not by itself prove that decisions are fair or accurate. More risk metrics and audit practices appear in Modules 10 and 11.
+
+### Worked example: a signature can hide a weak review
+
+The BI team samples 50 decisions. All 50 contain an officer signature, but only 42 include the required rationale. The fictional bank defines a documented review as a signature **and** a rationale. The correct KPI is **42 / 50 = 84%**. Eight records need follow-up. The missing evidence alone cannot tell us whether officers skipped the checks or failed to record them.
+
+The **principle** is human oversight. The **governance elements** include a review policy, named responsibilities and independent audit. The **control** requires the officer to verify income and explain the decision before release. The **evidence** includes the original inputs, the officer’s rationale and any override. To check the quality of oversight, an auditor can repeat the income calculation and compare it with the recorded reasoning. A complete form alone cannot establish fairness.
 
 ### Class activity
 
