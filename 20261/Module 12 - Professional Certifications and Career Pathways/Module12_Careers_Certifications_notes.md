@@ -1,122 +1,118 @@
 # Module 12 — Professional Certifications and Career Pathways
-**Course:** 307307 BI Methods for Generative AI · University of Petra · Semester 20261
 
-> Which BI, data and AI career path fits a student's interests?
+**307307 · University of Petra · BI Methods for Generative AI**
 
-## Teaching map
-This module belongs to a continuous fictional bank case (LoanAssist). The course uses four categories: principles (what), organizational structure (who), processes and controls (how), and assurance (proof).
+The bank wants to prevent another lending incident. Different teams need different skills. Choose a role, turn an earlier exercise into evidence of your ability and decide whether a credential would close a genuine gap.
 
-## Learning objectives
-- Compare BI, data engineering, AI governance and risk/audit career paths.
-- Distinguish organizational certification, professional credentials and training certificates.
-- Research suitable credential eligibility, costs, renewal and a practical portfolio plan.
+*Fictional Jordanian bank. All figures, decision rules and assignments are classroom examples.*
 
-## A BI degree opens more than one career path
+## 1. Which job fits the work?
 
-*Different roles deliver different kinds of value*
+### Who would the bank hire for this problem?
 
-- **BI and analytics:** Turn data into decisions: SQL, dashboards, statistics and semantic models.
-- **Data and AI engineering:** Build reliable pipelines, models, agents and applications.
-- **Data and AI governance:** Define policy, ownership, controls and responsible use.
-- **Risk, compliance and audit:** Assess potential failures, obligations and independent evidence.
+Start with the work you enjoy. A job title can cover different tasks across employers. Read the verbs in a vacancy and identify the expected deliverable before selecting a training programme.
 
-Career roles overlap, especially in banks, consulting firms, IT companies and public organizations. Students can specialize or combine capabilities. Certifications are signals of knowledge, not substitutes for a degree, practical projects or experience. This module is career guidance, not an additional memorization topic.
+- **BI analyst** — Explain why the reported rate changed. Produce a dashboard with clear denominators.
+- **Data engineer** — Prevent invalid units entering scoring. Build a validation step with tests.
+- **Governance analyst** — Clarify who authorizes changes. Maintain a control register and collect evidence.
 
-## Understand what a credential actually means
+**Choose a task you can demonstrate to an interviewer.**
 
-*Three distinct forms of certification and evidence*
+### How do risk and audit roles differ?
 
-- **Organizational certification:** Independent assessment of an organization's management system, e.g. ISO/IEC 42001.
-- **Individual professional certification:** A credential testing an individual's knowledge or skills, sometimes requiring experience.
-- **Training certificate:** Evidence of course completion or attendance; check whether an independent exam is required.
+The risk team evaluates exposure and advises on treatment. Management decides what to implement. Audit needs sufficient independence from the work under examination. A student can explore both perspectives by clearly labeling each exercise.
 
-ISO develops standards; it does not itself issue certification. Independent certification bodies assess management systems. Individual credentials related to ISO standards are issued through schemes offered by providers such as PECB. Verify accreditation, recognition, examination and experience requirements before paying.
+- **Risk analyst** — Estimate the remaining exposure after a proposed validation rule.
+- **Control owner** — Implement the hold procedure and correct failed cases.
+- **Auditor** — Compare the required hold with timestamps from the scoring system.
 
-## Governance pathway: begin with foundations
+**Show which decision your evidence supports and who has authority to act.**
 
-*Choose credentials that build on Modules 7–11*
+## 2. Which credential supports that job?
 
-- **ISO/IEC 42001 Foundation (PECB):** Introductory AI management-system knowledge; no work experience required by this scheme.
-- **AIGP (IAPP):** Artificial Intelligence Governance Professional; responsible AI, law and lifecycle governance.
-- **ISO/IEC 42001 Implementer / Auditor:** Provider-specific credentials for building or assessing an AIMS; full lead credentials require experience.
+### What should a BI student compare?
 
-PECB permits provisional implementer/auditor credentials after passing the relevant lead exam and meeting its conditions, without experience; full lead designation requires professional and project/audit experience. IAPP's AIGP aligns particularly well with this course. Check current exam content, fees, maintenance and eligibility on official issuer pages.
+Microsoft’s PL-300 and DP-600 are exam codes. Compare the skills measured with your current work. A student building a first report can start by testing the report against source records before paying for an exam.
 
-## BI and analytics pathway
+- **Power BI analyst** — PL-300 aligns with preparing data, modeling it and building reports in Power BI.
+- **Fabric analytics engineer** — DP-600 aligns with managing analytics assets and semantic models in Microsoft Fabric.
+- **Data engineering** — Check platform-specific paths such as Databricks when target jobs involve pipelines on that platform.
 
-*Develop practical skills, then select credentials that match target jobs*
+**Select a tool because the role uses it. Check the issuer’s current skills outline.**
 
-- **PL-300 (Microsoft):** Power BI Data Analyst Associate: prepare, model, visualize, analyze and secure data.
-- **DP-600 (Microsoft):** Fabric Analytics Engineer Associate: enterprise analytics, semantic models and analytical assets.
-- **Databricks Data Analyst Associate:** SQL, dashboards and analytics on the Databricks platform.
+### What about governance, risk and audit?
 
-PL-300 is a useful early target after practical Power BI work. DP-600 and Databricks Analytics require hands-on preparation; certifications are not mandatory prerequisites for one another. Microsoft learning paths and practice materials are available from official Microsoft Learn. Build a portfolio dashboard that explains business questions, data quality and decisions.
+A training completion certificate records participation or completion. A professional certification follows the issuer’s criteria. Organizational ISO/IEC 42001 certification concerns a defined management system. An individual taking an implementation course earns a different credential.
 
-## Data management and engineering pathway
+- **AI governance** — IAPP’s AIGP focuses on governing AI. Pair study with a documented control decision.
+- **Technology risk** — ISACA’s CRISC focuses on risk and information systems controls.
+- **Information systems audit** — ISACA’s CISA covers audit and assurance. Check experience requirements before planning an application.
 
-*Connect the Big Data course to professional practice*
+**Verify eligibility, costs, renewal and the exact title before enrolling or listing a credential.**
 
-- **CDMP Associate (DAMA International):** Foundation in data management: data governance, quality, architecture, warehousing and integration.
-- **CDMP Practitioner or Master:** More advanced achievement with additional examinations and experience requirements as applicable.
-- **Databricks Data Engineer Associate:** Entry-level platform-specific data engineering tasks.
-- **Databricks Generative AI Engineer Associate:** Develop and evaluate generative AI solutions in the platform ecosystem.
+## 3. What would a portfolio prove?
 
-CDMP is vendor-neutral while Databricks is platform-specific. Consider actual job descriptions and learn transferable skills (SQL, data modeling, data quality, version control, distributed processing and security). Certification-specific requirements change; visit official providers before deciding.
+### Can another analyst reproduce the result?
 
-## Risk and audit pathway
+Use synthetic records only. Define one row per event and retain an application identifier to recognize retries. State whether you count events or applications. Keep source data, transformations and the report together so a reviewer can repeat your calculation.
 
-*These credentials usually become relevant with professional experience*
+- **Input** — 28 events include 4 retries, leaving 24 distinct flagged applications.
+- **Measure** — 3 distinct applications breached the hold rule. The rate is 3 ÷ 24 = 12.5%.
+- **Limitation** — Only flagged applications were examined. The bank-wide breach rate remains unknown.
 
-- **CISA (ISACA):** Information systems audit and assurance.
-- **CRISC (ISACA):** IT risk and information systems control.
-- **AAIA (ISACA):** Advanced in AI Audit; requires an eligible existing professional designation.
-- **AAIR (ISACA):** Advanced in AI Risk; intended for experienced risk professionals with qualifying credentials.
+**A reproducible calculation is stronger than a screenshot alone.**
 
-Do not present advanced credentials as immediately obtainable by every graduating student. ISACA also offers an Artificial Intelligence Fundamentals Certificate for foundational learning. Check exactly which designations and work requirements apply to each credential. A student may prepare for a professional exam before meeting all credential requirements.
+### How would you present the same case?
 
-## Pick a pathway based on the job
+Use a short README to describe the question, data grain, assumptions, instructions and limitations. Add a concrete check. For example, adding another retry must leave the distinct application count unchanged.
 
-*Compare fit before investing money*
+- **BI submission** — A dashboard compares counts and rates and lets a reviewer inspect the denominator.
+- **Engineering submission** — A validation function handles blanks and missing codes with repeatable test cases.
+- **Governance or audit** — A control entry identifies its owner. A separate test compares required and actual hold times.
 
-- **Desired role:** Read actual job requirements and identify the skill gaps.
-- **Credential:** Compare provider, exam objectives, eligibility, total costs and renewal.
-- **Practical evidence:** Build a portfolio project and explain the decisions made.
-- **Learning plan:** Set realistic milestones, practice and evaluate progress.
+**Publish only fictional or synthetic data. Remove actual customer and employer information.**
 
-Example: a BI graduate interested in AI governance may learn SQL and dashboards, take an AIMS foundation course, practice with an AI inventory and risk register and later consider AIGP. A student interested in data engineering may build a pipeline and choose a platform-oriented exam. Certifications do not guarantee employment.
+## 4. What should you do next?
 
-## A portfolio project connects the whole course
+### What is missing from this application?
 
-*Demonstrate both analytics and governance skills*
+Consider a fictional vacancy asking for SQL, Power BI and communication with credit officers. A candidate has completed a dashboard tutorial. Compare the vacancy against evidence the candidate can show today.
 
-- **Build:** Create a dashboard using fictional credit application data.
-- **Govern:** Write a use-case charter, assign an owner and create risk and impact records.
-- **Verify:** Define a fairness metric, monitor outcomes and simulate an incident.
-- **Explain:** Present limitations, controls, evidence and lessons to a reviewer.
+- **SQL** — Write a query that counts distinct applications and verify it against a hand calculation.
+- **Power BI** — Display the denominator beside the breach rate and check how filters affect it.
+- **Communication** — Explain in two sentences why the figure cannot describe the whole bank.
 
-Do not use actual personal or confidential bank data without authorization. Use synthetic data, documented assumptions and a clear purpose. A combined project can demonstrate technical work, stakeholder communication, governance reasoning and professional judgment.
+**Build a small work sample before deciding which exam to take.**
 
-## Practical activity
-Prepare a one-page career development plan. Choose a role, two suitable credentials, official links, current eligibility, estimated exam and renewal costs from the issuer, existing skills, remaining gaps, a portfolio project, and a realistic preparation schedule. Distinguish what you can do before graduation and what requires experience.
+### A four-week plan for the bank project
 
-## Review and discussion
-- What problem does this module solve within the overall governance system?
-- Explain two distinctions that would prevent ambiguity in practice.
-- Apply a concept to LoanAssist, and identify the responsible owner or evidence where relevant.
+Treat this as a sample schedule. Select a manageable deliverable, ask someone else to reproduce it and document corrections. If the evidence points to a different role, revise the plan before committing money.
 
-## References and further reading
+- **Week 1** — Compare two job descriptions. Select one target role and one missing skill.
+- **Week 2** — Build the smallest working version with synthetic data and a clear calculation.
+- **Week 3** — Ask a peer to reproduce the result and test one failure case.
+- **Week 4** — Present a two-minute walkthrough and justify pursuing or deferring a credential.
 
-- IAPP AIGP: https://iapp.org/certify/aigp
-- PECB ISO/IEC 42001: https://pecb.com/en/education-and-certification-for-individuals/iso-iec-42001
-- Microsoft PL-300: https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-300/
-- Microsoft DP-600: https://learn.microsoft.com/en-us/credentials/certifications/exams/dp-600/
-- DAMA CDMP: https://dama.org/certification/
-- Databricks certification catalog: https://www.databricks.com/learn/training/certification
-- ISACA CISA: https://www.isaca.org/credentialing/cisa
-- ISACA CRISC: https://www.isaca.org/credentialing/crisc
-- ISACA AAIA: https://www.isaca.org/credentialing/aaia
-- ISACA AAIR: https://www.isaca.org/credentialing/aair
-- ISACA AI Fundamentals: https://www.isaca.org/credentialing/artificial-intelligence-fundamentals-certificate
-- ISO on certification: https://www.iso.org/certification.html
+**Leave with a work sample, an honest description of your skills and a reasoned next step.**
 
-The fictional bank and examples are teaching illustrations, not actual organizations or legal advice. Check applicable law and current issuer requirements before acting.
+## Workshop and review
+
+A fictional bank vacancy asks for SQL, Power BI and clear explanations. The sample has 42 flagged events including 6 extra retries. Four distinct applications breached the hold rule. Use synthetic data only.
+
+Complete the fillable activity in teams. Then answer these questions individually.
+
+1. How can one incident lead to several portfolio projects?
+2. What does passing an exam establish?
+3. Why include a limitation in a portfolio?
+4. When would postponing an exam make sense?
+
+## Reading
+
+Course synthesis, Modules 7–11 · Microsoft Learn, IAPP, ISACA and Databricks credential guides
+
+- [Microsoft PL-300](https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-300/)
+- [Microsoft DP-600](https://learn.microsoft.com/en-us/credentials/certifications/exams/dp-600/)
+- [IAPP AIGP](https://iapp.org/certify/aigp)
+- [ISACA CISA](https://www.isaca.org/credentialing/cisa)
+- [ISACA CRISC](https://www.isaca.org/credentialing/crisc)
+- [Databricks certification catalogue](https://www.databricks.com/learn/training/certification)
