@@ -4,14 +4,15 @@
 > Which BI, data and AI career path fits a student's interests?
 
 ## Teaching map
-This module belongs to a continuous fictional bank case (LoanAssist). The course uses four categories: principles (what), organizational structure (who), processes and controls (how), and assurance (proof).
+This module connects the governance topics in Modules 7–11 with career choices for BI students. Organize the material around **career direction → credential types → professional pathways → development plan**. Banking, public services and other organizations are possible application contexts, not the basis of the course.
 
 ## Learning objectives
 - Compare BI, data engineering, AI governance and risk/audit career paths.
 - Distinguish organizational certification, professional credentials and training certificates.
 - Research suitable credential eligibility, costs, renewal and a practical portfolio plan.
 
-## A BI degree opens more than one career path
+## 1. Career direction
+### A BI degree opens more than one career path
 
 *Different roles deliver different kinds of value*
 
@@ -22,7 +23,8 @@ This module belongs to a continuous fictional bank case (LoanAssist). The course
 
 Career roles overlap, especially in banks, consulting firms, IT companies and public organizations. Students can specialize or combine capabilities. Certifications are signals of knowledge, not substitutes for a degree, practical projects or experience. This module is career guidance, not an additional memorization topic.
 
-## Understand what a credential actually means
+## 2. Credential types
+### Understand what a credential actually means
 
 *Three distinct forms of certification and evidence*
 
@@ -32,7 +34,8 @@ Career roles overlap, especially in banks, consulting firms, IT companies and pu
 
 ISO develops standards; it does not itself issue certification. Independent certification bodies assess management systems. Individual credentials related to ISO standards are issued through schemes offered by providers such as PECB. Verify accreditation, recognition, examination and experience requirements before paying.
 
-## Governance pathway: begin with foundations
+## 3. Professional pathways
+### Governance pathway: begin with foundations
 
 *Choose credentials that build on Modules 7–11*
 
@@ -42,7 +45,7 @@ ISO develops standards; it does not itself issue certification. Independent cert
 
 PECB permits provisional implementer/auditor credentials after passing the relevant lead exam and meeting its conditions, without experience; full lead designation requires professional and project/audit experience. IAPP's AIGP aligns particularly well with this course. Check current exam content, fees, maintenance and eligibility on official issuer pages.
 
-## BI and analytics pathway
+### BI and analytics pathway
 
 *Develop practical skills, then select credentials that match target jobs*
 
@@ -52,7 +55,7 @@ PECB permits provisional implementer/auditor credentials after passing the relev
 
 PL-300 is a useful early target after practical Power BI work. DP-600 and Databricks Analytics require hands-on preparation; certifications are not mandatory prerequisites for one another. Microsoft learning paths and practice materials are available from official Microsoft Learn. Build a portfolio dashboard that explains business questions, data quality and decisions.
 
-## Data management and engineering pathway
+### Data management and engineering pathway
 
 *Connect the Big Data course to professional practice*
 
@@ -63,7 +66,7 @@ PL-300 is a useful early target after practical Power BI work. DP-600 and Databr
 
 CDMP is vendor-neutral while Databricks is platform-specific. Consider actual job descriptions and learn transferable skills (SQL, data modeling, data quality, version control, distributed processing and security). Certification-specific requirements change; visit official providers before deciding.
 
-## Risk and audit pathway
+### Risk and audit pathway
 
 *These credentials usually become relevant with professional experience*
 
@@ -74,7 +77,8 @@ CDMP is vendor-neutral while Databricks is platform-specific. Consider actual jo
 
 Do not present advanced credentials as immediately obtainable by every graduating student. ISACA also offers an Artificial Intelligence Fundamentals Certificate for foundational learning. Check exactly which designations and work requirements apply to each credential. A student may prepare for a professional exam before meeting all credential requirements.
 
-## Pick a pathway based on the job
+## 4. Development plan
+### Pick a pathway based on the job
 
 *Compare fit before investing money*
 
@@ -85,7 +89,7 @@ Do not present advanced credentials as immediately obtainable by every graduatin
 
 Example: a BI graduate interested in AI governance may learn SQL and dashboards, take an AIMS foundation course, practice with an AI inventory and risk register and later consider AIGP. A student interested in data engineering may build a pipeline and choose a platform-oriented exam. Certifications do not guarantee employment.
 
-## A portfolio project connects the whole course
+### A portfolio project connects the whole course
 
 *Demonstrate both analytics and governance skills*
 
@@ -100,9 +104,9 @@ Do not use actual personal or confidential bank data without authorization. Use 
 Prepare a one-page career development plan. Choose a role, two suitable credentials, official links, current eligibility, estimated exam and renewal costs from the issuer, existing skills, remaining gaps, a portfolio project, and a realistic preparation schedule. Distinguish what you can do before graduation and what requires experience.
 
 ## Review and discussion
-- What problem does this module solve within the overall governance system?
-- Explain two distinctions that would prevent ambiguity in practice.
-- Apply a concept to LoanAssist, and identify the responsible owner or evidence where relevant.
+- Which job description best matches your strengths, and which skills would you need to improve?
+- Distinguish an individual qualification from certification of an organization.
+- What evidence from a portfolio project would convince an employer that you can do the work?
 
 ## References and further reading
 
@@ -119,4 +123,4 @@ Prepare a one-page career development plan. Choose a role, two suitable credenti
 - ISACA AI Fundamentals: https://www.isaca.org/credentialing/artificial-intelligence-fundamentals-certificate
 - ISO on certification: https://www.iso.org/certification.html
 
-The fictional bank and examples are teaching illustrations, not actual organizations or legal advice. Check applicable law and current issuer requirements before acting.
+The fictional examples are teaching illustrations, not actual organizations or legal advice. Check applicable law and current issuer requirements before acting.

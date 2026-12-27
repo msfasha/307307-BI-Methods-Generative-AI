@@ -2,12 +2,16 @@
 **Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
 **Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 9 and 10.
 
-> In the first half of the course we built agents that can think, remember and act. This module asks a different question: **who could be harmed when an AI system gets things wrong, and how should an organization decide what to do about it?** We answer it in two connected steps: an **AI impact assessment** (who is affected, and how?) and an **AI risk assessment** (how likely, how serious, and what will we do?). In the activity you apply both to one fictional case: a scholarship-screening tool.
+> **Central question:** Who could be affected, how serious is the exposure, and what decision follows?
 
 ![Cartoon: the governance officer explains that impact assessment is about customers, employees and stakeholders, not just profitability](img/fig9_1_areas_of_impact.png)
 *Figure 9.1 — impact means impact on people, not only on profit. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
-## Learning Objectives
+
+## Teaching map
+**Impact assessment** → **Risk assessment** → **Risk evaluation and treatment** → **Evidence and decision**.
+
+## Learning objectives
 By the end of this module you should be able to:
 - Explain what an **AI impact assessment (AIIA)** is and why standards and laws ask for one.
 - Describe the **seven steps** of an AIIA and the main **areas of impact**.
@@ -15,14 +19,18 @@ By the end of this module you should be able to:
 - Score a risk using **likelihood × impact** and read off its level.
 - Choose a **treatment** (avoid, reduce, transfer, accept) and record it in a **risk register**.
 
-## 1. Impact first, then risk
+## 1. AI impact assessment
+
+**Teaching distinction.** An impact is an effect on a person, group, society or organization; a risk concerns uncertainty about an outcome and can include the likelihood and severity of negative effects. A risk assessment draws on impact findings rather than replacing them. For a BI example, a credit-risk report may exclude a group of applicants because missing values are mishandled. The impact is unfair denial or delay; the risk source is biased/incomplete data and the control can be data-quality checks plus a human review.
+
+### Impact first, then risk
 An **AI impact assessment** studies how an AI system could affect people, society and the organization, **before and after** launch. It is wider than "will the system fail?": it also asks how decisions made by the system affect fairness, transparency and trust.
 
 An **AI risk assessment** takes those impacts and makes them measurable: how likely is each problem, how serious would it be, and what should we do about it?
 
-Different frameworks use different words (ISO/IEC 42001, the EU AI Act for high-risk systems, the NIST AI RMF, and GDPR data protection impact assessments), but they agree on the basics: find harm early, focus on the people affected, match the effort to the level of risk, write things down, and keep reviewing.
+Different frameworks use different words (ISO/IEC 42001, applicable EU AI Act risk management and fundamental-rights assessment duties, the NIST AI RMF, and GDPR data protection impact assessments), but they agree on the basics: find harm early, focus on the people affected, match the effort to the level of risk, write things down, and keep reviewing.
 
-## 2. Eight areas of impact
+### Eight areas of impact
 A good assessment looks beyond technical performance. An assessment should cover these areas (our scholarship-tool examples in brackets):
 1. **Individuals and fundamental rights** — unfair treatment, privacy, ability to challenge a decision. *(A transfer student is rejected with no appeal.)*
 2. **Ethics and society** — trust, exclusion, over-reliance on automation.
@@ -35,7 +43,7 @@ A good assessment looks beyond technical performance. An assessment should cover
 
 Not every area matters equally for every system. The depth of the assessment should fit the system's purpose, risk and context.
 
-## 3. Seven steps of an AIIA
+### Seven steps of an AIIA
 1. **Understand the system** — what it does, who uses it, what data it needs, who is affected.
 2. **Identify impacts and risks** — fairness, privacy, legal, safety, security, reputation.
 3. **Assess severity and likelihood** — which problems are serious, and which are probable?
@@ -49,7 +57,11 @@ Not every area matters equally for every system. The depth of the assessment sho
 ![Cartoon: "But we completed the impact assessment last year!" — "What if AI changes its mind afterwards?"](img/fig9_2_not_one_time.png)
 *Figure 9.2 — an assessment is not a one-time activity. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
-## 4. Types of AI risk
+## 2. AI risk assessment
+
+**Identify causal chains.** State risks in the form “Because of [source], [event] may occur, leading to [impact].” This structure helps distinguish causes, events and consequences. A vendor model update is a cause; ranking changes are the event; unfair scholarship decisions are the consequence. Risks can overlap across categories, so avoid entering the same exposure several times simply to satisfy a taxonomy.
+
+### Types of AI risk
 | Type | What goes wrong | Scholarship-tool example |
 |---|---|---|
 | Technical | Wrong or worsening outputs | Poor ranking of unusual transcripts |
@@ -61,7 +73,7 @@ Not every area matters equally for every system. The depth of the assessment sho
 
 One situation can involve several types, and reputational risk often amplifies the others.
 
-## 5. The four steps of risk assessment
+### The four steps of risk assessment
 ![Four risk assessment steps: identification, analysis, evaluation, mitigation](img/fig10_1_risk_steps.png)
 *Figure 10.1 — risk assessment steps. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
@@ -70,7 +82,11 @@ One situation can involve several types, and reputational risk often amplifies t
 - **Evaluate** the result against the organization's risk criteria: is it acceptable, or does it need action?
 - **Treat** (mitigate) the risks that need it.
 
-## 6. Scoring a risk
+## 3. Risk evaluation and treatment
+
+**Inherent and residual risk.** Inherent risk is exposure before the selected controls; residual risk is what remains after the controls operate. Example: a biased ranking initially scores 3 × 3 = 9. Testing and meaningful human review may lower likelihood to 1 so the estimated residual score is 1 × 3 = 3, provided evidence supports the estimate. Severity may remain high; rights, safety and legal requirements can override the numerical category. A named decision-maker must accept remaining risk, request additional controls or reject deployment. Review changes in data, context, models, law or incident trends.
+
+### Scoring a risk
 Rate **likelihood** and **impact** from 1 (Low) to 3 (High) and multiply:
 
 | Impact ↓ / Likelihood → | Low (1) | Medium (2) | High (3) |
@@ -85,9 +101,9 @@ Rate **likelihood** and **impact** from 1 (Low) to 3 (High) and multiply:
 | 4–6 | Medium | Needs attention, defined controls and periodic review |
 | Above 6 | High | Immediate action, strong controls, senior management oversight |
 
-*Scoring scheme as in Tables 10.1 and 10.2 (Doshi, 2026). Each organization defines its own scales.* Worked example: a biased ranking with impact 3 and likelihood 3 scores 9, so it is **High**.
+*Scoring scheme as in Tables 10.1 and 10.2 (Doshi, 2026). Each organization defines its own scales; the lowest possible score on the 1–3 scales is 1.* Worked example: a biased ranking with impact 3 and likelihood 3 scores 9, so it is **High**.
 
-## 7. Treating risks and recording them
+### Treating risks and recording them
 For each risk the organization chooses one of four responses:
 - **Avoid** — do not proceed, or drop the risky feature (for example, no automatic rejection emails).
 - **Reduce** — add controls that lower the likelihood or the impact (bias testing, human review, monitoring).
@@ -96,21 +112,13 @@ For each risk the organization chooses one of four responses:
 
 The goal is that the **residual risk** (what is left over) fits the organization's **risk appetite**.
 
+
+
+## 4. Evidence and decision
+
 All of this goes into a **risk register**: a living table with, for each risk, an ID, a description, its cause, likelihood and impact, level, treatment, controls, an owner and a review status. Ideally AI risks sit in the organization's main (enterprise) register rather than a separate one.
 
-## 8. Common Misconceptions
-- **"Impact assessment means checking profit and performance."** No — it means checking the effect on **people**, society and the organization (Figure 9.1).
-- **"We did it once, so we are covered."** No — reassess when the system, data, purpose or rules change (Figure 9.2).
-- **"A high-accuracy model is a low-risk model."** Not necessarily: it may fail badly for a small group, or be misused, leaked or over-trusted.
-- **"Buying from a vendor transfers the risk."** Contracts can share some risk, but the organization stays accountable for outcomes.
-- **"The scoring formula gives the objective truth."** The numbers come from human judgement and agreed scales. They help us compare and discuss risks; they do not replace that discussion.
-
-## 9. Summary
-- An **AI impact assessment** asks who is affected and how, before and after launch, across **eight areas** and **seven steps**.
-- A **risk assessment** has four steps: **identify, analyse, evaluate, treat**.
-- **Score = likelihood × impact**; the level (Low, Medium, High) sets how strongly we act.
-- Treat each risk by **avoiding, reducing, transferring or accepting** it, and record it in a **risk register** with a named owner.
-- Both assessments are **living documents**, reviewed whenever things change.
+**Assessment outputs.** The impact report documents affected stakeholders, impacts, controls and approval; the risk register records individual exposures, treatment, controls and accountability. Both must be kept current. The activity requires an approval recommendation supported by risk and impact evidence, not a decision based on a numeric score alone.
 
 ## Review Questions
 1. What is the difference between an AI impact assessment and an AI risk assessment?
