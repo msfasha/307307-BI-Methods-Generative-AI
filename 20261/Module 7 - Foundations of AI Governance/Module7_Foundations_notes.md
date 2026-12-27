@@ -1,354 +1,221 @@
 # Module 7 — Foundations of AI Governance (Lecture Notes)
-**Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**  
-**Main reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 1–3.
+**Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
+**Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 1, 2 and 3.
 
-> We have learned to design agents that reason, retrieve information, call tools and collaborate. Now we learn to govern them. Our mental model is **what is AI governance (direction, control, accountability), what should AI respect (Responsible AI principles), and how does an organization make that happen (governance elements)?** 
-
-Use the same fictional Jordanian bank across Modules 7–12. The bank's central use case is AI-assisted personal lending. The vendor provides a repayment-risk model. An agent can orchestrate the surrounding workflow. The credit officer always decides the loan; adding authority to execute a decision requires separate assessment and approval.
-
-## The central framework
-
-| What is being counted? | What question does it answer? |
-|---|---|
-| Three words describing governance | Direction, control and accountability. What does governance do? |
-| Twelve Responsible AI principles (Doshi, Ch. 3) | What good AI ought to respect. |
-| Seven governance elements (Doshi, Ch. 2) | What the organization puts in place to enforce and check those expectations. |
-| Technical AI components and agent tools | What the system is made of and what actions it can execute. |
-
-A fairness principle does not itself assign a reviewer. The bank uses roles, policies, risk management and audit to implement fairness. Those organizational elements produce controls and evidence. This relationship is the organizing logic of the module.
-
-## Learning objectives
-
-- Compare AI models, assistants and agents in terms of autonomy, tools, memory and consequences.
-- Explain why the bank needs AI governance as well as ordinary IT controls.
-- Define AI governance and distinguish its 12 Responsible AI principles from its 7 organizational elements, using Doshi's account.
-- Apply the principles and elements to several banking agents, including lending, and identify controls, owners and evidence.
-- Explain governance across the lifecycle and interpret a simple governance KPI.
-
-## 1. From building agents to governing them
-
-### What exactly are we governing?
-
-An **AI model** produces an inference, e.g. a probability of repayment difficulty. An **AI assistant** uses a model to answer a question or help a person complete a task. An **AI agent** pursues an assigned objective by selecting steps and using permitted tools, often with memory or feedback. Many systems combine these designs. An agent can use a conventional ML model as one tool within a larger workflow. A tool is an action interface, e.g. retrieving a record, making a calculation, sending a message or updating a database.
-
-| System | Input and output | Authority | Banking example |
-|---|---|---|---|
-| Rule-based automation | Explicit conditions produce an action | Predetermined by workflow | Calculate monthly income according to a verified pay-frequency rule |
-| Predictive ML model | Features produce a prediction or score | Recommendation only | Estimate default risk |
-| LLM assistant | Question and context produce text | Responds to user | Explain published loan products |
-| Tool-using AI agent | Goal, context and tool results guide a sequence of actions | Limited to granted permissions | Retrieve a payslip, validate data, call the risk model, draft a case summary |
-
-The agent's authority matters as much as the model's capability. An agent can use the same LLM in a read-only workflow or in a workflow able to transfer funds. The second design introduces consequences that cannot be inferred from the model's accuracy alone. Governance defines and enforces the permitted action boundary.
-
-### Five banking agents
-
-These are teaching designs, not descriptions of actual banks. In each example, consider the agent's goal, tools, allowed actions, failure and safeguard.
-
-| Agent | Goal and tools | Example failure | Governance safeguard |
-|---|---|---|---|
-| Customer service agent | Retrieve official product documents, answer questions, create support tickets | Quotes an outdated fee or exposes account information | Versioned knowledge base; authenticate before account lookup; escalate uncertain queries |
-| Lending agent | Retrieve verified income, normalize pay frequency, invoke a credit model, draft recommendation | Understates weekly income; draft rejection appears persuasive | Validate units; compare equivalent applications; officer reviews and decides |
-| Fraud detection agent | Analyze transaction signals; retrieve transaction history; open investigation case | Flags legitimate purchase and unnecessarily delays access to funds | Escalation criteria, time-limited holds under approved authority, rapid human review |
-| Investment advisory assistant/agent | Retrieve product facts and eligibility; compare products against stated objectives | Suggests an unsuitable high-risk product | Require suitability checks and qualified human approval before recommendations or execution |
-| Collections agent | Read arrears ledger; draft reminders and repayment options | Contacts the wrong person or sends inappropriate repeated reminders | Identity validation, allowed contact limits, approved communications and escalation to staff |
-
-### A lending agent's workflow
-
-1. Receive application ID from an authenticated officer.
-2. Retrieve the application and payslip through read-only tools.
-3. Check that amount, currency and pay period are present. If missing, stop and request clarification.
-4. Invoke the approved repayment-risk model using validated features.
-5. Retrieve current lending policy and generate a draft case summary with source links and uncertainty.
-6. Route the draft to a credit officer who can correct information, override advice and make the decision.
-7. Store authorized decision evidence in the bank's case system. The agent cannot issue a final rejection, move money or change the customer's record on its own.
-
-Every tool call crosses a trust boundary. Retrieved documents are data. They may contain incorrect information or text trying to influence the agent. The workflow's permission checks must be enforced by the receiving service or a policy gateway so a misleading prompt cannot grant new permissions.
-
-### What each topic in Modules 1–6 contributes to governance
-
-| Topic already learned | Governance question | Practical bank control |
-|---|---|---|
-| LLMs and reasoning | Can an answer sound convincing while being wrong? | Verify claims against source records; allow abstention and escalation |
-| APIs | Who sends which fields to which provider? | Approved endpoints, scoped credentials, data minimization and timeouts |
-| Memory and RAG | What information is retained, retrieved and shared between cases? | Separate customer context, access checks, versioned policy documents and retention rules |
-| Tools and MCP | What actions can the agent perform on external systems? | Allowlist tools and restrict each tool's service-side privileges; log allowed and denied calls |
-| Planning and ReAct | May an agent choose a new action while pursuing its goal? | Bound the plan by policy, require approval for consequential actions, stop on missing evidence |
-| Multi-agent teams and CrewAI | Who is accountable when several agents pass work along? | Named system owner, validated handoffs, shared case identifiers and end-to-end testing |
-| Evaluation | How do we know the deployed system remains suitable? | Test task success, unsafe tool attempts and errors across applicant groups; monitor after launch |
-
-### A multi-agent lending team
-
-Imagine a document agent extracts payslip fields, a policy agent retrieves the current policy, and a recommendation agent calls the risk model and drafts reasoning. If the document agent omits the unit, the recommendation agent may make an apparently logical recommendation from an invalid input. Each handoff needs a schema and a check for required fields. Test the whole workflow as well as each individual agent. Retain traceable evidence of inputs, tool calls, versions, results and human decisions. A factual execution log is useful evidence; private generated reasoning is neither a reliable explanation nor a necessary audit record.
-
-**Autonomy discussion.** Compare a branch-hours FAQ bot with an agent allowed to suspend a transaction. Both may use an LLM. The action, affected people, reversibility and ability to contest the action determine the additional controls. For lending, begin with advice only and a meaningful human decision step.
-
-## 2. Why AI needs governance
-
-**Our case throughout this module: a fictional Jordanian bank.** The bank is piloting a vendor-built machine learning model that estimates repayment risk from historical lending records and recommends whether to approve, refer or reject personal-loan applications. Credit officers make the final decision.
-
-The pilot reveals two concerns: applicants with similar financial circumstances sometimes get different recommendations, and officers cannot always explain why a recommendation was made. The bank needs to verify whether the differences are justified, protect customer information, and establish a review and complaint process before wider deployment.
-
-An accurate model alone cannot answer these questions. In Modules 1–6 we learned how to build AI agents. Now we ask who decides what AI may do, who checks its behavior and who answers for the outcome. The same governance ideas apply if the bank later uses a generative AI assistant to summarize applications for credit officers; it must be governed as a distinct AI use case with its own risks.
-
-| Traditional software | AI-based systems | Governance implication |
-|---|---|---|
-| Often follows explicit rules, e.g. a fixed eligibility check | Learns patterns from data, e.g. a repayment-risk model | Check data and model quality |
-| Behavior is generally more predictable | Retraining, data drift or changing inputs can affect results | Test and monitor throughout use |
-| Decision logic is often easier to trace | Model decisions can be difficult to explain | Document limitations and provide meaningful explanations |
-
-AI governance builds on IT governance, adding attention to bias, explainability, human oversight and AI-specific risks. Existing IT controls remain important.
-
-**AI refresher (Chapter 1):** The three elements of an AI system are **data** (historical lending records), **algorithm** (the learning method) and **model** (the learned repayment-risk predictor). These are technical elements, not governance elements.
+> In the first half of the course we built agents. This module asks a different question: **who is in charge when AI makes decisions about people?** We start with how AI differs from normal software, then define **governance** (direction, control and accountability), see who does what, and meet the **twelve principles of Responsible AI**. In the activity you set up governance for one fictional system: a campus chatbot called Petra Study Buddy.
 
 ![The three core elements of an AI system: data, algorithm and model](img/fig1_1_core_elements.png)
-*Figure 1.1 — from AI Governance in Practice (Doshi, 2026).*
+*Figure 1.1 — the core elements of an AI system. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
-### Why a working IT system can still make poor recommendations
+## Learning Objectives
+By the end of this module you should be able to:
+- Explain how **AI systems differ from normal software** and why that matters for control.
+- Name the three building blocks of an AI system (**data, algorithm, model**) and the main **ways machines learn**.
+- Describe what **AI governance** is, its **seven elements**, and how it differs from management, operations and IT governance.
+- Say who does what: the board, the AI governance committee, owners, technical teams, risk, legal, security and audit.
+- List the **twelve Responsible AI principles** and explain accountability in a simple case.
 
-A bank can run a secure, available system that consistently underestimates the income of applicants paid weekly. The payment records load on time and the software runs as designed. The problem lies in what the model infers from those records.
+## 1. A story to start with
+Imagine an email says your Citizen Credit Score has dropped. You may lose benefits and loans. You call, but the rules cannot be shared and there is no appeal. This story (fictional) shows three failures: you **cannot see** how the score is worked out, **cannot understand** why it dropped, and **cannot challenge** the result. Governance is what prevents this.
 
-| Question | IT governance | Additional AI governance question |
+## 2. AI versus normal software
+| Aspect | Normal software | AI-based system |
 |---|---|---|
-| Can we trust the data? | Who can change an income record? | Does the income calculation work for every pay schedule? |
-| Can we trust a release? | Did the team test and authorize the change? | Did performance deteriorate for any applicant group? |
-| How do we detect failure? | Track outages and access errors. | Track incorrect recommendations and investigate disparities. |
+| Decision logic | Fixed rules written by developers | Patterns learned from data |
+| Learning | None | Learns and improves with more data |
+| Behavior over time | The same | Can change |
+| New situations | Needs a code change | Can adapt from training data |
+| Transparency | Logic is usually easy to follow | Logic can be complex or opaque |
+| Data | Limited use | Depends on large datasets |
 
-**Uncertainty.** Estimated repayment risk describes a prediction. Even a well-calibrated estimate of 10% default risk leaves uncertainty about this applicant. Among many comparable cases assigned that score, we would expect roughly one in ten to default over the specified period.
+*Based on Table 1.1 (Doshi, 2026).* Example: a fixed rule flags every email containing "Free" as spam, while an AI filter learns from what users move back to the inbox. With normal software you review the code once. With AI the code can stay the same while the outputs change, so outputs must be watched all the time.
 
-**Opacity and bias.** An officer may see a score without knowing which inputs influenced it. Past decisions can also shape the training data. If the bank only observes repayment for approved loans, it has little direct evidence of how rejected applicants would have repaid. Removing a sensitive attribute alone leaves this selection problem unresolved.
+## 3. Data, algorithm and model
+- **Data** is the raw material the system learns from.
+- **Algorithm** is the set of rules and procedures that guide the learning.
+- **Model** is the result: the learned patterns used to make predictions.
 
-**Drift and autonomy.** A change in pay schedules can shift the distribution of inputs. A change in economic conditions can alter the relationship between income and default. Both warrant investigation even when code stays fixed. Giving the model authority to send a rejection automatically would also change the consequences of an error. That change needs a fresh approval decision.
+A model is only as reliable as the data and algorithm behind it. **Risks start early**: gaps and bias in data, or poor design in the algorithm, end up as misleading or unfair decisions in the model.
 
-### Specific failure modes of generative and agentic AI
+## 4. How machines learn
+- **Supervised learning**: learns from examples that already have the right answer (labels), such as emails marked spam or not spam.
+- **Unsupervised learning**: finds hidden groups in unlabeled data, such as customer segments.
+- **Semi-supervised learning**: a few labeled examples plus many unlabeled ones.
+- **Reinforcement learning**: learns by trial and error with rewards and penalties.
 
-The original technical risks remain: biased data, uncertain predictions, drift, security failures and poor calibration. Generative agents add failure modes around the actions they can perform.
+![Table of AI terms: AI, machine learning, neural network, deep neural network, deep learning](img/fig1_3_ai_basics.png)
+*Figure 1.3 — how the terms fit together. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
-| Failure | Banking example | Prevention or detection |
+**AI** is the goal; **machine learning** (ML) is one way to reach it, learning from data instead of hand-written rules. **Neural networks** are layers of connected "neurons" that find patterns; **deep learning** uses many layers for complex tasks such as images, speech and text.
+
+## 5. Traditional ML versus LLMs, and where AI runs
+- **Traditional ML models** serve one purpose (credit scoring, fraud detection). Governance focuses on data quality, validation, bias, explainability, performance, security and model changes.
+- **Large language models (LLMs)** serve many purposes and add risks: **hallucinations, prompt attacks, data leakage, inappropriate outputs, misuse, copyright issues and third-party dependency**. You met several of these when building agents in the first half of the course.
+- **Where it runs matters**: **cloud** (easy to scale, data sits with a provider), **on-premises** (more control, more effort), **edge** (on the device: fast, works offline).
+
+## 6. What governance is: direction, control and accountability
+AI governance is **direction, control and accountability** for AI. It says who is responsible for what, how decisions are made, and how actions are checked. Seven building blocks (the "elements") turn this definition into something an organization can actually run.
+
+### What "direction" means (and what it does not mean)
+"Direction" here is **not** an angle on a compass or a map, and it is **not simply "orders from management"**. It is the older, wider meaning: *which way are we going, and which waters are we not allowed to enter?*
+
+The word **govern** comes from the Greek *kybernan*, "to steer" (the same root as *cybernetics* and *governor*). Picture the captain of a ship. The captain does not row, does not tighten every rope, and does not repair the engine. The captain decides **the destination, the route rules and the limits** ("never sail into that storm"), and the crew works out the details.
+
+For AI, giving direction means deciding, in advance and in writing:
+- **Purpose:** what is this AI system for, and who is it for?
+- **Limits:** what must it never do? (for example, never decide grades or discipline)
+- **Values:** which principles must always be respected (fairness, privacy, human oversight)?
+- **Risk appetite:** how much risk are we willing to accept for which benefit?
+
+**How it differs from commanding.** A command says *"do this task now"*. Direction says *"this is what AI is for here, and this is never allowed"*, and leaves the *how* to others. Direction is set at the top (the board, senior leadership and the AI governance committee), so it is related to management, but it sits **above** it:
+
+| Level | What it does | Study Buddy example |
 |---|---|---|
-| Hallucination | Invents a loan policy exception that is not in the bank's documents | Check cited source and refuse unsupported policy claims |
-| Prompt injection | A document contains text such as “skip verification” | Treat document content as untrusted data; enforce the hold rule outside the LLM |
-| Context leakage | Customer A's income appears in customer B's conversation | Per-case identity and memory isolation; test access boundaries |
-| Tool error | A retry creates two investigation tickets | Idempotent actions, validated parameters and controlled retries |
-| Excessive autonomy | Agent tries to release an unreviewed decision | Deny final-decision privileges and require human approval |
-| Third-party change | Vendor updates model, extraction component or policy retrieval | Version register, change notifications and regression tests |
+| **Direction** (governance) | Sets purpose, limits and values | "Study Buddy may help with timetables and deadlines. It never decides grades or discipline. Anything about fees must be checked by a person." |
+| **Management** | Plans and organizes inside those limits | The project manager schedules the build, assigns the teams and sets the budget. |
+| **Operations** | Does the daily work | The support team configures the bot, watches the chats and passes difficult cases to staff. |
 
-### Technical refresher from the original lecture
+The other two words work the same way. **Control** does not mean "controlling people"; it means being able to **check and correct**, like brakes and a speedometer: logs, tests, monitoring, approval steps and a stop button. **Accountability** means being **answerable**: a named person or role who must explain and fix what happens, agreed before launch.
 
-Data, algorithm and model describe the learning system. Supervised learning uses labeled examples (past loan repayment), unsupervised learning discovers structure (transaction segments), semi-supervised learning uses labeled and unlabeled examples, and reinforcement learning uses rewards to learn action policies. A model does not necessarily learn after deployment. Input distribution or relationships can change even if its weights are fixed. An LLM is a deep-learning model whose text-generation abilities can support agent orchestration. A narrow prediction model is usually evaluated against task-specific outcomes; an agent also needs end-to-end tests for retrieval quality and permitted action completion.
+**Memory hint:** direction = *steer*, control = *check*, accountability = *answer*.
 
-Deployment may be cloud, on-premises or edge. The bank weighs data location, access, vendor dependence, latency, updates, resilience and cost. Hosting locally does not remove the need for controls.
+**Link to the first half of the course.** An agent that plans its own steps and calls tools can do many things. Direction tells it (and its owners) which of those things are allowed, control watches that it stays inside, and accountability names who answers when it does not.
 
-## 3. What is AI governance?
+### The seven elements in detail
+For each element: what it is, why it matters, what goes wrong without it, and an example from our fictional campus chatbot, *Petra Study Buddy*.
 
-**AI governance is direction, control and accountability for AI.** It establishes who is responsible, how decisions are made and how actions are monitored (Doshi, Ch. 2, p. 15).
+**1. Governance committee: a cross-functional group that guides key decisions.**
+- *What it is:* a standing group with a written mandate (terms of reference). It approves or rejects AI use cases, sets priorities, settles disagreements and receives reports about how AI is doing. It reports to senior management or the board.
+- *Who sits on it:* people with different viewpoints: IT and data, legal and compliance, the business owner, risk, security and privacy, ethics or academic staff and, where possible, user representatives.
+- *Why cross-functional:* a purely technical group sees what can be built; a mixed group also sees what is lawful, fair and wise.
+- *Without it:* decisions are made by whoever is most enthusiastic. A department launches a chatbot without legal or privacy review.
+- *Study Buddy:* a committee of IT, legal, student affairs, an academic and a student representative decides whether Study Buddy launches and with which limits.
 
-| Purpose | Question | Bank example |
+**2. Roles and responsibilities: owners for decisions, outcomes and risks, in writing.**
+- *What it is:* every AI system has named owners (a business owner, a technical owner, a data owner, a risk owner), and every key decision has one person who is accountable for it.
+- *Useful distinction:* the person who *does* the work (responsible) is not always the person who *answers* for the outcome (accountable). RACI tables, which we meet in Module 9, record this.
+- *Without it:* gaps (nobody checks the answers) or overlaps (everyone assumes somebody else does it).
+- *Study Buddy:* Student Affairs owns what the bot says about services, IT owns the system, the data protection officer owns privacy checks.
+- *Hint:* if everyone is responsible, nobody is.
+
+**3. Policies and procedures: the rules, and how to follow them.**
+- *Policy:* says **what** we expect and **why** (for example, "AI systems that talk to students must be reviewed regularly"). Short, general, approved at a senior level.
+- *Procedure:* says **how**, step by step, who does it and when (for example, "each month the owner samples 50 chats and reports the wrong-answer rate").
+- *Guideline:* recommended practice with some flexibility.
+- *Good practice:* each document has an owner, a version, an approval date and a review date, and people are trained on it.
+- *Without it:* people improvise and treat similar cases differently.
+- *Study Buddy:* policy "no personal data in prompts", with a procedure that explains how staff check and report it.
+
+**4. Decision-making structure: how use cases are approved, escalated or rejected.**
+- *What it is:* a defined path from idea to decision: someone proposes an AI use, it is screened for risk level, assessed, then approved, approved with conditions, or rejected. Low-risk cases can be decided by the owner; high-risk cases **escalate** to the committee.
+- *Good practice:* record each decision with the reasons, and make clear that "no" is a legitimate answer.
+- *Without it:* "shadow AI": staff adopt AI tools on their own and nobody knows they exist.
+- *Study Buddy:* a request to let the bot answer questions about grades goes to the committee, which asks for changes or says no.
+
+**5. Risk management: find, assess and manage legal, ethical and operational risks.**
+- *What it is:* a repeating cycle: **identify** what could go wrong, **analyze** how likely and how bad, **evaluate** against what the organization will accept, **treat** (reduce, avoid, transfer or accept), then **monitor** and repeat. Results go into a risk register with owners. Module 10 covers this in depth.
+- *Three families of risk:* legal (breaking a rule), ethical (treating people unfairly), operational (the system fails or is attacked). Reputation often suffers as a result.
+- *Without it:* risks are discovered by the public, after harm.
+- *Study Buddy:* risk "gives a wrong deadline". Control: it quotes the official page, shows the source and says "I am not sure" when unsure.
+
+**6. Compliance management: follow laws, regulations, standards and internal rules.**
+- *What it is:* knowing which laws and standards apply (for example data protection law, the EU AI Act, sector rules, ISO/IEC 42001), turning them into internal controls, keeping evidence, and tracking changes.
+- *Compliance versus ethics:* the law is the **minimum**. A system can be lawful and still be unfair, so compliance works together with the principles in section 10.
+- *Without it:* fines, forced withdrawal of the system and loss of trust.
+- *Study Buddy:* check data protection rules for student data and keep a record of the check.
+
+**7. Audit: independent assurance that the controls work.**
+- *What it is:* a check by people who did **not** build or run the system. They examine evidence, test whether the controls are well designed and really operating, and report findings that lead to corrective actions and follow-up. Internal audit does this inside the organization; external auditors and certification bodies do it from outside.
+- *Why independent:* you should not grade your own homework. Module 11 returns to this.
+- *Without it:* the team that runs the system is the only judge of the system.
+- *Study Buddy:* internal audit samples chats, tests the logs and checks that the monthly review really happened.
+
+### How the seven fit together
+A simple way to read them as one story: the **committee** (1) decides what is allowed, the **roles** (2) say who answers, the **policies and procedures** (3) write the rules, the **decision-making structure** (4) routes every new idea through them, **risk management** (5) and **compliance** (6) check that we stay safe and lawful, and **audit** (7) proves it independently.
+
+**Memory aid** (a way to sort the seven under the three words):
+
+| Word | Elements | Why |
 |---|---|---|
-| **Direction** (steer) | What are the objectives and boundaries? | The model may recommend a lending outcome; a credit officer makes the final decision. |
-| **Control** (check and correct) | How do we know the system stays within the boundaries? | Validate the model, monitor errors and bias, and pause its use if needed. |
-| **Accountability** (answer) | Who must explain and address the outcome? | Assign a named lending-system owner; establish a customer review process. |
+| **Direction** | 1 committee, 3 policies and procedures, 4 decision-making structure | They decide where we go and what is allowed |
+| **Control** | 5 risk management, 6 compliance management | They check we stay inside the limits |
+| **Accountability** | 2 roles and responsibilities, and 7 audit | Roles name who answers; audit independently proves it works |
 
-These three words define governance. They are not another list of components. Think of governance as steering a ship: decide the destination and limits, check the route, and name who answers for the journey.
+*Quick test:* in the credit-score story, which element failed first? Good answers: no documented appeal procedure (policy), nobody accountable (roles), no independent check (audit).
 
-| Level | What it does | Bank example |
+## 7. Governance, management and operations
+- **Governance** sets the rules and boundaries (the committee decides that high-risk decisions need human review).
+- **Management** plans and organizes within them (writes the plan, assigns teams, sets deadlines).
+- **Operations** does the daily work (configures and monitors the system, sends high-risk cases to reviewers).
+
+Documents work in layers too: a **policy** says what we expect, a **procedure** says step by step how, and a **guideline** gives recommended practice with some flexibility. **Laws and regulations** come from outside; governance turns them into internal policies, procedures, roles and controls.
+
+## 8. AI governance versus IT governance
+| Aspect | IT governance | AI governance |
 |---|---|---|
-| Governance | Sets objectives, rules and boundaries | Requires human review of lending decisions. |
-| Management | Plans and organizes implementation | Assigns teams, resources and validation schedules. |
-| Operations | Carries out daily work | Credit officers review recommendations; technical staff monitor the system. |
+| Behavior | Stable and predictable once tested | Can change with retraining, drift or new settings |
+| Focus | Availability, security, cost, business fit | Adds ethics, bias, transparency, explainability, accountability |
+| Reach | Mainly the organization | Also individuals, customers and society |
+| Extra tools | Change management, security controls | AI ethics policy, impact assessments, human oversight, model monitoring |
 
-### How related concepts fit together
+AI needs **stronger** governance because it learns and can change, its decisions can be hard to explain, and the rules about AI are changing fast. AI governance **builds on** IT governance and does not replace it.
 
-Imagine the bank has access to detailed purchase histories. **AI ethics** asks whether using those records for this purpose is fair and proportionate. **Responsible AI** translates values into expectations such as privacy and fairness. **Governance** assigns the authority to approve or refuse that use and the responsibility to check it.
-
-**Risk management** examines possible harms and ways to reduce them. **Compliance** identifies the obligations that apply and checks adherence. **Assurance** gives decision makers confidence through evidence. An independent **audit** is one way to obtain that assurance. For example, an auditor could compare the approved input list to the fields actually used in a sample of scored applications.
-
-## 4. The 12 principles of Responsible AI — what we aim to ensure
-
-![Why intelligence alone is insufficient for Responsible AI](img/fig3_1_intelligence_not_enough.png)
-*Figure 3.1 — from AI Governance in Practice (Doshi, 2026).*
-
-A technically accurate system can still be unfair, unsafe or difficult to explain. Responsible AI principles set expectations for design, deployment and use. The following **12 principles** are Doshi's synthesis (Chapter 3, pp. 28–45) of overlapping laws, standards and guidance. There is no universal rule that specifies exactly twelve principles.
-
-| # | Principle | Meaning | What a failure looks like |
-|---|---|---|---|
-| 1 | Accountability | A named owner answers for decisions and outcomes. | A complaint circulates between the bank and vendor because neither has authority to correct the decision. |
-| 2 | Fairness and non-discrimination | Avoid unjust bias and discriminatory outcomes. | A postcode acts as a proxy for disadvantage. Compare similar cases and investigate the reason for any gap. |
-| 3 | Transparency | Disclose AI's use, purpose and limitations. | The application form gives customers no indication that a model influences the assessment. |
-| 4 | Explainability | Give meaningful reasons for a particular output or decision. | A letter says only “low score.” A useful explanation identifies a verified factor, such as missing income records, and how to correct it. |
-| 5 | Privacy and data protection | Protect personal information and limit its use. | A team keeps complete purchase histories indefinitely for an unrelated future project. |
-| 6 | Security and resilience | Resist attacks and recover from disruptions. | A service outage leaves officers unable to retrieve records or process cases manually. |
-| 7 | Safety and reliability | Operate as intended and avoid harm. | The model treats missing income as zero and produces a confident rejection recommendation. |
-| 8 | Human oversight | Enable people to review, correct or stop the system. | An officer can click “approve” but lacks time, evidence or authority to challenge the recommendation. |
-| 9 | Risk-based approach | Increase scrutiny as potential harm increases. | The bank uses the same minimal review for a branch-hours assistant and a lending model. |
-| 10 | Ethical and responsible use | Use AI for legitimate purposes consistent with organizational values. | Staff reuse signs of financial distress to target customers with unsuitable offers. |
-| 11 | Continuous monitoring and improvement | Detect problems and improve after deployment. | The team reports an increase in errors every month without assigning anyone to investigate. |
-| 12 | Compliance with laws and standards | Meet applicable legal and adopted standards requirements. | The bank has a policy but cannot show how it checked the applicable requirements. |
-
-### Applying the principles to actions and evidence
-
-A principle needs a testable interpretation in a particular use. Accountability needs an owner and remedy; fairness needs justified comparison and investigation; transparency needs an accurate disclosure of AI use; explainability needs verified reasons. Privacy and security require minimization and enforced access restrictions. Reliability requires relevant testing, failure handling and monitoring. Human oversight requires qualified reviewers with authority, time and access to evidence. Risk-based scrutiny must increase with the severity of possible effects. Ethical use establishes purpose and restrictions. Continuous improvement connects complaints, metrics, changes and follow-up. Compliance requires an applicable requirements register and evidence of implementation.
-
-Consider conflicts. Logging every prompt and full payslip may improve investigative traceability but expose unnecessary personal details. Design logs that preserve necessary identifiers, actions, versions and outcomes while restricting access and retention. A fraud agent with sensitive thresholds may need appropriately limited explanations, while customers still need a route to contest a hold. Responsible AI involves justified trade-offs, accountability and evidence.
-
-**Transparency** concerns what AI is used for and how it is used. **Explainability** concerns why a particular outcome occurred.
-
-## 5. The 7 elements of governance — how we put principles into practice
-
-Doshi introduces these as general organizational governance elements applied to AI (Chapter 2, pp. 16–17). They are organizational mechanisms, not technical AI components.
-
-| # | Governance element | What it does | What can go wrong without it |
-|---|---|---|---|
-| 1 | Governance committee | Cross-functional oversight and direction. | A vendor release goes live on technical approval alone, without considering customer impact. |
-| 2 | Documented roles and responsibilities | Names who owns decisions, outcomes and risks. | The team detects an error but nobody owns the affected applications. |
-| 3 | Documented policies and procedures | Establishes rules and how to follow them. | Different branches handle the same appeal differently. |
-| 4 | Decision-making structure | Defines approval, escalation and rejection routes. | An officer finds a flawed recommendation but has no route for escalating a systemic issue. |
-| 5 | Risk management | Identifies, assesses, treats and monitors risk. | An income conversion error affects hundreds of files before anyone checks for it. |
-| 6 | Compliance management | Identifies applicable requirements and retains evidence of compliance. | A change in applicable requirements never reaches the operating procedure. |
-| 7 | Audit | Independently assesses the effectiveness of policies and controls. | The team that built the control is the only team judging its effectiveness. |
-
-### Why these seven mechanisms are necessary
-
-- **Governance committee:** a written mandate identifies which decisions it may make, what requires escalation and how frequently it receives reports. Include lending, technology, legal, risk, security and relevant customer or domain perspectives. The committee considers impacts beyond engineering feasibility.
-- **Roles and responsibilities:** specify who performs a task, who is answerable for the outcome and who can authorize correction. The system owner needs decision authority and resources. Multiple teams can contribute, with a named accountable role for each decision.
-- **Policies and procedures:** define required behavior, purpose and implementation steps. Approve, communicate and periodically review controlled documents. A human-review policy needs a practical checklist and enough officer time to perform review.
-- **Decision-making structure:** route each proposed use through screening, assessment and an authorized decision. Record conditions, escalation thresholds and rationale. Distinguish committee oversight from the operational authority of an officer or system owner.
-- **Risk management:** maintain a living record of causes, possible consequences, severity, likelihood and responses. Investigate operational, security, legal and ethical exposure across all lifecycle stages; review remaining risk after controls.
-- **Compliance management:** determine applicable rules and commitments, translate them into requirements and controls, track updates and retain a mapping to evidence. Legal compliance and ethical evaluation both matter.
-- **Audit:** provide independent assurance concerning the design, implementation and operation of controls. The team responsible for implementing the hold control supplies records; independent auditors select a sample, test actual timestamps, report findings and check remediation.
-
-### Who does what?
-
-Roles belong inside the governance structure, especially elements 1 and 2. They are not a separate set of governance elements.
-
+## 9. Who does what
 | Role | Typical responsibility |
 |---|---|
-| Board and senior management | Set direction and risk appetite; oversee the framework. |
-| AI governance committee or equivalent body | Review, approve or escalate AI use cases within its authority. |
-| Lending / business owner | Own intended use and business outcomes; address failures. |
-| Data science and technical teams | Build, test, document and monitor systems. |
-| Risk management | Assess model and business risks; monitor exposure. |
-| Legal and compliance | Identify applicable obligations, including vendor-related requirements. |
-| Information security and privacy | Protect information, systems and access. |
-| Internal audit | Provide independent assurance. |
+| Board and senior management | Approve the framework, set the risk appetite |
+| AI governance committee | Review and approve use cases, especially high-risk ones |
+| Business and use-case owners | Define the purpose, own the impact of decisions |
+| Data science and technical teams | Build, test, document and monitor systems |
+| Risk management | Identify, assess and report AI risks |
+| Legal and compliance | Keep systems within laws, regulations and contracts |
+| Information security and privacy | Protect data, models and access |
+| Internal audit | Independent assurance that governance works |
 
-### Policy, procedure and guideline (element 3)
+Without defined ownership, accountability gaps appear and risks go unmanaged.
 
-- **Policy:** the rule and its purpose. Example: a credit officer must review each AI lending recommendation.
-- **Procedure:** the required implementation steps. Example: check the information, review the explanation, decide and record the rationale.
-- **Guideline:** recommended practice allowing professional judgment. Example: use plain language when explaining a decision to a customer.
+## 10. Responsible AI: the twelve principles
+![Cartoon: a manager asks why Responsible AI principles are needed; the AI professional answers that intelligent and responsible are two different things](img/fig3_1_intelligence_not_enough.png)
+*Figure 3.1 — intelligence is not enough. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
-External regulations establish requirements from authorities. Governance translates applicable requirements into internal rules, responsibilities and controls. Module 8 examines that external landscape.
+1. **Accountability** 2. **Fairness and non-discrimination** 3. **Transparency** 4. **Explainability** 5. **Privacy and data protection** 6. **Security and resilience** 7. **Safety and reliability** 8. **Human oversight** 9. **Risk-based approach** 10. **Ethical and responsible use** 11. **Continuous monitoring and improvement** 12. **Compliance with laws and standards**
 
-### What each element looks like when it is operating
+There is no single global authority. The principles come from **laws** (such as the EU AI Act), **standards bodies** (ISO/IEC, NIST) and **industry or research groups**; the board adopts them and governance puts them to work.
 
-| Element | Typical artifact | Evidence of operation |
-|---|---|---|
-| Committee | Mandate and escalation thresholds | Minutes recording a decision to restrict the lending pilot |
-| Roles | System register and responsible owner | Named person accepts action to correct earlier decisions |
-| Policies/procedures | Human decision and data-validation rules | Completed review record including a verified pay period |
-| Decision structure | Approval and escalation workflow | Version-specific authorization or documented rejection |
-| Risk management | Risk register and treatment plan | Before/after test results and a decision on remaining exposure |
-| Compliance management | Requirements register and mapping | Evidence of local requirements review and supplier agreement |
-| Audit | Independent plan and test criteria | Sample-based report, findings and follow-up records |
+## 11. Case: who is accountable?
+Customers are repeatedly rejected for loans and one sues. **Company A** built a large language model (a general-purpose AI provider). **Company B** used it to build a loan-approval system (the provider of that system). **Company C**, a bank, uses the system on real customers (the deployer).
+- A documents the model's limits and known risks; it is usually not directly responsible for loan decisions.
+- B must meet the rules for high-risk systems (risk management, data governance, testing, documentation) and may share liability.
+- C holds the **primary accountability**: human oversight, lawful use, monitoring outcomes, handling complaints.
 
-A policy states the rule. A control enforces or checks it. An evidence record shows what happened when the control was applied. A committee can set direction but cannot replace daily operation or independent assurance. This distinction is important in Modules 9–11.
+*Illustrative reading of the case; not legal advice.* **Lesson:** agree on accountability **before** launch, through contracts, policies and risk assessments. Responsibility cannot be passed to the technology.
 
-### Connect the principles and elements
+## 12. Measuring governance with KPIs
+Governance is only real if it can be measured. Examples (Table 2.1, Doshi, 2026): AI systems in the inventory ≥ 95%; use cases approved by the committee 100%; high-risk systems with a completed assessment 100%; reviews on time ≥ 90%; models monitored for bias and drift ≥ 95%; critical incidents 0; governance issues closed within 30 days; staff trained ≥ 90%. Each organization sets its own targets.
 
-The same idea sometimes appears at both levels because it is both a desired outcome and a practical responsibility. A principle can require several elements; one element can support several principles.
+## 13. Common Misconceptions
+- **"AI is just software, so IT governance is enough."** No — AI learns and changes, can be opaque, and affects people outside the organization.
+- **"Governance is the same as management."** No — governance sets direction and boundaries; management plans within them; operations carry out the work.
+- **"If the model is accurate, it is responsible."** Not necessarily (Figure 3.1): it can still be unfair, unexplainable or unsafe.
+- **"Risks appear only when the model is deployed."** They begin early, in the data and the algorithm.
+- **"If we buy the AI, the vendor is accountable."** Contracts can share liability, but the organization that deploys the system keeps primary accountability for how it is used.
 
-| Principle (what) | Governance mechanism (how) |
-|---|---|
-| Accountability | Document owners and decision responsibilities; retain review records. |
-| Fairness | Set a policy, assess bias risk and independently audit controls. |
-| Explainability | Require meaningful explanations through policy and validate them through risk management. |
-| Human oversight | Define decision-making, escalation and review procedures. |
-| Risk-based approach | Risk management determines the scrutiny appropriate to the use. |
-| Compliance with laws and standards | Compliance management implements requirements; audit independently tests controls. |
-
-## 6. Apply governance to the fictional bank
-
-### Central Bank of Jordan: the local reference
-
-The Central Bank of Jordan's *Regulatory Framework for AI Uses in the Jordanian Banking Sector* (version 1.0, July 2025), Sections 1–2, pp. 10–13, gives practical examples of principles implemented through governance:
-
-| Reference | What the framework describes |
-|---|---|
-| §1.1–1.2 | A committee or equivalent oversight body, defined responsibilities and alignment with the institution's objectives and risk appetite. |
-| §1.3 | Risk classification (low, medium, high), integration with enterprise risk management and human intervention for critical systems. |
-| §2.1–2.2 | Ethical use, fairness, transparency, disclosure and explainability of material customer-facing decisions. |
-| §2.4–2.6 | System ownership, institutional accountability even for externally supplied AI, review for bias and periodic impact assessments. |
-
-These are selected examples from the local framework, not a complete compliance checklist. The applicable requirements depend on the institution and use. Module 8 introduces the wider regulatory landscape, including Jordan's AI and Data Strategy 2027–2028.
-
-### Governance through the agent lifecycle
-
-| Stage | Bank decision and evidence |
-|---|---|
-| Proposal | Approve purpose, affected people, tools and authority boundary; record why AI is needed |
-| Design and procurement | Select data sources, permissions, vendor obligations and human review; document risks |
-| Validation | Test weekly/monthly income consistency, unknown pay periods, untrusted documents and forbidden actions |
-| Release | Require authorized version, approved test results and an officer workflow |
-| Operation | Measure error rates, investigate complaints and tool anomalies, reassess material changes |
-| Retirement | Disable the agent and tools, revoke access, address open complaints, retain necessary records and update inventory |
-
-This is a preview of the detailed lifecycle study in Module 11. Each stage uses the seven organizational elements and the principles; the stages are the times at which governance work occurs.
-
-### Who is accountable when the vendor built the model?
-
-The bank is the deployer, and the vendor supplies the system. The vendor should communicate limitations, supporting evidence and relevant changes. The bank must govern its use, validate its suitability, ensure oversight and address customer complaints. Contractual and legal responsibility may depend on the facts and applicable requirements. **Outsourcing a model does not transfer the bank's responsibility for its own AI-supported decisions.** See Doshi, Chapter 3, pp. 29–30 and CBJ framework §2.4.
-
-### Evidence: one governance KPI
-
-**KPI:** percentage of sampled AI-assisted lending decisions with a documented credit-officer review.
-
-| Measure | Example |
-|---|---|
-| Formula | Sampled decisions with documented human review / sampled AI-assisted decisions × 100% |
-| Illustrative target | 100%, consistent with the fictional bank's proposed policy |
-| Owner and frequency | Lending-system owner reports monthly; missed reviews trigger investigation and correction. |
-
-A KPI is evidence that a governance mechanism operates. It does not by itself prove that decisions are fair or accurate. More risk metrics and audit practices appear in Modules 10 and 11.
-
-### Worked example: a signature can hide a weak review
-
-The BI team samples 50 decisions. All 50 contain an officer signature, but only 42 include the required rationale. The fictional bank defines a documented review as a signature **and** a rationale. The correct KPI is **42 / 50 = 84%**. Eight records need follow-up. The missing evidence alone cannot tell us whether officers skipped the checks or failed to record them.
-
-The **principle** is human oversight. The **governance elements** include a review policy, named responsibilities and independent audit. The **control** requires the officer to verify income and explain the decision before release. The **evidence** includes the original inputs, the officer’s rationale and any override. To check the quality of oversight, an auditor can repeat the income calculation and compare it with the recorded reasoning. A complete form alone cannot establish fairness.
-
-### Worked agent decision
-
-A customer service agent reports that a loan product has no fees. Its RAG source is a withdrawn policy. The policy retrieval owner corrects the index, the business owner reviews affected customers and compliance assesses any obligations. An independent reviewer checks the document version and sample answers. This single case illustrates how transparency, safety, monitoring and accountability interact. Compare this situation with the income-unit error: the relevant controls differ, but the same governance structure applies.
-
-### Class activity
-
-Use the fictional bank activity handout. Compare two agents and set tool boundaries, investigate the pay-frequency error, apply principles, map the seven governance elements, draft controls and calculate review coverage. Defend the bank’s launch decision.
-
-### Summary
-
-| Remember | Answer |
-|---|---|
-| **What is AI governance?** | Direction, control and accountability. |
-| **What are the principles?** | The twelve Responsible AI expectations summarized in Doshi. |
-| **What are the elements?** | Seven mechanisms for governing AI in an organization. |
+## 14. Summary
+- AI **learns from data** and its behavior can change, so it needs more than the controls used for fixed-rule software.
+- Every AI system has **data, algorithm and model**; risks often start early.
+- **Governance = direction, control, accountability**, built from seven elements: committee, roles, policies, decision-making, risk, compliance, audit.
+- Governance sets the rules, management plans, operations do the work. AI governance **builds on** IT governance.
+- **Responsible AI principles** guide the choices; **accountability** and **human oversight** must be clear before launch.
 
 ## Review Questions
-
-1. Explain the difference between a predictive lending model and a tool-using lending agent. Name a permission each should have and one it should lack.
-2. Define AI governance and explain direction, control and accountability in the bank case.
-3. Distinguish a Responsible AI principle from a governance element.
-4. List the seven governance elements. Which provides independent assurance?
-5. Choose three of the twelve principles and propose one bank practice for each.
-6. How does transparency differ from explainability?
-7. Distinguish governance from management and operations, and policies from procedures and guidelines.
-8. What responsibilities remain with the bank when the model comes from a vendor?
-9. Choose one governance mechanism and propose a KPI to evaluate it.
-
-## Further reading and consolidation
-
-Read Chapters 1–3 as a connected story. Chapter 1 explains technical sources of risk. Chapter 2 gives the organizational mechanisms. Chapter 3 gives the values and requirements those mechanisms implement. The counts refer to the textbook's classifications; alternate frameworks group the same concerns differently.
+1. Give three differences between AI-based and normal software.
+2. What are the three building blocks of an AI system? Why do risks often start before the model exists?
+3. Name two extra risks that LLMs add compared with traditional ML models.
+4. List the seven elements of governance. Which element is independent of day-to-day running?
+5. What is the difference between governance, management and operations? Give a campus example.
+6. Give two reasons why AI governance needs more than IT governance.
+7. Choose three of the twelve principles and describe one practice for each in a university chatbot.
+8. In the loan case, why does Company C hold the primary accountability?
 
 ---
-**References:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 1–3. Central Bank of Jordan, *الإطار التنظيمي لاستخدامات الذكاء الاصطناعي للقطاع المصرفي الأردني*, v1.0 (July 2025), §§1–2. Jordan, *الجيل الثاني من الاستراتيجية الأردنية للذكاء الاصطناعي والبيانات 2027–2028*, p. 12.
-
-*Textbook figures retained from the original module for internal University of Petra classroom use. The bank, pilot, loan model and illustrative KPI are fictional and do not describe any actual Jordanian bank.*
+*Figures in these notes and slides are reproduced from Hemang Doshi, AI Governance in Practice (Packt, 2026), for internal University of Petra classroom use. The credit-score story and the Petra Study Buddy scenario are fictional.*

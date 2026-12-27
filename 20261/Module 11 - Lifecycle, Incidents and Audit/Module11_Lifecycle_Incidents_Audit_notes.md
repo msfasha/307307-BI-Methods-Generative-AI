@@ -2,7 +2,7 @@
 **Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
 **Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 14, 15, 16 and 17.
 
-> Modules 7 to 10 built the foundations: principles, rules, the management system, the structure and the risk assessments. This operational module follows an AI system **through time**. We govern it across its **lifecycle**, protect it against **AI-specific security threats**, respond when something goes wrong through **incident management**, and finally prove that it all works through an **independent audit**.
+> Modules 7 to 10 built the foundations: principles, rules, the management system, the structure and the risk assessments. This last module follows an AI system **through time**. We govern it across its **lifecycle**, protect it against **AI-specific security threats**, respond when something goes wrong through **incident management**, and finally prove that it all works through an **independent audit**.
 
 ![Cartoon: a manager celebrates "The AI is working again. Problem solved!" and the AI GRC officer answers "Not until we find out why it failed!"](img/fig16_1_incident_mgmt.png)
 *Figure 16.1 — fixing is not learning. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
@@ -30,20 +30,6 @@ Governance is not a gate at the end. It starts before the first line of code and
 | 6 | Monitoring and ongoing management | Watch for drift and bias; incident process; approve retraining; re-check the risk class |
 | 7 | Retirement and decommissioning | Approved shutdown; secure data disposal; keep audit records; lessons learned; update the inventory and risk register |
 
-### Checkpoints for the bank's multi-agent workflow
-
-| Stage | Concrete check on the lending agent |
-|---|---|
-| Proposal | Approve read-only retrieval, calculation and recommendation; officer makes final decision |
-| Data | Verify lineage, payroll period and access to each customer record |
-| Design | Specify which agent calls which tool; require structured outputs and no autonomous final decision |
-| Validation | Test missing-unit holds, equivalent earnings, irrelevant documents and attempted unauthorized tool calls |
-| Deployment | Verify approved model, prompt, policy-index and tool versions; record authorization |
-| Monitoring | Compare input errors by source and subgroup, review denied tool calls and investigate overrides |
-| Retirement | Disable endpoints and credentials, handle outstanding applications, update register and retain necessary evidence |
-
-Agents introduce more change surfaces than model weights. A prompt, retrieval index, connector, memory-store schema, tool permission or orchestration rule can change behavior while the prediction model remains the same. Version and test the complete deployed configuration. Test components and end-to-end outcomes.
-
 ### After go-live, where risk grows
 - **Drift:** real-world data changes, so accuracy slowly falls although the code is the same. Think of a map that was correct five years ago.
 - **Bias reviews:** outcomes must stay fair for all groups, not only on launch day.
@@ -53,8 +39,8 @@ Agents introduce more change surfaces than model weights. A prompt, retrieval in
 ### Third-party AI
 For bought systems the organization cannot see inside, lifecycle control rests on four things: **due diligence** before buying, **AI requirements in the contract**, **independent evidence** such as an ISO/IEC 42001 certificate or audit report, and **ongoing monitoring** after go-live.
 
-## 2. AI security and agent-specific controls
-AI security covers threats to models, data, integration and tools. Threats matter because they can affect confidentiality, integrity, availability and customer outcomes. Governance assigns who owns controls and verifies evidence.
+## 2. AI security (a light touch)
+Chapter 15 is mostly for security specialists. For governance, it is enough to know that AI adds new ways to attack a system, and that someone must own each risk.
 
 | Threat | In plain words |
 |---|---|
@@ -68,12 +54,6 @@ AI security covers threats to models, data, integration and tools. Threats matte
 
 *Threat list from Chapter 15. Plain-language examples are ours.*
 
-### Security examples across the bank's agents
-
-A customer service agent's retrieved document contains a misleading instruction. The text remains untrusted; a service-side policy check decides whether it may access account details. A collections agent accidentally retrieves a different customer’s history due to incorrect case isolation. Authorization must apply to the underlying retrieval, not just the user interface. A fraud agent is flooded with requests; rate limits and a manual fallback maintain service. A vendor supplies a changed model or tool connector; verify provenance and test the new configuration before allowing it into service.
-
-A defense-in-depth approach combines least privilege, input and output validation, separate customer contexts, tool-call validation, approval gates, rate limits, version controls and independent monitoring. A prompt instruction is not a security boundary. Test that a forbidden tool action fails even when the generative component requests it.
-
 **What to protect:**
 - **Data:** classify and limit access, encrypt and mask sensitive fields, check quality and lineage, set retention, back up.
 - **Models:** control access and versions, validate and security-test, approve every change, check outputs, retire safely.
@@ -85,7 +65,7 @@ A defense-in-depth approach combines least privilege, input and output validatio
 ### What is an AI incident?
 An **AI incident** is an event where an AI system behaves in a way that **causes or may cause** harm, noncompliance or significant risk. The words *may cause* matter: a near miss is already an incident, and repeated small problems count too.
 
-In our fictional bank, imagine that the **loan rejection rate for one customer group** rose after a data change. Even with no outage or attack, the rise warrants investigation and escalation if the bank’s incident criteria are met.
+Consider a bank where the **loan rejection rate for one customer group** rose after a data change. Nothing crashed and nothing was hacked, yet it is clearly an AI incident.
 
 When judging how seriously to take an event, consider: **criticality** of the system, **severity** of the effect, **sensitivity of the data**, **regulation** (a duty to report?), **AI-specific risks** (bias, drift, poisoning, prompt injection) and **recurrence**.
 
@@ -108,7 +88,7 @@ Written thresholds mean that two people reach the same severity. The values belo
 ![Incident management framework with seven parts](img/fig16_2_incident_framework.png)
 *Figure 16.2 — incident management framework. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
-The framework has seven parts: **definition, roles and responsibilities, reporting process, procedures, logging and categorization, communication and escalation, third-party roles**. AI incidents should integrate with existing IT, cyber, privacy and operational incident arrangements. Prioritize according to predefined severity and escalation criteria.
+The framework has seven parts: **definition, roles and responsibilities, reporting process, procedures, logging and categorization, communication and escalation, third-party roles**. AI incidents should **join the organization's existing IT, cyber and privacy incident process**, not form a separate one, and be treated as high priority.
 
 ### The incident process in six steps
 1. **Triage:** log it, judge severity, decide who must be told.
@@ -123,19 +103,9 @@ Lessons should change policies, risk assessments, controls, monitoring or traini
 ### The incident register
 AI incidents go into the **common incident register**, tagged as AI (for example "Cybersecurity – AI" or "AI – Fairness"). Fields include ID and date, category, affected system, description, severity, business impact, owner, initial action, root cause, corrective action with owner and due date, regulatory reporting, status, closure date and lessons learned (Table 16.2).
 
-**Worked incident record:** INC-014, AI – income validation, lending agent, confirmed required hold breached. New payroll feed supplied blanks instead of a previously used missing-value code. Lending owner pauses the scoring path, data lead fixes the normalization and risk team verifies regression tests. Retain source timestamps, versions, affected application IDs, decisions and corrective actions. Reassess cases before closure. Check applicable reporting duties with compliance.
+*Invented example:* INC-014 · AI – Accuracy · Study Buddy · wrong exam date given to 40 students · High · owner: Head of Student Services · root cause: old timetable left in the chatbot's sources · action: add a review step, IT, due 30 April · status: open.
 
-### BI incident triage
-
-The internal warning threshold is a rate above 5%. Before release, 4/200 files had missing pay units (2%). After release, 12/150 (8%). The rise is 6 percentage points, or fourfold. Confirm comparable data definitions and populations. If policy required a hold and records reached scoring before the hold, open an incident under the bank's criteria.
-
-Thirty flagged scoring events include six extra retries, leaving 24 distinct applications. Fifteen distinct applications were corrected before decision. Prioritize the other nine for reassessment. The number requiring review is not the number wrongfully denied. Preserve evidence, contain further exposure and distinguish confirmed facts from hypotheses about causation.
-
-### Investigation and root cause
-
-A symptom is an unusual rejection trend. The immediate defect is an unrecognized blank payroll period. The root cause may include inadequate contract change notice, schema validation, missing regression tests or a bypassed approval process. Trace causal evidence from source record to decision. Fix systemic causes as well as individual records. A containment rollback prevents new exposure but does not rectify existing decisions.
-
-The AI GRC coordinator reviews repeat incidents, overdue actions and recurring control failures. The incident register connects these lessons to the risk register, change management and management review.
+The AI GRC officer reviews the register for **repeat incidents, overdue actions and repeated control failures**. The aim is not to close incidents but to strengthen governance.
 
 ### Common pitfalls
 No clear definition · a separate process · delayed reporting · a technical-only view · unclear roles · poor escalation · incomplete records · **closing without root cause** · untracked corrective actions · ignoring third-party responsibilities · treating closure as the end. A checklist of 22 items can test whether the process is both documented and working.
@@ -145,7 +115,7 @@ No clear definition · a separate process · delayed reporting · a technical-on
 *Figure 17.1 — audit independence. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
 
 ### Why independent?
-Consider our bank, which has everything on paper: policy, roles, risk assessment, documentation, testing, oversight, monitoring, an incident process. What is missing is **independent oversight**. The people who run the system also judge it. An independent review might find that accuracy is fine overall but much lower for one applicant group. AI audits also go deeper than IT audits: type of AI, training data, model behavior, explainability, human oversight and continuous monitoring.
+Take a hospital that has everything on paper: policy, roles, risk assessment, documentation, testing, oversight, monitoring, an incident process. What is missing is **independent oversight**. The people who run the system also judge it. An independent review might find that accuracy is fine overall but much lower for one patient group. AI audits also go deeper than IT audits: type of AI, training data, model behavior, explainability, human oversight and continuous monitoring.
 
 ### Who does what
 - **Audits:** the **internal audit** function, led by the **Chief Audit Officer (CAO)**, with AI knowledge. If skills are missing, an **independent external assessor** (the CAO checks independence and qualifications).
@@ -158,36 +128,24 @@ Governance and oversight · data quality and integrity · bias and fairness · t
 ### How an audit works
 Understand the control → obtain evidence → test the control → identify exceptions → assess the risk → document the finding → agree corrective action → follow up.
 
-### Worked audit test
-
-**Criterion:** each input with an unknown pay period must enter a hold queue before the scoring tool is invoked.
-
-**Population:** start from source files containing missing pay units, not from only the files with documented holds. Select 20 source files, reconcile IDs, compare scoring and hold timestamps, check version and permissions, then investigate exceptions.
-
-**Observation:** two sampled files were scored before the hold, a 2/20 = 10% exception rate within the sample. The sample alone does not establish portfolio-wide rates or actual harm.
-
-**Finding:** the hold control was not operating as required in these sampled cases, exposing applicants to possibly incorrect recommendations. Management assigns corrective action, a due date, regression tests and reassessment. Audit independently checks supporting evidence before closing the finding. Separate design adequacy, implementation and operating effectiveness.
-
-### Example audit evidence for different agents
-
-| Agent | Criterion | Evidence and test |
-|---|---|---|
-| Customer service | Only authorized account details can be retrieved | Independently test identity checks and sample access-denial logs |
-| Lending | Missing pay units are held before scoring | Compare source timestamps against tool and review logs |
-| Fraud | Consequential holds comply with assigned authority and review rules | Sample hold decisions, approvers, duration and reviewed exceptions |
-| Collections | Communication follows approved contact and identity rules | Sample event logs and compare against approved procedure |
-
-An independent audit does not necessarily certify that every decision is correct. It assesses evidence against defined criteria, states sampling limitations, communicates findings and follows up. Management owns remediation.
-
 ### Internal and external audits
 - **Internal AI audit:** performed by the organization's internal audit function; independent assurance to management and the committee. ISO/IEC 42001 requires **internal audits**.
 - **External AI audit:** performed by an independent third party when expertise or independence is needed. **ISO/IEC 42001 certification** is an external audit by a certification body.
 
-## 5. Integrated operational workshop
+## 5. Common Misconceptions
+- **"The system is working again, so the incident is closed."** No. Close it when the root cause is fixed and lessons are used.
+- **"No one was harmed, so it is not an incident."** No. An event that *may* cause harm counts.
+- **"AI incidents need their own separate process."** No. Join the existing incident process and register.
+- **"Governance ends at go-live."** No. Monitoring, retraining, reclassification and retirement are governance tasks.
+- **"We bought it, so the vendor is responsible."** Not entirely. Due diligence, contracts and monitoring remain the organization's job.
+- **"The AI GRC officer can audit the governance program they built."** No. That is self-review.
 
-The worksheet provides 28 flagged events with four extra retries and three confirmed instances of scoring before the required hold. Identify a test that should have caught the defect. Distinguish alerts from incidents, calculate the rate among flagged applications and document an audit finding. Set separate conditions for restart (safe operation demonstrated and authorized) and incident closure (affected decisions reassessed, causes addressed, reporting considered and follow-up completed).
-
-The bank learns from evidence across the entire lifecycle. An actual incident may require immediate containment before investigation is complete. Maintain a manual fallback to protect applicants while the team verifies the fix.
+## 6. Summary
+- Governance follows AI through **seven lifecycle stages**, each with a checkpoint.
+- AI adds new **security threats**; protect **data, models and infrastructure**.
+- An **AI incident** is any event that causes or may cause harm. Use **thresholds**, a **common register** and **root cause analysis**.
+- Close incidents only when the cause is fixed and the lessons are used.
+- An **independent audit** tests whether controls really work. The AI GRC officer **supports** but does not audit their own controls.
 
 ## Review Questions
 1. Name the seven lifecycle stages. Choose two and describe the governance checkpoint at each.
@@ -204,4 +162,4 @@ The bank learns from evidence across the entire lifecycle. An actual incident ma
 12. What is the difference between an internal and an external AI audit? Which one is ISO/IEC 42001 certification?
 
 ---
-*Figures in these notes are reproduced from Hemang Doshi, AI Governance in Practice (Packt, 2026), for internal University of Petra classroom use. The fictional bank and figures are teaching examples.*
+*Figures in these notes and slides are reproduced from Hemang Doshi, AI Governance in Practice (Packt, 2026), for internal University of Petra classroom use. The University of Petra scenario in the activity is fictional.*
