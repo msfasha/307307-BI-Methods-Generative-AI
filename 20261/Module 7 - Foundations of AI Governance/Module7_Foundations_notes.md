@@ -8,102 +8,27 @@
 
 ## Learning objectives and mental model
 
-By the end of this module, students should be able to explain why AI warrants specific governance practices; distinguish harms, risks and opportunities; define AI governance and distinguish it from management and operations; apply Responsible AI principles; identify organizational governance mechanisms and roles; and propose evidence that governance works.
+By the end of the module, students should be able to define AI governance; explain why AI needs governance; apply Responsible AI principles; identify governance mechanisms and roles; and assess evidence of effectiveness.
 
 | Question | What we study |
 |---|---|
-| Why is governance needed? | The characteristics, uses, benefits and potential harms of AI. |
 | What is AI governance? | Direction, control and accountability. |
+| Why is governance needed? | The characteristics, uses, benefits and potential harms of AI. |
 | What should AI achieve? | Responsible AI principles: desired qualities and values. |
 | How is AI governed? | Organizational structures, roles, policies, decision processes, risk management, compliance and audit. |
 | How do we know it works? | Decisions, documentation, lifecycle checks and performance measures. |
 
-The numbered sets in this module answer different questions. Doshi's three governance dimensions, twelve Responsible AI principles and seven governance elements are a useful **teaching synthesis**; the counts are not universally mandatory lists. IAPP organizes professional governance competencies more broadly around foundations, laws and frameworks, AI development, and AI deployment/use. This module introduces the first of those areas; the remaining modules develop the others.
+The three governance dimensions, twelve Responsible AI principles and seven organizational elements in Doshi's teaching synthesis answer different questions; the counts are not universal requirements. IAPP organizes professional governance competencies more broadly around foundations, laws and frameworks, AI development, and AI deployment/use. This module introduces the first of those areas; the remaining modules develop the others.
 
-## 1. Why does AI need governance?
+**Reading guide:** Sections 1–5 are the main lecture. The supplementary reference after the review questions retains the technical refresher, detailed deployment considerations and governance models for students or instructors who want additional depth.
 
-### 1.1 An opening case: the Citizen Credit Score
+## 1. What is AI governance?
+
+### Opening case: the Citizen Credit Score
 
 Imagine a fictional service whose score affects access to a loan, benefits or insurance. You receive an adverse result. The operator cannot tell you that AI was used, explain the reasons or arrange a meaningful review. Even a technically accurate system could fail people in these ways. Three questions arise: **What happened? Why did it happen? Who can do something about it?** These introduce transparency, explainability and accountability/human oversight. The case is fictional, not a claim about an existing government.
 
-### 1.2 AI and conventional software
-
-AI is a family of computational approaches used to perform tasks such as recognition, prediction, recommendation, content generation and decision support. Many modern AI systems infer patterns from data rather than depending solely on explicitly programmed rules. AI can bring significant value: for BI analysts, a forecast helps manage inventory; customer segmentation can support marketing; fraud detection helps prioritize investigation; document classification can reduce administrative work.
-
-| Aspect | Conventional fixed-rule application | Typical learned AI system |
-|---|---|---|
-| Logic | Explicitly programmed rules | Relationships inferred through training or other inference methods |
-| New situations | Behavior determined by programmed conditions | Can generalize to unseen examples, and can generalize poorly |
-| Change | Updates, configuration, data and dependencies can change behavior | Retraining, model updates, input/context changes and changing real-world patterns can affect results |
-| Transparency | Rules may be inspected, though complex systems can also be opaque | Learned representations may make specific decisions difficult to explain |
-| Evaluation | Test specifications, interfaces, security and expected outputs | Also assess data quality, generalization, subgroup performance, robustness and drift |
-
-For example, a fixed-rule spam filter flags messages containing selected words; a learned spam filter estimates whether a new message resembles previously labeled spam. A deployed model does **not** necessarily keep learning. A model often has fixed parameters until an approved update. Data drift is a change in the distribution of inputs; concept drift is a change in the relationship between those inputs and the target. Either may make performance on current cases worse. Generative models may also produce varied outputs due to sampling or context. Ordinary software still needs testing, change control and monitoring: the distinction is the additional uncertainty and risks of learned systems, not that conventional software can be tested only once.
-
-### 1.3 Data, algorithm and model: the technical foundation
-
-- **Data:** the observations used to learn from, test or operate a system. A lender's historical applications, outcomes and repayment records are data.
-- **Algorithm:** the computational method or learning procedure that determines patterns or parameters. Training a decision tree or estimating regression coefficients uses an algorithm.
-- **Model:** the trained representation that maps inputs to an output, such as a probability of late repayment. Model performance depends on the data, learning objective and design.
-
-These are core technical concepts, not an exhaustive specification of an AI system. A **socio-technical system** also includes the people using the model, purpose, interface, policies, business workflow, suppliers and environment. A credit-risk model can be well calibrated on a valid test set yet be misused by a lending officer treating its output as a final decision. The governance boundary must include how the output affects people, not just the model.
-
-| Learning method | Meaning and example | Governance concern |
-|---|---|---|
-| Supervised learning | Learn from labeled examples; predict customer churn from past churn labels. | Label quality, biased historical decisions, leakage and representative validation. |
-| Unsupervised learning | Find patterns without predefined labels; cluster customers by purchasing behavior. | Whether clusters are meaningful and used fairly rather than treated as immutable categories. |
-| Semi-supervised learning | Use a smaller labeled set and many unlabeled examples; classify expense documents. | Incorrect or biased labels propagated to the unlabeled data. |
-| Reinforcement learning | Learn a policy of actions using rewards or penalties; optimize a simulated scheduling process. | Poor reward design can incentivize harmful shortcuts or unexpected behavior. |
-
-### 1.4 Types of AI and their risks
-
-AI is the broad field. **Machine learning** (ML) is one approach within AI; **neural networks** are a family of ML models; **deep learning** uses neural networks with multiple learned layers. Generative AI creates content such as text, images or code. Many contemporary generative models use deep learning; an LLM is a language-focused model. A model is not the same as an application, and an application is not necessarily an autonomous agent.
-
-Traditional ML often addresses a bounded prediction or classification problem (credit scores, fraud alerts, demand forecasts). Its governance concerns include training-data quality, validation, fairness, explainability, performance and changes. Large language models (LLMs) have broader possible uses; these concerns still apply, along with risks specific to general-purpose generative systems. Doshi highlights the following additional concerns:
-
-| LLM concern | Example | Illustrative safeguard |
-|---|---|---|
-| Hallucination | A chatbot invents an exam deadline. | Verify critical claims against authoritative records; allow abstention. |
-| Prompt attacks | Untrusted text attempts to override system instructions. | Treat external content as untrusted; restrict privileges and test adversarial cases. |
-| Data leakage | An answer exposes another customer's information. | Access control, data minimization, redaction and appropriate retention. |
-| Inappropriate outputs | Harmful or offensive content appears in a service. | Content safety evaluation and escalation. |
-| Misuse | A tool is used for an unauthorized business purpose. | Define approved uses and monitor violations. |
-| Intellectual property issues | Generated content or source data may implicate rights. | Review data rights, licensing and output-use policy. |
-| Third-party dependency | A provider changes the hosted model. | Document dependencies and contract terms, test updates, plan fallback. |
-
-An **agent** uses a model and other components to choose steps and potentially call tools. The examples from Modules 1–6 remain relevant: for RAG, control document access and verify retrieval; for tools/MCP, limit permissions and require approval for consequential actions; for multi-agent workflows, retain traceable handoffs and an accountable owner. Agents add action-related exposure; the foundation of governance also applies to non-agent AI. No agent development is required in this module.
-
-| Deployment environment | Advantages and governance considerations |
-|---|---|
-| Cloud | Scalability and managed infrastructure; examine data access, location, retention, vendor changes, contracts and continuity. |
-| On-premises | Direct organizational control; the organization must provide security, infrastructure, capacity and updates. |
-| Edge | Local processing, lower latency and potential offline use; monitor versions, device security and updates across devices. |
-
-### 1.5 Benefits, harms and risks
-
-IAPP starts from the impact of AI on people and society. This avoids treating governance as a purely technical or compliance checklist.
-
-- A **benefit** is a desirable outcome (earlier detection of fraud, better scheduling).
-- A **harm** is a negative consequence for a person, group, organization, society or environment (an eligible applicant denied a service).
-- A **risk** concerns the possibility and consequences of uncertain outcomes; in this course we focus primarily on possible harm and the organization's exposure to it.
-- A **risk source or failure mode** is what may produce that harm (biased labels, inaccurate input, a security breach, misuse).
-- A **control** is a measure used to prevent, detect, reduce or respond to the risk (subgroup validation, manual review, access control).
-
-| Who may be affected? | Illustrative harm |
-|---|---|
-| Individuals | A person loses access to a service or receives an incorrect medical recommendation. |
-| Groups | A screening system systematically disadvantages a group of qualified applicants. |
-| Society | Automated misinformation erodes trust in public information. |
-| Organizations | A forecasting or fraud system causes financial losses or reputational damage. |
-| Environment | Excessive computation, energy and resource consumption without sufficient benefit. |
-
-For a BI example, an organization uses historic sales to allocate inventory. Under-representation of a region may produce inaccurate forecasts; stock is then systematically unavailable to customers in that region. The analytics team can measure forecast error, but a governance team must also ask whether the allocation process produces unfair or harmful outcomes. **Accuracy, fairness and suitability are related but different questions.** A risk-based approach allocates more attention to higher-consequence uses, while basic safeguards remain necessary for all use.
-
-### 1.6 AI governance and IT governance
-
-AI governance builds on established IT governance rather than replacing it. IT governance addresses technology's business alignment, service performance, security, reliability, cost, change management and accountability. Many of those controls remain necessary for AI. AI governance also pays particular attention to data and model risks, transparency and explainability, fairness, societal impacts, AI-specific legal obligations and human oversight. Traditional IT can also affect people and be complex; what matters is extending existing controls to the particular purpose, risk and characteristics of AI.
-
-## 2. What is AI governance?
+### Definition: direction, control and accountability
 
 Doshi describes AI governance using three words: **direction, control and accountability**. Together they capture how an organization sets expectations for AI, makes decisions and ensures answerability.
 
@@ -127,11 +52,63 @@ Doshi describes AI governance using three words: **direction, control and accoun
 
 Direction flows down; evidence, issues and decisions flow back up. Management is not excluded from governance: senior management may have both governance-related responsibilities and managerial work. Distinguish the functions rather than assume organizational titles are always separate.
 
+## 2. Why does AI need specific governance?
+
+### AI systems we govern
+
+- **Predictive AI:** A customer-churn model estimates who may leave, or a credit-risk model supports lending decisions. Governance checks data quality, validation, fairness, intended use and changes.
+- **Generative AI:** A retrieval-augmented assistant answers questions using documents. Governance checks source verification, privacy, limitations and response quality.
+- **Agentic AI:** A model-driven workflow may call tools or take actions through an interface such as MCP. Governance checks permissions, human approval for consequential actions, logs and accountable ownership.
+
+The governance scope is the complete AI system and its use, not only the model or agent. Model types, learning methods, LLM-specific risks and deployment environments are covered in the supplementary technical reference.
+
+### AI and conventional software
+
+AI is a family of computational approaches used to perform tasks such as recognition, prediction, recommendation, content generation and decision support. Many modern AI systems infer patterns from data rather than depending solely on explicitly programmed rules. Examples of benefits appear in the impact discussion below.
+
+| Aspect | Conventional fixed-rule application | Typical learned AI system |
+|---|---|---|
+| Logic | Explicitly programmed rules | Relationships inferred through training or other inference methods |
+| New situations | Behavior determined by programmed conditions | Can generalize to unseen examples, and can generalize poorly |
+| Change | Updates, configuration, data and dependencies can change behavior | Retraining, model updates, input/context changes and changing real-world patterns can affect results |
+| Transparency | Rules may be inspected, though complex systems can also be opaque | Learned representations may make specific decisions difficult to explain |
+| Evaluation | Test specifications, interfaces, security and expected outputs | Also assess data quality, generalization, subgroup performance, robustness and drift |
+
+For example, a fixed-rule spam filter flags messages containing selected words; a learned spam filter estimates whether a new message resembles previously labeled spam. A deployed model does **not** necessarily keep learning. A model often has fixed parameters until an approved update. Data drift is a change in the distribution of inputs; concept drift is a change in the relationship between those inputs and the target. Either may make performance on current cases worse. Generative models may also produce varied outputs due to sampling or context. Ordinary software still needs testing, change control and monitoring: the distinction is the additional uncertainty and risks of learned systems, not that conventional software can be tested only once.
+
+### Data, algorithm and model
+
+- **Data:** the observations used to learn from, test or operate a system. A lender's historical applications, outcomes and repayment records are data.
+- **Algorithm:** the computational method or learning procedure that determines patterns or parameters. Training a decision tree or estimating regression coefficients uses an algorithm.
+- **Model:** the trained representation that maps inputs to an output, such as a probability of late repayment. Model performance depends on the data, learning objective and design.
+
+These are core technical concepts, not an exhaustive specification of an AI system. A **socio-technical system** also includes the people using the model, purpose, interface, policies, business workflow, suppliers and environment. A credit-risk model can be well calibrated on a valid test set yet be misused by a lending officer treating its output as a final decision. The governance boundary must include how the output affects people, not just the model.
+
+### Benefits, harms and risks
+
+IAPP starts from the impact of AI on people and society. This avoids treating governance as a purely technical or compliance checklist.
+
+- A **benefit** is a desirable outcome (earlier detection of fraud, better scheduling).
+- A **harm** is a negative consequence for a person, group, organization, society or environment (an eligible applicant denied a service).
+- A **risk** concerns the possibility and consequences of uncertain outcomes; in this course we focus primarily on possible harm and the organization's exposure to it.
+- A **risk source or failure mode** is what may produce that harm (biased labels, inaccurate input, a security breach, misuse).
+- A **control** is a measure used to prevent, detect, reduce or respond to the risk (subgroup validation, manual review, access control).
+
+| Who may be affected? | Illustrative harm |
+|---|---|
+| Individuals | A person loses access to a service or receives an incorrect medical recommendation. |
+| Groups | A screening system systematically disadvantages a group of qualified applicants. |
+| Society | Automated misinformation erodes trust in public information. |
+| Organizations | A forecasting or fraud system causes financial losses or reputational damage. |
+| Environment | Excessive computation, energy and resource consumption without sufficient benefit. |
+
+For a BI example, an organization uses historic sales to allocate inventory. Under-representation of a region may produce inaccurate forecasts; stock is then systematically unavailable to customers in that region. The analytics team can measure forecast error, but a governance team must also ask whether the allocation process produces unfair or harmful outcomes. **Accuracy, fairness and suitability are related but different questions.** A risk-based approach allocates more attention to higher-consequence uses, while basic safeguards remain necessary for all use.
+
 ## 3. What should AI achieve? Responsible and trustworthy AI
 
-A system can be intelligent and useful without being responsible. IAPP's training connects human and societal impacts to trustworthy AI, ethical culture and organizational safeguards. There is no single worldwide list fixing the number of Responsible AI principles. Different frameworks group similar expectations differently; for example, OECD's AI Principles and NIST's trustworthy AI characteristics overlap with many of the topics below. Module 8 compares those frameworks in context.
+A system can be intelligent and useful without being responsible. IAPP's training connects human and societal impacts to trustworthy AI, ethical culture and organizational safeguards. OECD's AI Principles and NIST's trustworthy AI characteristics overlap with many of the topics below. Module 8 compares those frameworks in context.
 
-For continuity with our textbook, **Doshi's twelve-principle synthesis** is used as a teaching checklist. The principles describe **what good AI should be like** and **how it should be used**. The seven organizational elements in Section 4 describe how those expectations are implemented.
+We use **Doshi's twelve-principle teaching synthesis**. Section 4 shows how those expectations are implemented.
 
 ### People, rights and trust
 
@@ -168,17 +145,17 @@ Compliance with applicable law is not identical to ethics, fairness or safety. A
 
 ## 4. How is AI governed in an organization?
 
-IAPP emphasizes that an organization's AI strategy, structure, risk appetite and culture shape governance. A large financial institution, a small software company and a university may use different arrangements. All need a workable way to set direction, assign responsibilities, oversee AI use and obtain evidence.
+IAPP emphasizes that AI strategy, structure, risk appetite and culture shape an organization's governance arrangements.
 
 ### The seven governance elements
 
 Doshi's seven elements form a practical organizational checklist. Each element is a **mechanism**, not another value or principle.
 
-**1. Governance committee (or an equivalent oversight body).** A cross-functional group with a written mandate and escalation authority guides decisions, evaluates significant proposals and reviews risks and performance. Include perspectives from business, technology and data, legal, risk, security, privacy, and affected stakeholder representatives where appropriate. Technical feasibility alone does not determine whether a use is desirable or appropriate. Without a defined oversight function, departments may approve new AI tools independently. Example: a university's oversight body decides whether an academic advising system may recommend courses and under which limits.
+**1. Governance committee (or an equivalent oversight body).** A cross-functional group with a written mandate and escalation authority guides decisions, evaluates significant proposals and reviews risks and performance. Include perspectives from business, technology and data, legal, risk, security, privacy, and affected stakeholder representatives where appropriate. Technical feasibility alone does not determine whether a use is desirable or appropriate. Example: a university's oversight body decides whether an academic advising system may recommend courses and under which limits.
 
-**2. Roles and responsibilities.** Identify accountable owners for AI use, technical operation, data and key risks. Distinguish responsibility for performing work from accountability for decisions and outcomes. Document responsibilities and escalation routes; a RACI matrix (responsible, accountable, consulted, informed) can help, as covered in Module 9. Without named ownership, teams may assume that somebody else handles quality, complaints or failures. Example: an insurance product owner is answerable for intended use and outcomes; the technical team maintains the model; risk and compliance teams review their respective obligations.
+**2. Roles and responsibilities.** Identify accountable owners for AI use, technical operation, data and key risks. Distinguish responsibility for performing work from accountability for decisions and outcomes. Document responsibilities and escalation routes; a RACI matrix (responsible, accountable, consulted, informed) can help, as covered in Module 9. Example: an insurance product owner is answerable for intended use and outcomes; the technical team maintains the model; risk and compliance teams review their respective obligations.
 
-**3. Policies and procedures.** A policy sets expectations, required boundaries and the reason for them. A procedure describes how to implement a policy, including steps, frequency, roles and records. A guideline provides recommended practice with appropriate flexibility. Assign document owners, approval and review dates, versions, and communicate them through training. External laws are not internal policies; governance translates applicable obligations into rules and controls. Without policies, similar uses may receive inconsistent decisions.
+**3. Policies and procedures.** A policy sets expectations, required boundaries and the reason for them. A procedure describes how to implement a policy, including steps, frequency, roles and records. A guideline provides recommended practice with appropriate flexibility. Assign document owners, approval and review dates, versions, and communicate them through training. External laws are not internal policies; governance translates applicable obligations into rules and controls.
 
 | Document | Example |
 |---|---|
@@ -191,13 +168,13 @@ Doshi's seven elements form a practical organizational checklist. Each element i
 
 **5. Risk management.** The repeating cycle is to identify sources of possible harm, analyze likelihood and consequences, evaluate against risk criteria, choose treatment and monitor the remaining risk. Risk may be reduced, avoided, shared/transferred in appropriate cases or accepted through authorized decisions. Legal, ethical, operational, security, financial and reputational risks may overlap. Record the risk, owner, controls, remaining risk and action in a risk register. Module 10 develops assessment and evaluation. Example: a retail demand model is tested and monitored so systematic forecast errors do not cause harmful stock allocation.
 
-**6. Compliance management.** Identify laws, regulations, contracts, relevant standards and internal requirements; determine applicability, assign responsibilities, translate requirements into controls, maintain evidence and track changes. Compliance is not the same as risk management: it concerns whether applicable obligations are met. Without it an organization may fail to meet requirements or demonstrate reasonable assurance. Module 8 covers rules and frameworks; Module 9 examines the management system.
+**6. Compliance management.** Identify laws, regulations, contracts, relevant standards and internal requirements; determine applicability, assign responsibilities, translate requirements into controls, maintain evidence and track changes. Compliance is not the same as risk management: it concerns whether applicable obligations are met. Module 8 covers rules and frameworks; Module 9 examines the management system.
 
-**7. Audit.** Independent assurance evaluates whether governance and controls are suitably designed and actually work. Auditors examine documentation, sample transactions or outcomes, test controls, report findings and follow up corrective actions. Internal audit can be organizationally independent of the operational teams; external audit may provide further assurance within an agreed scope. It is distinct from daily monitoring, which operational teams perform. Without independence, the team running the AI may be its only judge. Module 11 examines AI audit. Example: internal audit independently samples decision reviews and assesses whether the required escalation procedure operated.
+**7. Audit.** Independent assurance evaluates whether governance and controls are suitably designed and actually work. Auditors examine documentation, sample transactions or outcomes, test controls, report findings and follow up corrective actions. Internal audit can be organizationally independent of the operational teams; external audit may provide further assurance within an agreed scope. It is distinct from daily monitoring, which operational teams perform. Module 11 examines AI audit. Example: internal audit independently samples decision reviews and assesses whether the required escalation procedure operated.
 
 ### Who does what?
 
-These roles implement the elements above, rather than constitute an additional mandatory list.
+Roles assign the responsibilities in the seven elements.
 
 | Role | Typical responsibilities |
 |---|---|
@@ -210,11 +187,7 @@ These roles implement the elements above, rather than constitute an additional m
 | Information security and privacy | Protect data, models and access; evaluate security and privacy controls. |
 | Internal audit | Independently assess the adequacy and effectiveness of governance and controls. |
 
-There may be other stakeholders: procurement, HR, domain experts, customers or affected people. Perspectives of people affected by a system can reveal harms that are not visible in technical validation. Training and awareness support a culture in which staff know which AI uses are permitted, how to report problems and when to escalate.
-
-### Governance models: centralized, decentralized and hybrid
-
-A **centralized model** concentrates authority in a central governance function: consistency and enterprise-wide visibility may improve, but bottlenecks are possible without enough domain knowledge or capacity. A **decentralized model** delegates governance decisions to business units within established authority; local responsiveness improves, but inconsistent standards and duplicate effort may result. A **hybrid model** sets common policies and escalation criteria centrally while delegating routine assessment and implementation to units. No model is automatically best. Consider organizational size, regulatory obligations, risk exposure and maturity. For example, a university might set a central AI policy and let faculties review low-risk classroom uses, escalating sensitive student decisions centrally.
+Governance authority can be centralized, decentralized or hybrid; the supplementary organizational reference explains these arrangements. There may be other stakeholders: procurement, HR, domain experts, customers or affected people. Perspectives of people affected by a system can reveal harms that are not visible in technical validation. Training and awareness support a culture in which staff know which AI uses are permitted, how to report problems and when to escalate.
 
 ### How principles and elements fit together
 
@@ -232,7 +205,7 @@ There is no one-to-one mapping. One control can support multiple principles; one
 
 ### Governance across the AI lifecycle
 
-Governance is integrated into the lifecycle rather than performed once at launch. IAPP distinguishes governance of development from governance of deployment and use. These activities can iterate, and responsibilities can be shared across organizations.
+IAPP distinguishes governance of development from governance of deployment and use; both recur throughout the lifecycle.
 
 | Stage | Governance question | Example evidence |
 |---|---|---|
@@ -252,11 +225,11 @@ Company A creates a general-purpose model. Company B uses it to build a loan dec
 - B should design and validate the lending system for its intended use, document limitations and provide information to its customers.
 - C must govern its own decisions and the system's use: evaluate suitability, assess supplier risks, arrange meaningful human oversight, monitor outcomes and handle complaints.
 
-The bank is the organization using the system and must not pass off its responsibilities to the technology or the vendor. Exact legal obligations and liability depend on the jurisdiction, role, facts and contracts; the example is not a legal conclusion. Accountability also concerns the other actors' own responsibilities. A sound governance arrangement allocates them **before deployment** and requires information and evidence to flow between organizations. The same logic applies to a hospital purchasing diagnostic support, or a retailer deploying a supplier's demand forecasting model.
+The bank is the organization using the system and must not pass off its responsibilities to the technology or the vendor. Exact legal obligations and liability depend on the jurisdiction, role, facts and contracts; the example is not a legal conclusion. Accountability also concerns the other actors' own responsibilities. A sound governance arrangement allocates them **before deployment** and requires information and evidence to flow between organizations.
 
 ### Governance KPIs: measuring what we actually do
 
-Governance performance indicators provide evidence about the operation of policies, controls and oversight. Technical model metrics (accuracy, error rate, latency) remain essential but are not sufficient to measure governance. A KPI should state its definition, denominator where relevant, target, owner, frequency and what happens when performance is below target.
+Governance KPIs measure oversight and the operation of controls. Technical metrics measure system performance; both are needed. A KPI should state its definition, denominator where relevant, target, owner, frequency and what happens when performance is below target.
 
 | Example governance KPI | Illustrative target (not a regulatory requirement) |
 |---|---|
@@ -281,9 +254,54 @@ Example: of 50 reviews of high-consequence recommendations scheduled during a mo
 4. Explain direction, control and accountability. Distinguish governance, management and operations.
 5. Explain how transparency differs from explainability, and how safety differs from reliability.
 6. Distinguish Responsible AI principles from governance elements. Map three principles to mechanisms, owners and evidence.
-7. Explain the advantages and limitations of centralized, decentralized and hybrid governance.
+7. How do the governance committee, use-case owner, risk and compliance teams, and independent audit contribute different functions?
 8. In the loan case, why must the bank govern its own use of the supplier's AI? What information is needed from the supplier?
 9. Calculate an on-time review KPI when 36 of 40 required reviews are completed on time. What can it tell you, and what can it not tell you?
+
+## Supplementary reference (not part of the main slide sequence)
+
+The following retains relevant academic background for additional study and instructor preparation. It is not another set of required lists.
+
+### Learning methods and governance concerns
+
+| Learning method | Meaning and example | Governance concern |
+|---|---|---|
+| Supervised learning | Learn from labeled examples; predict customer churn from past churn labels. | Label quality, biased historical decisions, leakage and representative validation. |
+| Unsupervised learning | Find patterns without predefined labels; cluster customers by purchasing behavior. | Whether clusters are meaningful and used fairly rather than treated as immutable categories. |
+| Semi-supervised learning | Use a smaller labeled set and many unlabeled examples; classify expense documents. | Incorrect or biased labels propagated to the unlabeled data. |
+| Reinforcement learning | Learn a policy of actions using rewards or penalties; optimize a simulated scheduling process. | Poor reward design can incentivize harmful shortcuts or unexpected behavior. |
+
+### AI types, learning approaches and deployment considerations
+
+AI is the broad field. **Machine learning** (ML) is one approach within AI; **neural networks** are a family of ML models; **deep learning** uses neural networks with multiple learned layers. Generative AI creates content such as text, images or code; an LLM is a language-focused model.
+
+LLMs retain the governance concerns of traditional ML but introduce risks specific to general-purpose generation. Doshi highlights the following additional concerns:
+
+| LLM concern | Example | Illustrative safeguard |
+|---|---|---|
+| Hallucination | A chatbot invents an exam deadline. | Verify critical claims against authoritative records; allow abstention. |
+| Prompt attacks | Untrusted text attempts to override system instructions. | Treat external content as untrusted; restrict privileges and test adversarial cases. |
+| Data leakage | An answer exposes another customer's information. | Access control, data minimization, redaction and appropriate retention. |
+| Inappropriate outputs | Harmful or offensive content appears in a service. | Content safety evaluation and escalation. |
+| Misuse | A tool is used for an unauthorized business purpose. | Define approved uses and monitor violations. |
+| Intellectual property issues | Generated content or source data may implicate rights. | Review data rights, licensing and output-use policy. |
+| Third-party dependency | A provider changes the hosted model. | Document dependencies and contract terms, test updates, plan fallback. |
+
+Additional agent controls include traceable handoffs for multi-agent workflows and appropriate restrictions on document retrieval and tool access. No agent development is required in this module.
+
+| Deployment environment | Advantages and governance considerations |
+|---|---|
+| Cloud | Scalability and managed infrastructure; examine data access, location, retention, vendor changes, contracts and continuity. |
+| On-premises | Direct organizational control; the organization must provide security, infrastructure, capacity and updates. |
+| Edge | Local processing, lower latency and potential offline use; monitor versions, device security and updates across devices. |
+
+### AI governance and IT governance
+
+AI governance builds on established IT governance rather than replacing it. IT governance addresses technology's business alignment, service performance, security, reliability, cost, change management and accountability. Many of those controls remain necessary for AI. AI governance also pays particular attention to data and model risks, transparency and explainability, fairness, societal impacts, AI-specific legal obligations and human oversight. The aim is to extend existing controls to AI-specific risks.
+
+### Governance models: centralized, decentralized and hybrid
+
+A **centralized model** concentrates authority in a central governance function: consistency and enterprise-wide visibility may improve, but bottlenecks are possible without enough domain knowledge or capacity. A **decentralized model** delegates governance decisions to business units within established authority; local responsiveness improves, but inconsistent standards and duplicate effort may result. A **hybrid model** sets common policies and escalation criteria centrally while delegating routine assessment and implementation to units. No model is automatically best. Consider organizational size, regulatory obligations, risk exposure and maturity. For example, a university might set a central AI policy and let faculties review low-risk classroom uses, escalating sensitive student decisions centrally.
 
 ## References and further reading
 
