@@ -13,24 +13,6 @@ SRC = HERE.parent                      # 20261/
 STAGE = SRC / "_build" / "stage"
 OUT = SRC / "_build" / "site"
 REPO_URL = "https://github.com/msfasha/307307-BI-Methods-Generative-AI"
-MATERIAL = SRC / "material"
-AGENTIC = MATERIAL / "Agentic AI"
-GOVERNANCE = MATERIAL / "AI Governance"
-GOVERNANCE_VERSION = (GOVERNANCE / "CURRENT_VERSION").read_text(encoding="utf-8").strip()
-if not re.fullmatch(r"v[1-9][0-9]*", GOVERNANCE_VERSION):
-    raise ValueError("CURRENT_VERSION must be a version directory such as v2 or v3")
-if not (GOVERNANCE / GOVERNANCE_VERSION).is_dir():
-    raise FileNotFoundError(f"Active governance version does not exist: {GOVERNANCE_VERSION}")
-
-
-def module_source(folder, part):
-    """Resolve each module; only the selected governance version is published."""
-    base = GOVERNANCE / GOVERNANCE_VERSION if part == "AI Governance" else AGENTIC
-    return base / folder
-
-
-def module_repo_path(folder, part):
-    return module_source(folder, part).relative_to(SRC.parent).as_posix()
 
 # (slug, folder, title, part)
 MODULES = [
@@ -68,7 +50,7 @@ def main():
     nb_bundle, pdf_bundle, cards = [], [], {}
 
     for slug, folder, title, part in MODULES:
-        s = module_source(folder, part)
+        s = SRC / folder
         d = STAGE / slug
         d.mkdir()
         links = {}   # label -> [(format text, href)]; same item in several formats is listed on one line
@@ -101,7 +83,7 @@ def main():
             lab = "Lab" if len(list(s.glob("*.ipynb"))) == 1 else f"Lab: {p.stem.replace('_', ' ')}"
             add(lab, "HTML", p.stem + ".html")
             # browsers show a raw .ipynb as JSON text, so link to GitHub, which renders notebooks
-            add(lab, "Notebook (.ipynb)", f"{REPO_URL}/blob/main/{module_repo_path(folder, part)}/{p.name}")
+            add(lab, "Notebook (.ipynb)", f"{REPO_URL}/blob/main/{SRC.name}/{folder}/{p.name}")
             nb_bundle.append((p, f"{slug}/{p.name}"))
         # lab data / support files
         extra = [p for p in s.iterdir() if p.is_file() and p.suffix in (".csv", ".txt")]
@@ -141,8 +123,7 @@ def main():
     body = ["---", 'title: "307307 BI Methods for Generative AI"',
             'subtitle: "First semester 2025/2026 (20261) - Agentic AI and AI Governance"', "toc: false", "---", "", "## Start here", "", "- [Set up VS Code, Python, Jupyter and Copilot](module-0/index.qmd) - [Watch the installation video](https://1drv.ms/v/c/29f960dd4fcda274/IQDSZ7-4kQHZSZc3gp9wMcFlAcM9r9hyUoKnvTcNPN9QM0g?e=qLiGJr)", ""]
     for part, items in sections.items():
-        heading = f"{part} ({GOVERNANCE_VERSION})" if part == "AI Governance" else part
-        body += [f"## {heading}", ""] + items + [""]
+        body += [f"## {part}", ""] + items + [""]
     body += ["## Downloads", "",
              "- [Download all labs and data (.zip)](downloads/genai-labs-notebooks.zip)",
              "- [Download all PDFs: notes, slides, activities (.zip)](downloads/genai-course-pdfs.zip)",

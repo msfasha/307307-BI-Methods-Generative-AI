@@ -3,26 +3,6 @@
 Students use <https://msfasha.github.io/307307-BI-Methods-Generative-AI/>.
 Only the current semester folder (`20261/`) is published. Older semesters are not.
 
-## Material versions
-
-Teaching sources are in `20261/material/`:
-
-- `Agentic AI/`: Module 0 (setup) and Modules 1–6.
-- `AI Governance/v1/`: the earlier original governance material, retained as an archive.
-- `AI Governance/v2/`: the revised academic-format material.
-- `AI Governance/CURRENT_VERSION`: the single source of truth for the published governance version.
-
-The website, GitHub README student links, rolling release and download bundles publish only the designated current governance version. Archived versions are available in the repository, not included in the current student downloads. Existing Pages URLs and release-asset names stay unchanged.
-
-To prepare v3, copy the entire active version folder (including notes, images and activities) to a new version directory. Edit the new files there; leave the prior versions unchanged. When ready to publish, change `CURRENT_VERSION` to `v3`, run the commands below, and commit the new folder, version setting and regenerated README together:
-
-```bash
-python3 20261/site/build.py
-python3 20261/site/publish_release.py --write-readme --no-push
-```
-
-Never run the historical `20261/rename_modules.sh` script on the versioned material; it predates this layout. Git does not track ignored editable PPTX/DOCX files on a local computer, so preserve those separately or arrange them manually in the appropriate version after pulling the restructure.
-
 ## How it works
 
 - `20261/site/build.py` stages the teaching files, runs `quarto render`, and zips the downloads.

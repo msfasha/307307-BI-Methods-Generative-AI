@@ -23,67 +23,59 @@ PDFs and ZIPs download when clicked; notebooks open in the browser.
 - **Module 1: What is an AI Agent**
   - [Lecture notes (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-1-notes.pdf)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-1-slides.pdf)
-  - [Lab (notebook)](20261/material/Agentic%20AI/Module%201%20-%20What%20is%20an%20AI%20Agent/Module1_What_is_an_AI_Agent_lab.ipynb)
+  - [Lab (notebook)](20261/Module%201%20-%20What%20is%20an%20AI%20Agent/Module1_What_is_an_AI_Agent_lab.ipynb)
   - [Optional extended notes: Introduction to AI Agents (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-1-extended-Introduction-to-AI-Agents.pdf)
 - **Module 2.1: LLMs and Reasoning**
   - [Lecture notes (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-2-1-notes.pdf)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-2-1-slides.pdf)
-  - [Lab (notebook)](20261/material/Agentic%20AI/Module%202.1%20-%20LLMs%20and%20Reasoning/Module2_LLMs_and_Reasoning_lab.ipynb)
+  - [Lab (notebook)](20261/Module%202.1%20-%20LLMs%20and%20Reasoning/Module2_LLMs_and_Reasoning_lab.ipynb)
   - [Optional extended notes: AI Agents Chapter 2 Standalone Illustrated (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-2-1-extended-AI_Agents_Chapter_2_Standalone_Illustrated.pdf)
   - [Optional extended notes: Introduction to Large Language Models (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-2-1-extended-Introduction-to-Large-Language-Models.pdf)
 - **Module 2.2: Accessing LLMs through APIs**
-  - [Lab: 1-LLM API Examples (notebook)](20261/material/Agentic%20AI/Module%202.2%20-%20Accessing%20LLMs%20thought%20APIs/1-LLM_API_Examples.ipynb)
-  - [Lab: Google AI Studio Getting Started Expanded (notebook)](20261/material/Agentic%20AI/Module%202.2%20-%20Accessing%20LLMs%20thought%20APIs/Google_AI_Studio_Getting_Started_Expanded.ipynb)
+  - [Lab: 1-LLM API Examples (notebook)](20261/Module%202.2%20-%20Accessing%20LLMs%20thought%20APIs/1-LLM_API_Examples.ipynb)
+  - [Lab: Google AI Studio Getting Started Expanded (notebook)](20261/Module%202.2%20-%20Accessing%20LLMs%20thought%20APIs/Google_AI_Studio_Getting_Started_Expanded.ipynb)
 - **Module 3: Memory**
   - [Lecture notes (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-3-notes.pdf)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-3-slides.pdf)
-  - [Lab (notebook)](20261/material/Agentic%20AI/Module%203%20-%20Memory/Module3_Memory_lab.ipynb)
+  - [Lab (notebook)](20261/Module%203%20-%20Memory/Module3_Memory_lab.ipynb)
   - [Optional extended notes: Memory and Context Engineering (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-3-extended-Memory-and-Context-Engineering.pdf)
 - **Module 4: Tools and MCP**
   - [Lecture notes (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-4-notes.pdf)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-4-slides.pdf)
-  - [Lab (notebook)](20261/material/Agentic%20AI/Module%204%20-%20Tools%20and%20MCP/Module4_Tools_MCP_lab.ipynb)
+  - [Lab (notebook)](20261/Module%204%20-%20Tools%20and%20MCP/Module4_Tools_MCP_lab.ipynb)
   - [Optional extended notes: Tools, Learning and Protocols (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-4-extended-Tools-Learning-and-Protocols.pdf)
 - **Module 5: Planning and ReAct**
   - [Lecture notes (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-5-notes.pdf)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-5-slides.pdf)
-  - [Lab (notebook)](20261/material/Agentic%20AI/Module%205%20-%20Planning%20and%20ReAct/Module5_Planning_ReAct_lab.ipynb)
+  - [Lab (notebook)](20261/Module%205%20-%20Planning%20and%20ReAct/Module5_Planning_ReAct_lab.ipynb)
   - [Optional extended notes: Planning and Reflection (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-5-extended-Planning-and-Reflection.pdf)
 - **Module 6: Introduction to CrewAI**
-  - [Lab: CrewAI 1 Basics lab (notebook)](20261/material/Agentic%20AI/Module%206%20-%20Introduction%20to%20CrewAI/CrewAI_1_Basics_lab.ipynb)
-  - [Lab: CrewAI 2 Cafe lab (notebook)](20261/material/Agentic%20AI/Module%206%20-%20Introduction%20to%20CrewAI/CrewAI_2_Cafe_lab.ipynb)
-  - [Lab: CrewAI 3 WebSearch lab (notebook)](20261/material/Agentic%20AI/Module%206%20-%20Introduction%20to%20CrewAI/CrewAI_3_WebSearch_lab.ipynb)
+  - [Lab: CrewAI 1 Basics lab (notebook)](20261/Module%206%20-%20Introduction%20to%20CrewAI/CrewAI_1_Basics_lab.ipynb)
+  - [Lab: CrewAI 2 Cafe lab (notebook)](20261/Module%206%20-%20Introduction%20to%20CrewAI/CrewAI_2_Cafe_lab.ipynb)
+  - [Lab: CrewAI 3 WebSearch lab (notebook)](20261/Module%206%20-%20Introduction%20to%20CrewAI/CrewAI_3_WebSearch_lab.ipynb)
   - [Optional extended notes: Code Agents and Code LLMs (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-6-extended-Code-Agents-and-Code-LLMs.pdf)
   - [Optional extended notes: Evaluating Agents (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-6-extended-Evaluating-Agents.pdf)
   - [Optional extended notes: Multi-Agent Systems (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-6-extended-Multi-Agent-Systems.pdf)
   - [Optional extended notes: Multi-Modal Understanding (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-6-extended-Multi-Modal-Understanding.pdf)
 
-### AI Governance (v2)
-
-[Current source material (v2)](20261/material/AI%20Governance/v2). Slides and activities below are published from this version.
+### AI Governance
 
 - **Module 7: Foundations of AI Governance**
-  - [Lecture notes (Markdown)](20261/material/AI%20Governance/v2/Module%207%20-%20Foundations%20of%20AI%20Governance/Module7_Foundations_notes.md)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-7-slides.pdf)
   - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-7-activity.pdf)
 - **Module 8: The Rules Landscape**
-  - [Lecture notes (Markdown)](20261/material/AI%20Governance/v2/Module%208%20-%20The%20Rules%20Landscape/Module8_Rules_Landscape_notes.md)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-8-slides.pdf)
   - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-8-activity.pdf)
 - **Module 9: ISO 42001 and Governance Structure**
-  - [Lecture notes (Markdown)](20261/material/AI%20Governance/v2/Module%209%20-%20ISO%2042001%20and%20Governance%20Structure/Module9_ISO42001_Structure_notes.md)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-9-slides.pdf)
   - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-9-activity.pdf)
 - **Module 10: AI Impact and Risk Assessment**
-  - [Lecture notes (Markdown)](20261/material/AI%20Governance/v2/Module%2010%20-%20AI%20Impact%20and%20Risk%20Assessment/Module10_Impact_Risk_notes.md)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-10-slides.pdf)
   - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-10-activity.pdf)
 - **Module 11: Lifecycle, Incidents and Audit**
-  - [Lecture notes (Markdown)](20261/material/AI%20Governance/v2/Module%2011%20-%20Lifecycle%2C%20Incidents%20and%20Audit/Module11_Lifecycle_Incidents_Audit_notes.md)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-11-slides.pdf)
   - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-11-activity.pdf)
 - **Module 12: Professional Certifications and Career Pathways**
-  - [Lecture notes (Markdown)](20261/material/AI%20Governance/v2/Module%2012%20-%20Professional%20Certifications%20and%20Career%20Pathways/Module12_Careers_Certifications_notes.md)
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-12-slides.pdf)
   - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-12-activity.pdf)
 
@@ -99,8 +91,6 @@ PDFs and ZIPs download when clicked; notebooks open in the browser.
 ### Repository layout
 
 - `20261/` - current semester (Agentic AI modules 1-6, AI Governance modules 7-12). This is what the website publishes.
-  - [`20261/material/Agentic AI/`](20261/material/Agentic%20AI) — setup and Agentic AI modules 0–6.
-  - [`20261/material/AI Governance/`](20261/material/AI%20Governance) — versioned AI Governance modules 7–12. `CURRENT_VERSION` selects the published version; previous versions stay archived.
   - `20261/site/` - website build (`build.py`, Quarto config, theme CSS).
 - `20242/`, `20243/`, `20251/`, `20252/` - earlier semesters (not published on the website).
 - `.github/workflows/publish-course.yml` - builds and deploys the website to GitHub Pages.
