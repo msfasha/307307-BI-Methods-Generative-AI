@@ -53,7 +53,7 @@ def stage():
     OUT.mkdir(parents=True)
     parts = {}
     for slug, folder, title, part in build.MODULES:
-        s = SRC/folder
+        s = build.module_source(folder, part)
         links = []
         for label, suffix in (('Lecture notes (PDF)', '_notes.pdf'), ('Slides (PDF)', '_slides.pdf'),
                               ('Activity (PDF)', '_activity.pdf')):
@@ -61,9 +61,12 @@ def stage():
                 name = f'{slug}-{suffix[1:]}'
                 shutil.copy2(p, OUT/name)
                 links.append((label, RELEASE_LINK+name))
+        if part == 'AI Governance':
+            for p in build.find(s, '_notes.md'):
+                links.insert(0, ('Lecture notes (Markdown)', f'{quote(build.module_repo_path(folder, part))}/{quote(p.name)}'))
         for p in sorted(s.glob('*.ipynb')):
             lab = 'Lab (notebook)' if len(list(s.glob('*.ipynb'))) == 1 else f'Lab: {p.stem.replace("_", " ")} (notebook)'
-            links.append((lab, f'{SRC.name}/{quote(folder)}/{quote(p.name)}'))
+            links.append((lab, f'{quote(build.module_repo_path(folder, part))}/{quote(p.name)}'))
         for p in sorted((s/'extended').glob('*.pdf')) if (s/'extended').is_dir() else []:
             name = f'{slug}-extended-{asset_name(p.stem)}.pdf'
             shutil.copy2(p, OUT/name)
@@ -79,7 +82,11 @@ def readme_block(parts):
              'Everything below downloads from this page, in case the course website is blocked on your network.',
              'PDFs and ZIPs download when clicked; notebooks open in the browser.', '']
     for part, modules in parts.items():
-        lines += [f'### {part}', '']
+        heading = f'{part} ({build.GOVERNANCE_VERSION})' if part == 'AI Governance' else part
+        lines += [f'### {heading}', '']
+        if part == 'AI Governance':
+            current = quote((build.GOVERNANCE / build.GOVERNANCE_VERSION).relative_to(ROOT).as_posix())
+            lines += [f'[Current source material ({build.GOVERNANCE_VERSION})]({current}). Slides and activities below are published from this version.', '']
         for title, links in modules:
             lines.append(f'- **{title}**')
             lines += [f'  - [{label}]({href})' for label, href in links]
