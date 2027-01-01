@@ -1,156 +1,259 @@
-# Module 8 — The Rules Landscape: EU AI Act, NIST AI RMF and OECD (Lecture Notes)
-**Course:** 307307 BI Methods for Generative AI — *AI Governance half* | **University of Petra**
-**Reference:** Hemang Doshi, *AI Governance in Practice* (Packt, 2026), Chapters 4, 6, 7 and 8.
+# Module 8 — AI governance laws, regulations and frameworks
 
-> Module 7 explained what governance is inside an organization. This module looks outside: **which laws, standards and frameworks must an organization deal with, and how binding are they?** We learn the three kinds of rules, study the **EU AI Act** (a law), the **NIST AI RMF** (a framework) and the **OECD AI Principles** (shared values), and see why a smart organization builds **one program that meets many rules**. ISO/IEC 42001 gets its own module next. In the activity you apply the rules to six fictional campus AI tools.
+**University of Petra · 307307 BI Methods for Generative AI · 20261**
 
-![Cartoon: a stressed professional behind a stack of books titled EU AI Act, GDPR, ISO/IEC 42001, NIST AI RMF, OECD AI Principles and IEEE 7000 Series](img/fig4_1_simplification.png)
-*Figure 4.1 — many rules at once. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
+Use the five instruments to explain a banking decision. Be ready to distinguish binding rules from voluntary guidance, explain how a system’s purpose affects its risk, and propose evidence that a control works. The examples assume a fictional bank operating in the EU.
 
-## Learning Objectives
-By the end of this module you should be able to:
-- Tell apart a **regulation**, a **standard** and a **framework**, and say which are legally binding.
-- **Classify** an AI system under the EU AI Act's **four risk levels** and name the main duties of **providers and deployers**.
-- Describe the **four functions** of the NIST AI RMF and how **profiles** support a gap analysis.
-- Explain the **five OECD AI principles** and why governance programs share **common themes**.
+## The five questions
 
-## 1. Regulation, standard, framework
-| Kind | Legally binding? | What it is | Example |
-|---|---|---|---|
-| **Regulation** | Yes | Rules issued by governments or regulators, with penalties | EU AI Act, GDPR |
-| **Standard** | No, unless required | Documented requirements for consistent practice; certification possible | ISO/IEC 42001 |
-| **Framework** | No, unless required | Structured guidance and good practice for one area | NIST AI RMF |
-
-A standard or framework becomes mandatory when a law, a contract or a certification commitment requires it. Almost every country has AI rules or is writing them, and they all build on the Responsible AI principles from Module 7.
-
-## 2. The landscape at a glance
-| Name | Type | Issued by | Main focus |
-|---|---|---|---|
-| EU AI Act | Regulation | European Union | Risk-based AI law for providers and deployers |
-| GDPR | Regulation | European Union | Privacy and data protection, including AI |
-| US Executive Order on AI (2023) | Directive | US government | National AI safety direction to agencies |
-| ISO/IEC 42001 | Standard | ISO and IEC | Management system for AI governance |
-| NIST AI RMF | Framework | NIST (USA) | Risk-based management of AI risks |
-| OECD AI Principles | Framework | OECD | High-level principles for trustworthy AI |
-| IEEE 7000 series | Framework | IEEE | Ethical design of AI and autonomous systems |
-| WEF AI Governance Playbooks | Framework | World Economic Forum | Board-level and industry good practice |
-
-*Based on Table 4.1 (Doshi, 2026).* **Update:** the table lists the 2023 US executive order, but it was withdrawn in January 2025. US practice now relies on agency guidance and voluntary frameworks such as NIST.
-
-**GDPR in one paragraph.** Because most AI systems use personal data, GDPR matters: organizations need a lawful basis, a clear purpose, only the data necessary, accurate data, retention limits, security, a data protection impact assessment for high-risk processing, and safeguards (information, human intervention, the right to contest) for solely automated decisions with significant effects.
-
-## 3. The EU AI Act
-The world's first comprehensive AI law. It is **legally binding** and **risk-based**.
-
-**Who must comply?** Anyone whose AI system is placed on the EU market, put into service in the EU, or produces outputs that affect people in the EU, wherever the organization is based.
-
-**What is an AI system?** A machine-based system with some autonomy that infers from data how to produce predictions, recommendations or decisions. Fixed-rule software without learning or inference is generally not covered.
-
-**Roles.** The duties you carry depend on your role:
-- **Provider**: develops an AI system or puts it on the market under its own name.
-- **Deployer**: uses an AI system in its own operations.
-- **Importer**: brings a non-EU provider's system onto the EU market.
-- **Distributor**: makes a system available without changing it.
-
-Example: a company that builds an employment-screening system is the provider; the organization that uses it to screen applicants is the deployer. This is the same logic as the A, B, C case in Module 7.
-
-### Four risk levels
-| Level | Rule | Examples |
+| Instrument | Question | What the bank might produce |
 |---|---|---|
-| **Prohibited** (unacceptable risk) | Banned | Social scoring, manipulative AI, real-time biometric surveillance in public (limited exceptions), emotion recognition at work or school |
-| **High** | Allowed only with strict requirements | Recruitment, credit scoring and loans, medical devices, exam and student assessment, critical infrastructure |
-| **Limited** (transparency risk) | Tell people it is AI | Chatbots, AI-generated images, audio and video |
-| **Minimal** | No special legal duties | Spam filters, video games, movie and music recommendations |
+| OECD | What would fair treatment mean? | A commitment to investigate unequal outcomes |
+| EU AI Act | What does this use require? | A documented classification and oversight plan |
+| GDPR | Why and how may we use personal information? | A record of purpose, legal basis and safeguards |
+| ISO/IEC 42001 | Who runs and reviews the process? | Named owners and review records |
+| NIST AI RMF | How will we find and reduce harm? | A risk assessment, test results and corrective actions |
 
-*Based on Tables 8.1 and 8.2 (Doshi, 2026).* **The category depends on the purpose and context, not only on the technology.** Facial recognition used to unlock an office door has limited rules; the same technology used for real-time identification in public spaces is prohibited. Always get legal advice for the final classification.
+## 1. The bank’s decision
 
-### Classify it in four steps
-1. **Define the purpose**: what is the system for, and how are its outputs used?
-2. **Prohibited?** If yes, it cannot be used.
-3. **In a high-risk area?** Recruitment, credit, health, education, biometrics, essential services. If yes, strict rules apply.
-4. **A transparency duty?** Chatbot or AI-generated content: limited risk. Otherwise: minimal risk.
+A customer asks when a payment is due. Later, the same customer applies for a loan and receives an immediate refusal. Both interactions involve AI, but different people, data and decisions are involved. This lecture follows a fictional bank operating in the EU.
 
-Write down your reasoning, and **reassess** when a feature or the purpose changes. (Example: a bank assistant that gives general information later gains a creditworthiness feature and becomes high risk.)
+**Discussion.** Which outcome would you investigate first?
 
-### What high-risk providers must do
-Risk management system (Art. 9) · data governance (Art. 10) · technical documentation (Art. 11) · automatic record-keeping (Art. 12) · information for deployers (Art. 13) · human oversight (Art. 14) · accuracy, robustness and cybersecurity (Art. 15) · conformity assessment and CE marking, post-market monitoring and serious-incident reporting. **Deployers** must use the system as instructed, keep human oversight, monitor it, and make sure its use is not unlawful or discriminatory.
+A refusal can restrict access to credit. A wrong date can also cause real harm. Ask what happened to the customer before assigning priority.
 
-![Cartoon: a boardroom asks why the AI compliance budget is so big; the answer is that the EU AI Act has a bigger budget for penalties](img/fig8_1_eu_penalties.png)
-*Image 8.1 — penalties make compliance a board-level topic. From AI Governance in Practice (Hemang Doshi, Packt, 2026).*
+## 2. Why do banks need AI governance?
 
-### Penalties and enforcement
-| Violation | Maximum fine (whichever is higher) |
-|---|---|
-| Prohibited AI practices | €35 million or 7% of worldwide annual turnover |
-| High-risk obligations not met | €15 million or 3% of worldwide annual turnover |
-| Misleading information to authorities | €7.5 million or 1.5% of annual turnover |
+BankAssist is a customer service agent. LoanRank is a separate scoring system. A bank can use either one without the other. For the loan example, distinguish the model’s score from the bank’s rule about what to do with that score.
 
-*Table 8.3 (Doshi, 2026).* National authorities can investigate, audit, order corrective action, and restrict or withdraw systems, in a proportionate, risk-based way. Anyone can complain to their national market surveillance authority. *Check the official EU page for the Act's application dates, which are phased in.*
+**Discussion.** Does a high score automatically approve a loan?
 
-## 4. The NIST AI Risk Management Framework
-NIST is a US government standards agency, **not a regulator**. Its AI RMF is **voluntary, flexible and technology-neutral**, yet widely used. It rests on **seven traits of trustworthy AI**: valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed.
+Only if the bank has designed that decision rule. A credit officer could also use the score as one input alongside verified documents.
 
-It is organized as **Functions → Categories → Subcategories** (4 functions, 19 categories, 72 subcategories):
-| Function | Categories | Subcategories | Purpose |
-|---|---|---|---|
-| **Govern** | 6 | 19 | Policies, roles, accountability, culture, stakeholder and third-party processes |
-| **Map** | 5 | 18 | Understand context, purpose, stakeholders, risks, benefits and impacts |
-| **Measure** | 4 | 22 | Measure and monitor risks, performance and trustworthiness |
-| **Manage** | 4 | 13 | Prioritize and treat risks; respond, recover and improve |
+## 3. What can go wrong at the bank?
 
-*Table 6.1 (Doshi, 2026).* You do **not** have to apply every subcategory: an organization that only buys third-party AI may skip those about building its own models.
+Separate the error, the harm and the control. A stale fee schedule is a source problem. An incorrect answer is the error. A customer paying an avoidable charge is the harm. A source expiry check is one possible control.
 
-**Putting it to work.**
-- **Profiles**: a *current profile* says what you do now, a *target profile* says what you want. The difference is your gap and your to-do list. (Example: for GOVERN 1.1, current "AI laws are identified but not documented or reviewed", target "documented, assigned to owners and reviewed periodically".)
-- **Playbook**: practical suggestions for each subcategory.
-- **Crosswalks**: show how the AI RMF lines up with other frameworks such as ISO/IEC 27001, so you do not repeat work.
-- Treat the checklist as an **implementation tool, not a tick-box list**: pick relevant subcategories, assess current state, find gaps, assign owners, keep evidence, review again.
+**Discussion.** Could one event involve several risks?
 
-## 5. The OECD AI Principles
-The OECD has 38 member countries. Its AI Principles (adopted 2019, the first intergovernmental AI standard; updated May 2024 for generative AI, safety, information integrity, privacy, copyright and sustainability) are **not legally binding** but have shaped the EU AI Act and ISO/IEC 42001. They are technology-neutral and apply to developers, deployers and buyers across the lifecycle.
-1. **Inclusive growth, sustainable development and well-being**: benefit people and the planet, including AI's energy use.
-2. **Respect for the rule of law, human rights and democratic values, including fairness and privacy.**
-3. **Transparency and explainability**: people know when AI is used and can understand outcomes.
-4. **Robustness, security and safety** throughout the lifecycle.
-5. **Accountability**: clear roles for who answers for the system.
+Yes. A wrong answer can become an accountability problem if no team owns the correction. A log helps reconstruct the event, while a named owner directs the response.
 
-Practice examples: assess social impact before approving a hiring tool; test for bias across groups; disclose chatbot use; test regularly and monitor for drift; name an owner for each AI system and give people a way to appeal.
+## 4. Four kinds of guidance and rules
 
-## 6. One program, many rules
-| OECD principle | ISO/IEC 42001 | NIST AI RMF |
-|---|---|---|
-| Inclusive growth and well-being | AI policy, objectives, risk assessment, continual improvement | Govern and Map: impacts, benefits and costs |
-| Human rights and fairness | Data governance, human oversight, bias controls | Map, Measure (bias), Manage |
-| Transparency and explainability | Documentation, communication, disclosure | Map, Measure (explainability), Manage |
-| Robustness, security and safety | Lifecycle controls, monitoring, incident management | Measure and Manage |
-| Accountability | Leadership, roles, governance structures, audits | Central to Govern |
+There are four categories here and five instruments because two are regulations. The OECD offers values. The EU AI Act addresses AI uses and responsibilities. GDPR addresses personal data. ISO/IEC 42001 gives a structure for managing AI. NIST offers a way to work through risks.
 
-*Based on Table 7.1 (Doshi, 2026).* Table 4.2 (Doshi, 2026) compares six sources (OECD, ISO/IEC 42001, NIST AI RMF, EU AI Act, WEF, IEEE) against the twelve Responsible AI principles. Accountability, fairness, transparency, explainability, security, safety, human oversight and compliance appear in all six. **Practical lesson:** do not build six programs. Find the common requirements, build shared controls once, then add the extras that a specific law demands.
+**Discussion.** Can a voluntary standard matter in a contract?
 
-## 7. Common Misconceptions
-- **"All AI rules are laws."** No. Only regulations bind. Standards and frameworks are voluntary unless a law or contract requires them.
-- **"The EU AI Act only applies to European companies."** No. It follows the system and its effects on people in the EU.
-- **"Risk level depends on the technology."** No. It depends on the purpose and context (facial recognition example).
-- **"A system keeps the same risk level for life."** No. Reassess when features or purpose change.
-- **"We bought the tool, so the vendor carries all duties."** No. The provider and the deployer each have duties.
-- **"The NIST AI RMF is a checklist to complete."** No. Use the relevant subcategories to find and close gaps, and keep evidence.
+Yes. A bank can require a supplier to meet a standard. The commitment then follows from the contract. It does not make the standard a law for everyone.
 
-## 8. Summary
-- Regulations bind; standards and frameworks guide, unless required by law or contract.
-- The **EU AI Act** is risk-based (prohibited, high, limited, minimal). Purpose and context set the level; your **role** sets your duties; fines can reach 7% of turnover.
-- The **NIST AI RMF** organizes AI risk work into **Govern, Map, Measure, Manage**, and **profiles** show the gap between now and target.
-- The **OECD principles** give five shared values that other rules build on.
-- Rules overlap heavily, so build **one program** with shared controls.
+## 5. What are the OECD AI Principles?
 
-## Review Questions
-1. What is the difference between a regulation, a standard and a framework? Give one example of each.
-2. Name the four EU AI Act risk levels and one example for each.
-3. Why can the same technology (for example facial recognition) fall into different risk levels?
-4. What is the difference between a provider and a deployer? Give an example of a duty for each.
-5. List the four NIST AI RMF functions and say in one sentence what each does.
-6. What are a current profile and a target profile, and how do they help?
-7. List the five OECD AI principles. Which one do you think is hardest to apply, and why?
-8. Why should an organization look for common themes across AI rules instead of building a separate program for each?
+The Organisation for Economic Co-operation and Development brings governments together to develop policy guidance. A principle gives a direction for judgment. The organization still has to decide how to carry it out and how to check whether it worked.
 
----
-*Figures in these notes and slides are reproduced from Hemang Doshi, AI Governance in Practice (Packt, 2026), for internal University of Petra classroom use. The campus scenario in the activity is fictional. This module gives practical guidance, not legal advice.*
+**Discussion.** How would a bank show that it takes fairness seriously?
+
+It could compare outcomes among similarly situated applicants, examine disputed refusals and document changes after finding an avoidable disparity.
+
+## 6. Who uses the OECD guidance?
+
+The recommendation has two audiences. The five values guide people who design, supply and use AI. The policy recommendations address governments and the conditions needed for responsible development. They are useful background for this course.
+
+**Discussion.** Who should train the bank’s credit reviewers?
+
+The bank is responsible for preparing its own staff. A government can support that effort through wider education and workforce programs.
+
+## 7. Five OECD principles in banking
+
+Inclusive growth asks who benefits and who could be excluded. Fairness asks whether differences are justified. Transparency and explainability help people understand the process and the result. Robustness asks whether the system works under difficult conditions. Accountability identifies who must act.
+
+**Discussion.** How do transparency and explainability differ?
+
+“We used a credit model” discloses the use of AI. “The bank counted a closed debt as outstanding” gives a reason the customer can check and challenge.
+
+## 8. How governments support trustworthy AI
+
+Use this slide as background. The main distinction is between a public policy and a bank control. Funding research on bias testing helps many organizations. Running that test on LoanRank is an action for the bank or its provider.
+
+**Discussion.** Which action is within a credit manager’s authority?
+
+The manager can train staff, arrange reviews and escalate risks. National research funding is a public policy decision.
+
+## 9. When does the EU AI Act apply?
+
+The Act has a defined scope. Supplying an AI system to the EU market, using it as an EU deployer or having its output used in the EU can bring an organization within scope. A bank operating only in Jordan would need a separate scope analysis.
+
+**Discussion.** Does a vendor escape all duties by locating its headquarters abroad?
+
+No. A vendor marketing LoanRank in the EU can be covered. Establish what the vendor supplies, where the system operates and how the output is used.
+
+## 10. What does the EU AI Act cover?
+
+These are questions for an initial review. Always start with the use and the people affected. A system’s marketing name can hide important features. Ask whether a recommendation actually determines which applications a human sees.
+
+**Discussion.** Could several duties apply at once?
+
+Yes. A bank could have a customer disclosure duty, credit assessment obligations and personal data responsibilities in the same workflow.
+
+## 11. How the intended use changes the risk
+
+The examples assume EU scope. Workplace emotion inference for productivity is prohibited. Medical or safety uses have a narrow exception. Individual creditworthiness assessment is a listed high-risk purpose. BankAssist should identify itself when its AI nature is unclear. Ordinary spam filtering generally attracts few AI-specific duties.
+
+**Discussion.** What if BankAssist starts assessing creditworthiness?
+
+The bank must reassess the lending function. The chatbot interface has stayed the same, but its output now affects access to credit. Disclosure alone would be insufficient.
+
+## 12. Which AI practices cross the line?
+
+For manipulation, identify the deception, how it undermines informed choice, the decision that changes and the significant harm that results or is reasonably likely. For social scoring, identify what behavior was tracked over time and why the adverse treatment is unrelated or disproportionate.
+
+**Discussion.** Is an ordinary credit score a prohibited social score?
+
+A score based on repayment history estimates creditworthiness. Compare that with denying a loan because of unrelated social behavior tracked over months. The information used and its connection to the decision matter.
+
+## 13. Which decisions can make AI high risk?
+
+These are potential high-risk uses when the legal criteria are met. A bank’s product FAQ and a personal credit assessment have very different consequences. A tool used only to detect financial fraud is excluded from the specific creditworthiness listing. It may still face other obligations.
+
+**Discussion.** Does review by a person automatically remove high-risk status?
+
+No. Ask whether the system evaluates creditworthiness and materially influences the decision. Human oversight is itself an important safeguard.
+
+## 14. What must a high-risk AI provider put in place?
+
+Assume the vendor supplies LoanRank under its own name. Group the requirements around anticipating harm, building safeguards and keeping evidence. The technical file describes design and validation. Operational logs help reconstruct individual events. Other provider duties include conformity assessment and monitoring after release.
+
+**Discussion.** What evidence helps investigate a sudden increase in refusals?
+
+Request model versions, test reports and dated scores. Check whether the increase coincides with a release, a change in input quality or a new lending rule.
+
+## 15. The customer interface and the underlying model
+
+BankAssist is the application a customer sees. Its underlying language model could also support translation or summarization. A clear greeting can satisfy the need to identify an AI interaction when that would otherwise be unclear. A transfer to staff is an additional service safeguard in this example.
+
+**Discussion.** Does a greeting explain why a loan was refused?
+
+No. It identifies the interface. Understanding a refusal requires information about the lending decision and the reasons behind it.
+
+## 16. Who is responsible for LoanRank?
+
+The provider puts the system on the market or into service under its name. The deployer uses it under its authority. Importers and distributors have supply-chain checks. The bank should follow instructions, assign competent oversight, monitor performance and respond to problems. Roles can change if a bank substantially modifies a system.
+
+**Discussion.** If the vendor made the error, what should the bank do?
+
+Protect affected customers, preserve evidence, investigate with the vendor and correct decisions where necessary. Contractual remedies do not remove the bank’s own duties.
+
+## 17. What does GDPR protect?
+
+Personal data relates to an identified or identifiable person. Input records, chat transcripts and a score linked to an applicant can all qualify. Even a low-risk FAQ service can raise privacy concerns if the bank stores identifiable chats.
+
+**Discussion.** Does the bank need consent for every use of data?
+
+Consent is one possible lawful basis. The appropriate basis depends on the purpose and circumstances. The bank must identify and document the applicable basis.
+
+## 18. How should a bank handle personal data?
+
+Imagine a closed loan still appears as unpaid. Accuracy and correction matter because a stale record can change a decision. The bank should also set retention periods, control access and carry out a data protection impact assessment when processing is likely to pose high risk to people.
+
+**Discussion.** Why keep an access record?
+
+A record helps the bank investigate who viewed or changed a file. Access to the record itself also needs a purpose, protection and a retention limit.
+
+## 19. Can a bank automatically refuse a loan?
+
+First ask whether the decision is solely automated and significant. If so, the bank must establish a permitted exception before relying on it. A general lawful basis for processing data is a separate issue. Where required, the customer must be able to obtain human intervention, give their view and contest the decision.
+
+**Discussion.** Would a reviewer who always clicks “confirm” provide meaningful oversight?
+
+A meaningful reviewer needs relevant evidence, time, competence and authority to change the outcome. Here the reviewer could verify repayment, correct the record and reconsider the application.
+
+## 20. What does ISO/IEC 42001 help a bank manage?
+
+The standard provides requirements for managing AI within a defined organizational scope. Certification is generally voluntary. A contract may require it. Check the scope of the certificate before drawing conclusions about a particular service.
+
+**Discussion.** Does certification guarantee a correct score for every applicant?
+
+No. The management system can be audited while individual decisions still need testing, monitoring and correction.
+
+## 21. How the bank improves its AI management system
+
+Plan, Do, Check and Act provide a way to teach continuous improvement. The bank plans a review procedure, runs it, checks whether reviewers identify incorrect debt records and fixes the data source. The cycle repeats after the change.
+
+**Discussion.** What is the difference between checking and acting?
+
+Counting repeated debt errors is checking. Changing the data feed and verifying that the errors stop is corrective action.
+
+## 22. What would the bank show an auditor?
+
+A control is an action that helps meet an objective or reduce risk. A policy sets expectations. Evidence shows whether the control actually ran. Use these as examples of control areas and leave the detailed selection process for Module 9.
+
+**Discussion.** Which is stronger evidence of monitoring, a policy or a dated report?
+
+The policy establishes what should happen. A dated report with investigated exceptions shows that someone performed the check. Both are useful.
+
+## 23. What is the NIST AI Risk Management Framework?
+
+A gap in refusal rates deserves investigation. It does not, by itself, tell us whether the model is wrong or which factor caused the difference. Examine the data, the model and the bank’s decision rules separately.
+
+**Discussion.** Where could the problem arise before the model runs?
+
+An income form may expect a fixed monthly salary and treat an irregular but documented income as missing. The data pipeline can create the problem.
+
+## 24. What makes AI trustworthy, and how do we check?
+
+The trustworthy AI characteristics describe qualities. The four functions organize work. A quality such as reliability needs an observable test. For instance, reviewers could compare model results with independently checked files across income types.
+
+**Discussion.** Is “our AI is fair” enough to assess a bank?
+
+Ask which groups were compared, what was measured, what benchmark was used and what the team did when results differed.
+
+## 25. How could the bank test trustworthiness?
+
+Use these questions as a reference. Accuracy alone can hide uneven error rates. A reliable model can still cause harm if the bank has no way to pause a faulty process. Privacy and transparency can also create trade-offs when teams share information.
+
+**Discussion.** How can the bank explain a decision without exposing other customers?
+
+Explain the individual’s relevant factors, use group-level statistics for comparisons and restrict access to identifiable records.
+
+## 26. How the four NIST functions work together
+
+Govern sets responsibility and decision authority throughout. Map follows the applicant’s journey and locates potential harm. Measure compares outcomes with an independent reference. Manage reduces exposure and tests the remedy. These activities can repeat in any order as evidence develops.
+
+**Discussion.** If the error rate falls after a fix, is the work complete?
+
+Check performance on fresh applications and across affected groups. Assign someone to investigate if the problem returns.
+
+## 27. How the five instruments work together
+
+Use one event to connect the instruments. An incorrect refusal raises a fairness concern under OECD principles. The EU AI Act directs attention to the system’s purpose and responsibilities. GDPR directs attention to the record and decision. ISO identifies the management process. NIST organizes investigation and response.
+
+**Discussion.** Can the same evidence support more than one purpose?
+
+Yes. A documented review can show that an assigned owner acted, provide material for monitoring and help investigate an individual complaint. Each obligation still needs to be checked separately.
+
+## 28. Case study — Who is being refused in error?
+
+In this fictional sample, the share of reviewed refusals found to be wrong was 12% versus 4%, a gap of 8 percentage points. The denominator is reviewed refusals. These figures cannot tell us the overall rejection rate among all applicants or establish the cause of the gap.
+
+**Discussion.** Should the bank conclude that LoanRank discriminated?
+
+The gap warrants investigation. Check sample selection, how reviewers judged errors and how income was recorded. Route disputed cases to trained staff, correct verified errors and repeat the comparison on a fresh sample. The Head of Lending should document the decision with risk and compliance teams.
+
+## 29. What should you remember?
+
+Return to BankAssist and LoanRank. A wrong due date requires accurate sources and a correction process. An unfair loan refusal adds questions about credit assessment, data quality and meaningful review. The bank needs owners and evidence for both services.
+
+**Discussion.** What would you request before the bank expands LoanRank?
+
+A defensible answer identifies a specific risk, an owner, test results and a decision about unresolved concerns. Students should be able to explain why each item matters.
+
+## Official references
+
+- [OECD AI Principles](https://www.oecd.org/en/topics/sub-issues/ai-principles.html)
+
+- [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+
+- [General Data Protection Regulation (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+
+- [ISO/IEC 42001](https://www.iso.org/standard/42001)
+
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
