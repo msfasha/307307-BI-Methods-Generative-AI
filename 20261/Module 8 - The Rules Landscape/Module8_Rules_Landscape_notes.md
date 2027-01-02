@@ -14,7 +14,24 @@ Governance determines who may decide, how decisions are checked and who must res
 
 Yes. A principle can encourage transparency, while a law can require a particular disclosure in a defined situation.
 
-## 2. What is AI governance?
+## 2. How did today’s AI governance landscape emerge?
+
+Governance means deciding who may act, who checks the results and who answers for harm. Start with a person whose records are collected and later used to rank applications. Data protection already mattered before AI entered the process. Adding a prediction raises further questions about fairness, accuracy and oversight. These milestones trace the five sources in this lecture. They are not a complete history of AI governance.
+
+AI governance combines older protections for people with newer approaches to AI risk.
+
+- **2016–2018** — The EU adopted the GDPR in 2016. It began applying in 2018 to protect personal data.
+- **2019** — The OECD agreed on shared principles for trustworthy AI, updated in 2024.
+- **2023** — NIST published a risk framework in January. ISO and IEC published a management standard in December.
+- **2024** — The EU AI Act entered into force. Its requirements apply in stages.
+
+**Each source answers a different question. Earlier protections still matter when new AI rules appear.**
+
+**Discussion.** Why start a history of AI governance with a data protection law?
+
+Many AI systems use information about identifiable people. The decision to collect, reuse or retain that information can affect rights even before a model makes its first prediction.
+
+## 3. What is AI governance?
 
 Module 7 introduced the internal arrangements that support responsible decisions. This lecture asks where expectations come from. An organization may adopt a principle voluntarily, follow a legal duty or use a standard to improve its processes.
 
@@ -30,7 +47,7 @@ AI governance directs and oversees how organizations develop, acquire and use AI
 
 It describes performance under particular conditions. It cannot establish whether the use is permitted, who approved it or how affected people can challenge errors.
 
-## 3. How does a principle influence everyday decisions?
+## 4. How does a principle influence everyday decisions?
 
 This example describes an illustrative organizational policy. Public policy has a broader purpose. Governments use tools such as funding, education, infrastructure and regulation to influence outcomes across society. The OECD offers guidance for both responsible AI behavior and public policy.
 
@@ -46,7 +63,7 @@ A principle guides judgment. A policy sets a rule. A procedure explains what to 
 
 Inspect a sample of actual notices and records of pre-release checks. A policy document alone cannot establish that users saw the notice.
 
-## 4. What kind of authority does each source have?
+## 5. What kind of authority does each source have?
 
 A law can impose enforceable duties. A standard may be adopted voluntarily or required by contract. A framework helps organize work. Alignment with guidance alone cannot establish legal compliance. The next sections explain each source using a different question.
 
@@ -63,7 +80,22 @@ A law can impose enforceable duties. A standard may be adopted voluntarily or re
 
 No. Teams still need to determine the laws that apply to their activities and meet those obligations.
 
-## 5. What are the OECD AI Principles?
+## 6. Why did governments agree on AI principles?
+
+The OECD recommendation gave governments a common starting point while allowing different implementation choices. A cross-border problem illustrates the need. A synthetic image can spread through services in several countries. Shared expectations about disclosing AI-generated material help users judge what they see, even where national laws differ.
+
+- **Who and when?** — The Organisation for Economic Co-operation and Development adopted the principles in 2019 and updated them in 2024.
+- **What problem arose?** — Countries wanted the benefits of AI but faced common concerns about unfair decisions, safety and rights.
+- **What was the central idea?** — Agree on shared values for trustworthy AI and identify steps governments can take to support them.
+- **What changed in 2024?** — The update addressed developments including generative AI, information integrity and evolving safety risks.
+
+**The OECD principles are international guidance. They do not themselves create a law for companies.**
+
+**Discussion.** Could two countries endorse the same principle but choose different policies?
+
+Yes. Both could promote inclusion. One might fund accessible public services and the other might support research into speech tools for underrepresented languages.
+
+## 7. What are the OECD AI Principles?
 
 The OECD recommendation separates values for responsible stewardship from national policies and international cooperation. Its five principles group several ideas that Module 7 discussed separately. Different groupings explain why the counts differ.
 
@@ -78,7 +110,7 @@ The Organisation for Economic Co-operation and Development offers two sets of gu
 
 No. The course reading separates ideas such as privacy and fairness. The OECD includes both within a wider human rights principle. Compare the underlying ideas before comparing counts.
 
-## 6. Who benefits, whose rights matter and what is disclosed?
+## 8. Who benefits, whose rights matter and what is disclosed?
 
 Inclusion asks who gains access to benefits. Fairness asks whether treatment is justified. Transparency concerns what people know about the system. These questions overlap, but each calls for distinct evidence. Accessibility testing, group comparisons and explanations are examples of different checks.
 
@@ -94,7 +126,7 @@ Inclusion asks who gains access to benefits. Fairness asks whether treatment is 
 
 Yes. Disclosing that an algorithm ranks candidates does not correct an unjustified difference in rankings.
 
-## 7. What happens when AI fails?
+## 9. What happens when AI fails?
 
 Robustness concerns behavior under changing conditions. Security addresses threats such as unauthorized access. Safety focuses on preventing harm. Accountability asks who must act and what evidence allows others to examine that action.
 
@@ -109,7 +141,7 @@ Robustness concerns behavior under changing conditions. Security addresses threa
 
 A record should identify the triggering condition, the protective action, who reviewed it and when the service was judged safe to resume.
 
-## 8. How can governments support trustworthy AI?
+## 10. How can governments support trustworthy AI?
 
 Funding research creates knowledge. Shared infrastructure allows a wider range of participants to use it. A supportive policy environment clarifies how innovators can test and deploy responsibly. A supervised trial does not automatically waive legal obligations.
 
@@ -125,7 +157,7 @@ Funding research creates knowledge. Shared infrastructure allows a wider range o
 
 The grant pays for an investigation. Shared computing provides infrastructure that many projects can use. One program can support both aims.
 
-## 9. How can societies prepare for change?
+## 11. How can societies prepare for change?
 
 These recommendations concern capabilities within societies and coordination across borders. A training program may include practical verification skills and support for career changes. Cooperation can reduce the cost of comparing evidence while allowing different legal systems.
 
@@ -140,7 +172,7 @@ These recommendations concern capabilities within societies and coordination acr
 
 No. It is an organizational decision. A government funding training across industries is a public policy action. Both can contribute to the same goal.
 
-## 10. Is it a principle or a policy recommendation?
+## 12. Is it a principle or a policy recommendation?
 
 The actor alone is an imperfect guide. A ministry can use AI in its own services and also formulate national policy. Look at the purpose of the action. An organization can implement a principle through an internal policy.
 
@@ -157,7 +189,22 @@ The actor alone is an imperfect guide. A ministry can use AI in its own services
 
 Transparency and explainability. The ministry is acting as the user of a particular system. Funding a national program for explanation research would be a policy measure.
 
-## 11. What does the EU AI Act regulate?
+## 13. Why did the EU adopt an AI-specific law?
+
+The EU sought a common legal framework for trustworthy AI while supporting innovation. A faulty industrial safety system can endanger a worker even if it detects objects without identifying anyone. Data protection alone does not address every safety problem. This helps explain why an AI-specific law and the GDPR coexist.
+
+- **Who and when?** — The European Parliament and the Council adopted the AI Act in 2024. It entered into force on 1 August 2024.
+- **What problem arose?** — AI can affect safety and fundamental rights even when personal data are absent. Different national rules could fragment the EU market.
+- **What was the central idea?** — Create common EU rules. The intended use and risk help determine which safeguards apply.
+- **What does timing mean?** — Entry into force established the law. Different obligations begin to apply at different times.
+
+**Compare a spelling suggestion with a system that determines which candidates reach an interview.**
+
+**Discussion.** Did all AI systems become subject to the same duties in August 2024?
+
+No. The law has a phased application schedule. The relevant use, role and legal conditions determine which duties apply.
+
+## 14. What does the EU AI Act regulate?
 
 An organization outside the EU may still fall within scope in defined circumstances, including certain uses of output in the EU. The Act also contains exclusions, phased application dates and rules for general-purpose AI models. Check the current legal text for a real deployment.
 
@@ -173,7 +220,7 @@ The EU AI Act sets legal requirements for AI within its scope. Begin with three 
 
 No. Examine the intended purpose, actual workflow, affected people and statutory conditions. The same underlying model can support very different applications.
 
-## 12. How does the intended use affect the rules?
+## 15. How does the intended use affect the rules?
 
 Avoid treating these rows as four mutually exclusive legal boxes. A system may involve more than one obligation. For the prohibited example, the relevant practice involves inferring emotions from biometric data. Ordinary written feedback surveys are different.
 
@@ -190,7 +237,7 @@ Avoid treating these rows as four mutually exclusive legal boxes. A system may i
 
 No. Correcting spelling in a vacancy notice differs from scoring applicants. Classification depends on the function and relevant legal conditions.
 
-## 13. What safeguards support high-risk uses?
+## 16. What safeguards support high-risk uses?
 
 Providers generally handle system design, technical documentation and applicable conformity procedures. Deployers have duties relating to use, oversight and monitoring. This summary introduces the purpose of safeguards. Detailed requirements depend on the role and system.
 
@@ -205,7 +252,7 @@ Providers generally handle system design, technical documentation and applicable
 
 A model tested on one population may encounter different qualifications or languages locally. The local team needs evidence that the intended use fits the conditions of deployment.
 
-## 14. Who provides a system and who uses it?
+## 17. Who provides a system and who uses it?
 
 A general-purpose model is a component. A deployed system includes workflow, interface, data and permissions. Roles can overlap. Rebranding, substantial modifications or changes in intended purpose can affect legal responsibilities under specified conditions.
 
@@ -221,7 +268,22 @@ A general-purpose model is a component. A deployed system includes workflow, int
 
 The deploying organization can inspect its actual process. It should check whether reviewers consider other evidence and can disagree with the recommendation.
 
-## 15. What does data protection add?
+## 18. Why does a 2016 privacy law matter for AI?
+
+The GDPR replaced the EU’s 1995 Data Protection Directive. It addressed personal data processing broadly. Consider a language platform that keeps recordings to give feedback to learners. Reusing those recordings to develop a commercial speech model raises a new question about purpose, lawful basis and what learners were told.
+
+- **Who and when?** — The EU adopted the General Data Protection Regulation on 27 April 2016. It began applying on 25 May 2018.
+- **What problem arose?** — Online services made it easier to collect and reuse personal information across borders under differing national rules.
+- **What was the central idea?** — Strengthen individual rights and give organizations common rules for handling personal data across the EU.
+- **Where does AI enter?** — Records collected to provide a service might later be used to train a model or predict someone’s behavior.
+
+**An organization that holds personal data must still justify how it uses them.**
+
+**Discussion.** Why distinguish adoption in 2016 from application in 2018?
+
+Adoption established the text of the law. The intervening period allowed organizations to prepare before the regulation became applicable.
+
+## 19. What does data protection add?
 
 Personal data concern an identified or identifiable person. A name, location trail or combination of indirect identifiers may qualify. GDPR can apply to ordinary databases as well as AI. Consent is one possible legal basis among several. Accuracy, fairness, transparency and accountability also matter.
 
@@ -237,7 +299,7 @@ The General Data Protection Regulation governs processing of personal data withi
 
 No. If someone can reasonably reconnect the ID to a person, the data may remain personal. Consider what other information is available.
 
-## 16. When does automated decision-making need scrutiny?
+## 20. When does automated decision-making need scrutiny?
 
 GDPR generally restricts solely automated decisions with legal or similarly significant effects. Limited exceptions involve contractual necessity, authorization by law or explicit consent, subject to conditions and safeguards. A routine rubber stamp may leave the decision effectively automated. Other data protection duties still apply when this restriction does not.
 
@@ -253,7 +315,22 @@ Examine the actual effect of the decision and the role of human judgment.
 
 That pattern raises doubts. Look for access to relevant evidence, adequate time, competence and authority to change the result.
 
-## 17. What is an AI management system?
+## 21. Why create an AI management standard?
+
+ISO and IEC published the first international AI management system standard. Compare two departments using the same model. One documents its decisions and the other relies on memory. A management system establishes common expectations while allowing controls to reflect each use.
+
+- **Who and when?** — The International Organization for Standardization and the International Electrotechnical Commission published ISO/IEC 42001 in December 2023.
+- **What problem arose?** — Different teams could adopt AI independently, with inconsistent approvals, records and follow-up after failures.
+- **What was the central idea?** — Make AI oversight part of routine management through assigned roles, documented processes and continual improvement.
+- **How is it used?** — Organizations can assess their practices against the standard and seek certification within a defined scope.
+
+**A successful model test tells us little about who will investigate a failure six months later.**
+
+**Discussion.** Does a management system certificate guarantee a correct prediction?
+
+No. Certification concerns the organization’s management system within its stated scope. The quality of a particular prediction requires separate evidence.
+
+## 22. What is an AI management system?
 
 ISO/IEC 42001 specifies requirements for an AI management system. The plan, do, check and act cycle is a way to explain continual improvement. Certification concerns a defined management system scope. It cannot guarantee every output is accurate or every legal duty is satisfied.
 
@@ -270,7 +347,7 @@ An AI management system organizes how an organization sets policy and improves i
 
 A record of the cause, an assigned corrective action, a changed procedure and a follow-up test showing the failure is less likely to recur.
 
-## 18. What would an auditor look for?
+## 23. What would an auditor look for?
 
 An auditor examines evidence against criteria. Reading a policy establishes what the organization intended. Sampling records and interviewing staff helps establish what happened. One successful example cannot establish consistent operation across all uses.
 
@@ -287,7 +364,22 @@ An auditor examines evidence against criteria. Reading a policy establishes what
 
 Investigate whether approvals occurred elsewhere, whether logging failed or whether staff bypassed review. The missing record warrants investigation before drawing a conclusion.
 
-## 19. How can teams manage AI risk?
+## 24. Why create a framework for AI risk?
+
+NIST developed the framework with input from industry, academia, government and civil society under the US National AI Initiative Act of 2020. A common vocabulary lets technical staff, service owners and people affected by a system discuss the same potential harm. The framework does not prescribe one acceptable error rate for every use.
+
+- **Who and when?** — The US National Institute of Standards and Technology released the AI Risk Management Framework 1.0 in January 2023.
+- **What problem arose?** — Teams could measure technical accuracy yet overlook harms to people, organizations and communities.
+- **What was the central idea?** — Give teams a shared way to describe risks, evaluate evidence and choose how to respond throughout the AI lifecycle.
+- **How is it used?** — Organizations adapt the voluntary framework to their goals, resources and the consequences of errors.
+
+**A captioning system may score highly while omitting one word that reverses a safety warning.**
+
+**Discussion.** Why would the same error rate matter differently in two applications?
+
+A typo in a film subtitle may cause brief confusion. Omitting a warning in a safety demonstration could lead to injury. Context changes the response that is justified.
+
+## 25. How can teams manage AI risk?
 
 These functions organize work and can be revisited in any order as context changes. A new complaint can reveal a previously missed harm. The team then updates its understanding, measures frequency and decides what action is justified.
 
@@ -304,7 +396,7 @@ The US National Institute of Standards and Technology offers a voluntary AI Risk
 
 Measuring estimates the problem. Managing involves choosing and implementing a response, such as limiting use until performance improves.
 
-## 20. What makes AI trustworthy?
+## 26. What makes AI trustworthy?
 
 The table groups NIST characteristics for discussion. Explainability and interpretability concern how a system works and how people make sense of its outputs. Properties may conflict. Detailed records can help accountability while increasing exposure of personal information.
 
@@ -321,7 +413,7 @@ The table groups NIST characteristics for discussion. Explainability and interpr
 
 Record the decision, justification and minimum necessary identifiers. Restrict access, set retention limits and check that reviewers can reconstruct the event.
 
-## 21. What if automatic captions omit safety warnings?
+## 27. What if automatic captions omit safety warnings?
 
 Average word accuracy may hide the loss of a single critical word such as “never.” Evaluate the preservation of safety instructions and include users who depend on captions. Review whether the response actually reduces missed warnings.
 
@@ -338,7 +430,7 @@ Average word accuracy may hide the loss of a single critical word such as “nev
 
 Which words were missed, how the meaning changed and who was affected. A high aggregate score can coexist with serious harm.
 
-## 22. Which source helps answer each question?
+## 28. Which source helps answer each question?
 
 An organization may consult several sources at once. Start by describing the activity, location, affected people, data and decision. Identify applicable obligations, then choose an appropriate way to organize and test safeguards. Module 9 explores management systems in greater depth.
 

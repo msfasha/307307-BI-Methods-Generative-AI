@@ -62,10 +62,8 @@ PDFs and ZIPs download when clicked; notebooks open in the browser.
 
 - **Module 7: Foundations of AI Governance**
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-7-slides.pdf)
-  - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-7-activity.pdf)
 - **Module 8: The Rules Landscape**
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-8-slides.pdf)
-  - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-8-activity.pdf)
 - **Module 9: ISO 42001 and Governance Structure**
   - [Slides (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-9-slides.pdf)
   - [Activity (PDF)](https://github.com/msfasha/307307-BI-Methods-Generative-AI/releases/latest/download/module-9-activity.pdf)

@@ -275,7 +275,7 @@ No. Test the specific failure that caused harm. Measure preservation of critical
 
 ## 18. What should you take into Module 8?
 
-Use the worksheet to connect one principle to an organizational element, a control and a record. Encourage students to defend why their evidence is relevant. A good answer distinguishes desired behavior from the process used to achieve it.
+Connect one principle to an organizational element, a control and a record. Encourage students to defend why their evidence is relevant. A good answer distinguishes desired behavior from the process used to achieve it.
 
 - **Governance** — Who sets direction, checks decisions and answers for outcomes?
 - **AI governance** — How do data, learned behavior and changing conditions affect those duties?
