@@ -115,7 +115,24 @@ def upload():
     notes = f'Student downloads, generated from source `{source[:7]}`. Do not edit by hand; see README.md.'
     exists = subprocess.run(['gh', 'release', 'view', TAG, '--repo', REPO], cwd=ROOT, capture_output=True).returncode == 0
     if exists:
-        run('gh', 'release', 'upload', TAG, '--repo', REPO, '--clobber', *files)
+        import hashlib, json, time
+        assets = json.loads(run('gh', 'release', 'view', TAG, '--repo', REPO, '--json', 'assets'))['assets']
+        digests = {a['name']: a.get('digest') for a in assets}
+        for file in files:
+            path = Path(file)
+            with path.open('rb') as stream:
+                digest = 'sha256:' + hashlib.file_digest(stream, 'sha256').hexdigest()
+            if digests.get(path.name) == digest:
+                continue
+            for attempt in range(3):
+                try:
+                    run('gh', 'release', 'upload', TAG, '--repo', REPO, '--clobber', file)
+                    break
+                except subprocess.CalledProcessError as error:
+                    print(path.name, error.stderr, flush=True)
+                    if attempt == 2:
+                        raise
+                    time.sleep(5 * (attempt + 1))
         run('gh', 'release', 'edit', TAG, '--repo', REPO, '--latest', '--notes', notes)
         names = set(run('gh', 'release', 'view', TAG, '--repo', REPO, '--json', 'assets', '-q', '.assets[].name').split())
         for stale in sorted(names - {Path(f).name for f in files}):
