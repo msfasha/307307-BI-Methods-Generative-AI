@@ -1,420 +1,293 @@
 # Module 7 — Foundations of AI Governance
 
-**University of Petra · 307307 BI Methods for Generative AI · 20261**
+University of Petra · 307307 BI Methods for Generative AI · 20261
 
-**Governance is how an organization directs its work, controls decisions and holds people accountable.** The central question is who can make a decision, who checks it and who must respond if it causes harm. The purchasing, software and banking cases are fictional. The examples use local policies for illustration.
+How organizations set direction, oversee decisions and assign responsibility.
 
-**Reading guide.** The three dimensions explain the purpose of governance. The twelve Responsible AI principles describe the qualities we want. The seven elements describe organizational arrangements that help achieve them. The lists follow Hemang Doshi, *AI Governance in Practice* (Packt, 2026), chapters 2 and 3. Other sources group ideas differently.
+Examples and test data are fictional. Agent examples illustrate the concepts and can be skipped during the lecture.
 
-## 1. Why governance matters
+## 1. Who has authority to decide?
 
-Imagine that two managers each order laptops for the same team. Both acted in good faith. Neither saw the other order, and both had authority to spend. The duplicate purchase tells us something about the way the organization makes decisions. We can examine that arrangement before assigning individual blame.
+Two managers independently order the same equipment. Both follow their budgets, yet the organization pays twice. Ask students to locate the missing decision rule before blaming either manager. This distinction between individual performance and organizational design motivates governance.
 
-**Think it through.** What would have helped before the second order went out?
+**Discussion.** Could competent people still produce a bad outcome?
 
-A shared order record and a named approver could have exposed the duplicate. A rule requiring staff to be careful would give them no way to see the first purchase.
+Yes. Each manager saw a local need. Neither could see the other order or knew who had final authority.
 
-## 2. What should you be able to explain?
+## 2. What is governance?
 
-Governance appears in many settings. A purchase needs spending authority. A software release needs authority to change a live service. A credit model introduces a further question about the quality and fairness of predictions. Follow the decision in each example.
+Governance allocates decision rights, sets expectations and establishes oversight. A decision right is authority to make a particular choice. Accountability means a named person must explain the outcome and secure a remedy when needed. These three questions are a teaching framework for examining any organization.
 
-- **Recognize governance.** Locate the decision, the rule and the person who answers for the result.
-- **Compare systems.** Explain what changes when software learns patterns from data.
-- **Connect values to action.** Explain what Responsible AI principles guide and how governance elements support them.
-- **Apply the ideas.** Propose a control for a risky decision and identify evidence that it worked.
+Governance is the system by which an organization is directed and held accountable.
 
-**Think it through.** What does a signed approval prove?
+- **Direction** — Who sets objectives and limits on acceptable action?
+- **Oversight** — Who checks decisions and responds to warning signs?
+- **Accountability** — Who must explain outcomes and arrange corrections?
 
-It can show who authorized an action and when. It cannot by itself establish that the person checked the evidence or that the decision was sound.
+**Agent example — A purchasing agent may draft an order. Only an authorized employee may approve it.**
 
-## 3. What is governance?
+**Discussion.** Does a written rule guarantee good governance?
 
-Direction sets an objective and defines acceptable boundaries. Control provides a way to detect or prevent departures and to intervene. Accountability makes someone answerable and gives that person the authority to arrange a remedy. These dimensions reinforce one another. An owner without authority cannot put a decision right.
+No. Staff need a way to follow it, someone must check that it works and someone must respond when it fails.
 
-- **Direction.** Set objectives and limits. A company decides which purchases need approval.
-- **Control.** Check whether decisions stay within those limits. Block orders that lack approval.
-- **Accountability.** Name the person who must explain the result and arrange a correction.
-- **How they fit together.** The spending rule, the approval check and the budget owner each serve a different purpose.
+## 3. How does governance differ from management?
 
-**Think it through.** What happens if the company has a rule but no way to enforce it?
+The same individual may perform different functions in a small organization. Classify the decision by its purpose. Setting a requirement, designing the process and carrying out a check are distinct activities even if one person performs all three.
 
-Staff may interpret the rule differently or bypass it. A payment system that requires an approval record turns the rule into an enforceable check.
-
-## 4. How does governance improve a decision?
-
-Governance helps people make routine decisions quickly because authority is clear. It reserves extra attention for decisions with greater consequences. A duplicate order may reveal that the approval screen hides pending purchases. Showing pending orders could be more useful than adding another signature.
-
-Suppose a department needs ten laptops.
-
-- **Set the rule.** The budget owner sets a spending limit and approval route.
-- **Check the order.** Purchasing verifies the budget, approval and existing orders.
-- **Review the result.** The owner investigates a duplicate and changes the process.
-
-**Think it through.** Would requiring the CEO to approve every purchase solve the problem?
-
-That would add delay and could still miss duplicates. A proportionate control gives the right reviewer the information needed at the right time.
-
-## 5. Who can spend company money?
-
-An organization can delegate routine spending while reserving larger commitments for senior review. The person making a request should have a clear route to approval. Separating the requester from the approver helps prevent a single person from creating and authorizing a questionable payment.
-
-Two employees each request ten laptops for the same team.
-
-| Without governance | With governance |
-|---|---|
-| Both can order without a budget check. | A budget owner approves the request. |
-| Neither can see the pending request. | Purchasing checks for open orders before releasing payment. |
-| The company pays twice. No one owns the correction. | The owner cancels the duplicate and records the reason. |
-
-**Think it through.** Which part of the example is accountability?
-
-The budget owner must explain the duplicate and arrange its correction. The list of pending requests is a control that helps the owner fulfill that responsibility.
-
-## 6. Who can change the bank’s transfer system?
-
-The risk arises when the first transfer succeeds but the confirmation is lost. A customer tries again. The bank can test this exact sequence before deployment. A release owner decides whether the test evidence is sufficient and maintains a recovery plan. Restoring old code stops new failures but does not reverse completed payments.
-
-A developer changes how the bank handles a repeated transfer request.
-
-| Without governance | With governance |
-|---|---|
-| The developer deploys directly to production. | A second developer reviews the change. |
-| Nobody tests what happens when a connection drops. | A test verifies that a retry sends the transfer only once. |
-| A retry sends money twice. Staff cannot identify the release. | The release owner can trace the change and restore the prior version. |
-
-**Think it through.** What still needs to happen after rollback?
-
-Operations must identify affected transactions, reconcile them and arrange customer remedies. The release owner should check that the failure is covered by future tests.
-
-## 7. Who can challenge a loan score?
-
-Here a data preparation rule can distort the input before the model produces a score. Someone who invoices several clients may have no salary entry but substantial income. Locate the failure before choosing a remedy. Retraining the model will not repair an input rule that still replaces missing values with zero.
-
-LoanRank uses income records to assess personal loan applications.
-
-| Without governance | With governance |
-|---|---|
-| A missing salary field counts as zero income. | The system flags missing income for review. |
-| Staff accept the score without checking other income records. | A credit officer checks invoices and can override the recommendation. |
-| A qualified freelancer is refused and cannot get a review. | The lending owner checks similar cases and corrects the data process. |
-
-**Think it through.** Did the model necessarily cause this refusal?
-
-No. Check the incoming record, the conversion rule, the score and the bank’s decision threshold. Any of these could contribute to the outcome.
-
-## 8. Governance, management and operations
-
-Governance decides what may happen and who has authority. Management makes it feasible. Operations handles actual cases. One person in a small organization might perform more than one function. Classify the decision being made, even if a job title is ambiguous.
-
-| Level | Decision | Example |
+| Level | Central question | Example from purchasing |
 |---|---|---|
-| Governance | Sets the limits and assigns decision authority. | The bank requires a human review before refusal when income is missing. |
-| Management | Organizes people, time and resources. | The lending manager assigns reviewers and arranges training. |
-| Operations | Carries out the work and records what happened. | A credit officer verifies invoices and records a decision. |
+| Governance | What limits and responsibilities should apply? | Leadership requires independent approval for large orders. |
+| Management | How will teams meet the requirement? | A manager assigns reviewers and configures approval limits. |
+| Operations | What happens on this request? | A reviewer checks the order against existing purchases. |
 
-**Think it through.** The lending manager adds another reviewer on Fridays. Which level is this?
+**Agent example — An agent can flag a duplicate. A designated reviewer decides whether to cancel it.**
 
-This is management because it allocates resources within an existing rule. Changing which applicants are entitled to review would require the authority to change that rule.
+**Discussion.** Who should decide whether to raise an approval limit?
 
-## 9. How does a rule reach the front line?
+The person or body with delegated authority over the policy. A reviewer can recommend a change using evidence from previous orders.
 
-A policy states a required outcome. A procedure gives staff repeatable steps. A guideline offers flexible advice such as using everyday terms when explaining a decision. Evidence lets another person check what happened. A blank form is a tool. A completed, accurate review record is evidence.
+## 4. What changes when governance is missing?
 
-The bank wants to prevent refusals based on incomplete income data.
+A technical safeguard can be part of governance when it implements a decision about responsibility or acceptable risk. For example, a backup is useful only if a responsible person ensures it can be restored. The consequences determine how demanding the safeguard should be.
 
-- **Policy.** A missing income field requires human review before refusal.
-- **Procedure.** Check invoices, verify the period and record the reason for the decision.
-- **Evidence.** The case file shows who reviewed it, what they checked and what changed.
-
-**Think it through.** Would an empty checklist satisfy an auditor?
-
-It shows a control was designed. To see whether it operated, inspect completed cases and compare the recorded reasons with the underlying evidence.
-
-## 10. What stays the same when a bank adopts AI?
-
-AI systems operate inside software services. A scoring model may depend on a database, an API, identity controls and an application screen. An incorrect permission can expose private records regardless of how the score is calculated. Begin with the existing control environment.
-
-- **Access control.** Limit who can change a transfer rule, model or input dataset.
-- **Testing.** Check expected behavior and failure cases before release.
-- **Change approval.** A named owner reviews evidence before a new version goes live.
-- **Incident response.** Staff can pause a faulty service, recover safely and help affected customers.
-
-**Think it through.** What could go wrong even if every model prediction were correct?
-
-An access error could disclose another applicant’s data. A faulty interface could display one customer’s correct score on a different customer’s file.
-
-## 11. What changes when software learns from data?
-
-This comparison uses fixed rules and predictive models as two examples. A trained model can give the same score every time for the same input. Its accuracy across a population can still deteriorate. Fixed rules can also be unfair, so fairness questions should follow the consequences of the decision.
-
-| Question | Fixed rules | AI |
+| Setting | Without clear oversight | With governance |
 |---|---|---|
-| How is a result produced? | Developers specify a rule, such as a transfer limit. | Training data shape the model’s estimate of repayment risk. |
-| What do we test? | Check known cases just below, at and above the limit. | Estimate errors on new cases and compare results across groups. |
-| What can change? | Code, configuration and input conditions can change. | A shift in applicant data can also reduce model accuracy. |
-| How do we explain it? | Trace the rule and values that triggered it. | Check inputs, model factors and the bank’s final decision rule. |
+| Management | Two teams purchase the same equipment. | A shared register and a named approver prevent duplicate orders. |
+| Software | A release deletes valid records and nobody can restore them. | A release owner requires recovery tests and a rollback plan. |
+| AI | An unreliable prediction removes qualified candidates from review. | A hiring lead checks missed candidates and provides a review route. |
 
-**Think it through.** Can an unchanged model become less useful?
+**The common question is who can detect a mistake and act on it.**
 
-Yes. If more customers have variable income than the model encountered in training, earlier performance estimates may no longer describe today’s applicants.
+**Discussion.** Which control detects a failure after it occurs?
 
-## 12. How can overall accuracy hide a problem?
+Reviewing missed candidates can reveal errors in earlier screening. Approval before purchase primarily prevents a mistake. Some controls serve both purposes.
 
-Add correct predictions across both groups and divide by the total number of observations. The larger group contributes more to the combined result. An unweighted average of the two percentages would answer a different question. This small illustration raises a concern without establishing its cause.
+## 5. What does AI add to software governance?
 
-A fictional test compares 100 predictions with independently verified outcomes.
+AI systems still need release controls, security and recovery procedures. A learned model adds statistical uncertainty. A classifier trained on last year’s requests may perform poorly on new terminology. This change in the conditions of use can affect outcomes without a software release.
 
-- **Salaried group.** The model gets 78 of 80 cases right. Accuracy is 97.5%.
-- **Freelance group.** The model gets 12 of 20 cases right. Accuracy is 60%.
-- **Combined result.** 90 of 100 are correct. Overall accuracy is 90%.
-
-**Think it through.** What evidence would you request next?
-
-Check which mistakes were wrongful refusals, how outcomes were verified and whether the pattern persists in a larger representative sample. Different error types can have different consequences.
-
-## 13. What is AI governance?
-
-BankAssist is a customer service agent. LoanRank is a separate credit scoring system. Their owners need different evidence because the services perform different tasks. An answer about fees needs a current source. A score that influences credit needs testing, oversight and a route for review.
-
-AI governance sets who may use AI, under what conditions and who answers for its effects.
-
-- **Direction.** BankAssist may explain published fees. It cannot approve a loan.
-- **Control.** A permissions check blocks any attempt to change a credit decision.
-- **Accountability.** The Head of Customer Services investigates incorrect answers and arranges corrections.
-
-**Think it through.** Why govern an agent that only answers questions?
-
-Customers may rely on inaccurate information. The bank should limit its scope, keep sources current and provide help when the answer is uncertain.
-
-## 14. When does governance matter?
-
-Consider a proposal to add loan eligibility predictions to BankAssist. The interface might remain identical while its influence over customers changes substantially. A new purpose should trigger review of data quality, risks, authority and safeguards before launch.
-
-A bank remains responsible for its use of AI throughout the system’s life.
-
-- **Before launch.** Define the purpose, test likely failures and decide who can approve release.
-- **During use.** Monitor errors, handle complaints and pause unsafe decisions.
-- **Change or retirement.** Reassess new uses, remove outdated access and retain required records.
-
-**Think it through.** What should happen to an old version after replacement?
-
-Stop unintended use, remove obsolete permissions and preserve the records needed to investigate earlier decisions. Later modules examine these steps in detail.
-
-## 15. How do Responsible AI and governance fit together?
-
-The next three slides group the twelve principles from the course reference into sets of four for teaching. These groups help organize the discussion. Different sources combine or separate the same ideas. In Module 8 the OECD groups related values into five principles.
-
-Responsible AI describes the standards of behavior we want from AI and the people using it.
-
-- **Principle.** Fairness means comparable applicants deserve comparable treatment.
-- **Governance.** The lending owner must investigate differences in error rates.
-- **Evidence.** A review report records the gap, the cause and what the bank changed.
-
-**Think it through.** Is an error report itself a principle?
-
-The report is evidence. Fairness is the principle. Assigning a person to investigate the report is part of governance.
-
-## 16. How should people be treated?
-
-An applicant needs enough information to identify a mistaken fact. Saying “your score was too low” simply repeats the decision. A useful explanation identifies a verified factor such as an outstanding debt, describes its relevance and gives the customer a way to provide a correction.
-
-| Principle | Meaning | Example |
+| Question | Fixed-rule software | AI using a learned model |
 |---|---|---|
-| Accountability | Someone must explain outcomes and arrange repairs. | The lending owner investigates a pattern of incorrect refusals. |
-| Fairness and non-discrimination | Avoid unjustified differences in treatment. | Check if equally qualified applicants fare worse with irregular income. |
-| Transparency | Tell people where AI is used and what it does. | The bank tells applicants that an AI score informs the review. |
-| Explainability | Give understandable reasons for a result. | The officer explains that the score used a debt already repaid. |
+| Where does behavior come from? | Developers specify the rule, such as a minimum age. | Training examples influence how the model classifies a request. |
+| What should we test? | Boundary values, permissions and expected outputs. | Also test data coverage, error rates and differences across groups. |
+| What can change? | Code, configuration and connected services. | The population or language may change while the model stays fixed. |
 
-**Think it through.** Can a transparent process still be unfair?
+**Agent example — Test both the classification of a request and permission to act on it.**
 
-Yes. A bank could openly disclose that it uses a model but continue to ignore evidence that one group is systematically misclassified.
+**Discussion.** Can a repeatable prediction still be unreliable?
 
-## 17. What protects customers when AI fails?
+Yes. The same input can consistently produce the same wrong prediction. Repeatability alone gives no assurance that the prediction is correct.
 
-Consider a reviewer who can only click “confirm.” A human is present but cannot change the result. Effective oversight requires a trained reviewer, access to relevant records, a meaningful alternative and a clear escalation route. The bank should check how staff actually use those powers.
+## 6. What is AI governance?
 
-| Principle | Meaning | Example |
+AI governance covers the choices to develop, acquire, deploy, change and withdraw AI. Organizations must examine how people use outputs. A ranking may influence who receives attention even when a person formally signs the final decision.
+
+AI governance assigns authority and oversight throughout the life of an AI system.
+
+- **Before use** — Define a legitimate purpose, affected people and unacceptable harms.
+- **During use** — Check actual results, investigate complaints and allow intervention.
+- **When use changes** — Reassess evidence, restrict harmful uses or retire the system.
+
+**Agent example — Permission to summarize a complaint does not include permission to close it.**
+
+**Discussion.** Why revisit a tool that was already approved?
+
+Approval relied on assumptions about purpose, population and consequences. A new use may invalidate the original evidence.
+
+## 7. Can 90% accuracy hide a serious problem?
+
+Compute overall accuracy by dividing all correct predictions by all requests. The larger group has four times the influence of the smaller group. The 37.5 percentage point gap warrants investigation. Twenty observations provide limited evidence about the true error rate. Examine labeling quality, topic mix and representative samples before drawing conclusions about causes.
+
+| Request language | Correct classifications | Errors |
 |---|---|---|
-| Privacy and data protection | Use necessary data for a defined purpose and protect it. | BankAssist explains public fees without asking for an account number. |
-| Security and resilience | Prevent misuse and recover from disruption. | Limit access to chats and provide a safe fallback if the service fails. |
-| Safety and reliability | Perform consistently and reduce harm from errors. | Test due dates against current records and escalate uncertain answers. |
-| Human oversight | Give a person authority to question or stop an outcome. | A credit officer can correct an input and reconsider the recommendation. |
+| Language A | 78 of 80 correct (97.5%) | 2 requests routed incorrectly |
+| Language B | 12 of 20 correct (60%) | 8 requests routed incorrectly |
+| Overall | 90 of 100 correct (90%) | 10 errors, including 8 in language B |
 
-**Think it through.** If BankAssist cannot verify a payment date, what should it do?
+**Agent example — A routing agent may need a human fallback for requests it frequently misclassifies.**
 
-It should acknowledge uncertainty and route the customer to a verified source or authorized employee. A confident guess could cause a missed payment.
+**Discussion.** Would averaging the two percentages give overall accuracy?
 
-## 18. How should the organization manage AI over time?
+No. Their simple average is 78.75%, giving equal weight to each language. The observed request mix gives 90%. The two measures answer different questions.
 
-The risk-based approach concerns how much attention a use needs. Ethical judgment also asks whether the use should proceed at all. Monitoring reveals whether safeguards still work, while compliance checks the obligations that apply. A practice can raise ethical concerns even where a rule leaves room for discretion.
+## 8. How do principles relate to governance?
 
-| Principle | Meaning | Example |
+The next three slides group the twelve principles from the course reading by teaching theme. The seven elements that follow describe organizational arrangements. A principle can guide several arrangements, and one arrangement can serve several principles.
+
+Responsible AI describes the qualities and conduct expected of AI systems and their users.
+
+- **Principle** — Fairness calls for examining unjustified differences in treatment.
+- **Governance** — An accountable owner must investigate disparities and decide what to change.
+- **Evidence** — A report shows errors by group, decisions taken and results after correction.
+
+**The course uses 12 principles and 7 organizational elements. Other sources group these ideas differently.**
+
+**Discussion.** Is fairness a committee?
+
+Fairness is a goal. A committee is one structure that can require evidence of progress toward that goal.
+
+## 9. How should people be treated?
+
+Transparency describes the process. Explainability helps someone understand an outcome. An explanation must be faithful to the actual decision. A plausible explanation generated after the event can mislead if the stated reason played no role.
+
+| Principle | Meaning | Illustration |
 |---|---|---|
-| Risk-based approach | Match safeguards to the potential harm. | Check a credit scoring system more closely than a branch-hours search. |
-| Ethical and responsible use | Consider whether a use is appropriate and justified. | Decline a proposal to exploit customer distress to sell expensive credit. |
-| Continuous monitoring and improvement | Find changing failure patterns and test corrections. | Track disputed scores each month and retest after fixing a data feed. |
-| Compliance with laws and standards | Identify applicable requirements and show how they are met. | Review data handling against relevant obligations and keep the findings. |
+| Accountability | Someone answers for outcomes and corrective action. | A service owner investigates lost applications. |
+| Fairness and non-discrimination | Avoid unjustified differences in treatment. | Test whether equivalent qualifications receive similar rankings. |
+| Transparency | Disclose where and how AI is used. | A notice explains that AI prioritizes requests. |
+| Explainability | Provide understandable reasons for a result. | A user learns which missing document caused a delay. |
 
-**Think it through.** Must the bank monitor every service in exactly the same way?
+**Agent example — Disclosing an agent’s identity and explaining its recommendation serve different purposes.**
 
-No. Choose measures that fit the likely harm. A search tool needs accurate opening hours. LoanRank warrants closer scrutiny of errors, fairness and the ability to correct decisions.
+**Discussion.** How could someone test an explanation?
 
-## 19. What are the seven elements of governance?
+Compare the stated reason with the recorded inputs, decision rule and review history. Correcting the relevant input can provide additional evidence.
 
-This grouping is a teaching aid for the seven elements in the course reference. A committee oversees significant choices. Documented roles assign ownership. Policies and procedures guide action. A decision structure sets delegated authority. Risk, compliance and audit provide different kinds of checks.
+## 10. What protects people when systems fail?
 
-The seven elements describe how an organization makes and checks decisions.
+A system may operate reliably while exposing private data. It may also be secure yet give unsafe advice. Evaluate each property with evidence suited to the harm. Effective human oversight requires time, relevant information and authority to intervene.
 
-- **Who oversees AI?** 1. Governance committee · 2. Roles and responsibilities
-- **How are decisions made?** 3. Policies and procedures · 4. Decision-making structure
-- **How are results checked?** 5. Risk management · 6. Compliance management · 7. Audit
-
-**Think it through.** Why separate the committee from the decision-making structure?
-
-The committee is a group of people. The decision structure defines what that group can approve, what a business owner may handle directly and when a decision must go higher.
-
-## 20. Who sets the rules and makes decisions?
-
-An oversight committee should focus on decisions that exceed delegated authority or expose people to significant risk. Sending every complaint to the committee would slow routine corrections. A written decision structure lets staff act within boundaries and refer unusual cases to the right level.
-
-| Element | Purpose | Bank example |
+| Principle | Meaning | Illustration |
 |---|---|---|
-| Governance committee | Brings business, technical and risk perspectives together. | Reviews a proposal to let BankAssist assess loan eligibility. |
-| Roles and responsibilities | Document who owns each outcome and task. | Lending owns credit outcomes. IT maintains the scoring service. |
-| Policies and procedures | Set requirements and the steps for following them. | Staff must verify missing income before issuing a refusal. |
-| Decision-making structure | Define approval limits and escalation routes. | Credit officers review cases. The committee reviews changes to the system’s purpose. |
+| Privacy and data protection | Limit collection and protect personal information. | A timetable search requires no identity document. |
+| Security and resilience | Prevent misuse and recover from disruption. | Restrict access and test service recovery. |
+| Safety and reliability | Reduce harm and perform consistently. | Check warnings against verified sensor readings. |
+| Human oversight | Give people the means to question or stop outcomes. | A supervisor can suspend faulty recommendations. |
 
-**Think it through.** Who can correct one customer’s missing income record?
+**Agent example — A scheduling agent can suggest a meeting without revealing private calendar entries.**
 
-An authorized officer can follow the correction procedure. The committee would become involved if the bank proposed changing the review policy or expanding the system’s purpose.
+**Discussion.** Is a confirmation button sufficient oversight?
 
-## 21. How do risk, compliance and audit differ?
+Only if the reviewer can understand the proposed action, reject it and choose a meaningful alternative before harm occurs.
 
-Risk management looks ahead to possible harm and how to address it. Compliance interprets the requirements the bank must meet. Audit independently examines evidence that controls are designed and operating effectively. In this example, an auditor compares original files with review records.
+## 11. How should organizations sustain responsible use?
 
-| Element | Purpose | Bank example |
+These four principles concern decisions over time. A lawful use can still raise ethical concerns. A useful review asks who benefits, who bears errors and whether a less intrusive option could achieve the same purpose.
+
+| Principle | Meaning | Illustration |
 |---|---|---|
-| Risk management | What could go wrong, how serious could it be and how can we reduce it? | Estimate the risk of wrongful refusals and introduce an income check. |
-| Compliance management | Which requirements apply, and are we meeting them? | Check that the review procedure meets applicable rules and bank policy. |
-| Audit | Can an independent reviewer verify that the control works? | Sample declined files and verify that staff actually checked missing income. |
+| Risk-based approach | Match safeguards to likely harm and severity. | Review safety alerts more closely than spelling suggestions. |
+| Ethical and responsible use | Ask whether the purpose is justified. | Reject a proposal to exploit a user’s distress. |
+| Continuous monitoring and improvement | Detect changes and verify corrections. | Retest routing after new vocabulary appears. |
+| Compliance with laws and standards | Identify applicable duties and commitments. | Document how data retention requirements are met. |
 
-**Think it through.** Why should the team running the review avoid auditing its own work?
+**Agent example — Reassess risk when an agent gains permission to publish content.**
 
-Self-review weakens independence. The operating team can monitor its own performance, while an independent reviewer tests whether its claims are supported.
+**Discussion.** Should every application receive identical scrutiny?
 
-## 22. Who answers for a decision made with vendor AI?
+No. Consider severity, likelihood, scale and reversibility. An inaccurate public warning deserves closer review than an optional spelling suggestion.
 
-The vendor can document how LoanRank handles missing values, but the bank controls which data it sends and what staff do with the score. Their responsibilities overlap at the interface. Assign a business owner who can coordinate an investigation across teams and communicate with customers.
+## 12. What are the seven elements of governance?
 
-| Role | Responsibility | Question |
+The course reading describes seven complementary elements. Organizations can assign them to existing functions. A committee brings people together, whereas a decision-making structure specifies which people may approve which choices. The next two slides illustrate the distinction.
+
+The seven elements describe how organizations organize and check decisions.
+
+- **Who oversees?** — 1. Governance committee. 2. Roles and responsibilities.
+- **How are decisions made?** — 3. Policies and procedures. 4. Decision-making structure.
+- **How are results checked?** — 5. Risk management. 6. Compliance management. 7. Audit.
+
+**These three questions group the seven elements for study. They add no new requirements.**
+
+**Discussion.** Does every organization need seven departments?
+
+No. These elements describe functions. Small teams can combine duties while preserving appropriate independence for review.
+
+## 13. Who sets rules and makes decisions?
+
+A policy expresses what must happen. A procedure specifies how to do it. Delegation gives a person power to act within limits. Escalation directs exceptional decisions to someone with greater authority.
+
+| Element | Function | Illustration |
 |---|---|---|
-| Senior leadership | Sets limits on the risks the bank will accept. | Which lending decisions require human review? |
-| AI governance committee | Reviews important changes and unresolved risks. | Does LoanRank have enough evidence for wider use? |
-| Business owner | Answers for customer outcomes and corrective action. | Who will investigate and remedy wrongful refusals? |
-| Vendor and technical team | The vendor tests the model. Bank IT checks the integration. | Did the income value change before it reached the model? |
+| Governance committee | Reviews significant proposals across disciplines. | Evaluates a new use for employee data. |
+| Roles and responsibilities | Assigns ownership and operational duties. | A service lead owns outcomes. Engineers maintain the system. |
+| Policies and procedures | State requirements and steps to follow. | A policy allows appeals. A procedure explains how to file one. |
+| Decision-making structure | Sets approval limits and escalation routes. | Staff correct records. Leadership approves a new purpose. |
 
-**Think it through.** Does the business owner personally fix the software?
+**Agent example — A team lead can correct a reply. Expanding the agent’s permissions requires separate approval.**
 
-The owner arranges the response and checks the outcome. A technical team may perform the repair. Accountability and task execution can sit with different people.
+**Discussion.** Why distinguish ownership from permission?
 
-## 23. Who challenges the decision and checks the fix?
+An owner answers for outcomes but may need independent approval to expand a system’s purpose or accept a major risk.
 
-Reviewing one application and reviewing a whole system answer different questions. An officer can correct a customer’s file today. A risk analyst can estimate how widespread the problem is. Internal audit can later test whether the revised procedure continued to work.
+## 14. How do risk, compliance and audit differ?
 
-| Role | Responsibility | Question |
+Risk assessment considers uncertain future events. Compliance checks obligations. Audit tests evidence independently against defined criteria. Teams can monitor themselves during ordinary operations, while independent review provides additional assurance.
+
+| Element | Main question | Illustration |
 |---|---|---|
-| Credit officer | Reviews the individual case and can override the score. | What evidence supports this applicant’s income? |
-| Risk team | Checks patterns across cases and recommends safeguards. | Which groups experience the most errors? |
-| Compliance and privacy staff | Review obligations and limits on data use. | May the bank use these records for this purpose? |
-| Internal audit | Independently tests completed reviews. | Do sampled files show that the income check happened? |
+| Risk management | What could go wrong and how can we reduce harm? | Identify missed urgent messages and introduce secondary review. |
+| Compliance management | Which requirements apply and how do we meet them? | Compare review times with applicable obligations and policies. |
+| Audit | Can independent examination confirm that controls work? | Sample records to verify that urgent messages were reviewed on time. |
 
-**Think it through.** What if a credit officer sees the same mistake three times?
+**Agent example — An audit can compare an agent’s recorded actions with its approved permissions.**
 
-Correct the individual cases and escalate the pattern to the owner and risk team. Preserve examples through approved channels so the technical team can reproduce the issue.
+**Discussion.** Does passing an audit eliminate risk?
 
-## 24. How does a principle become a working control?
+No. An audit has a scope, a time period and a sample. New risks and unobserved failures can remain.
 
-The governance mechanism is the written procedure and delegated authority. The control is the review performed on a disputed application. Evidence is what the bank retains to show the review happened. A review may confirm the original result if the information is accurate.
+## 15. Who answers for AI supplied by a vendor?
 
-The bank promises that applicants can challenge incorrect data.
+A supplier can test a model in a controlled environment. The organization using it knows the local workflow and population. Their evidence must be combined. Assign responsibility for reporting defects, pausing use and informing affected people before deployment.
 
-- **Principle.** Human oversight requires a person who can change a decision.
-- **Control.** An officer reviews disputed records and can request a new score.
-- **Evidence.** A case record shows the correction, the revised score and the final decision.
+- **Leadership** — Sets limits on acceptable risk and assigns authority for major decisions.
+- **Service owner** — Decides how outputs affect people and arranges remedies for errors.
+- **Supplier and technical team** — Test the model, document limitations and verify local integration.
+- **Independent reviewer** — Examines evidence and challenges unsupported claims about performance.
 
-**Think it through.** Would counting overrides alone show effective oversight?
+**Agent example — A supplier provides the model. The deploying organization chooses which tools it may use.**
 
-No. Few overrides might reflect accurate decisions or staff who never challenge the model. Sample the reasons and evidence behind reviews, including decisions left unchanged.
+**Discussion.** Why might strong vendor results fail locally?
 
-## 25. Which mechanisms support each principle?
+Different languages, input formats or user behavior can change performance. A local test should reflect actual conditions.
 
-These rows illustrate possible links. They are not exclusive pairings. For fairness, the risk team can measure differences, a committee can require action and an auditor can verify the fix. The same audit can also evaluate reliability and privacy.
+## 16. How does a principle become a testable control?
 
-| Principle | Mechanism | Evidence |
-|---|---|---|
-| Fairness | Risk management compares errors across groups. | A report shows differences, likely causes and follow-up actions. |
-| Accountability | Documented roles assign a lending owner. | A complaint log identifies who arranged the correction. |
-| Privacy | Compliance checks the data collected by BankAssist. | A review shows unnecessary account details were removed. |
-| Reliability | Audit tests whether staff check sources. | Sampled answers match the approved fee schedule. |
+A review procedure should specify who acts, what information they inspect and when they must intervene. The reviewer may uphold an accurate result. Count both corrected and unchanged decisions when checking whether reviews are substantive.
 
-**Think it through.** Which other element would support human oversight?
+A control is a specific safeguard. Evidence lets someone check whether it worked.
 
-A documented role identifies the reviewer. A decision structure grants override authority. A procedure specifies what to examine. Independent audit can check whether reviews are genuine.
+- **Principle** — Human oversight requires a meaningful chance to challenge an outcome.
+- **Control** — An authorized reviewer examines disputed classifications and can correct them.
+- **Evidence** — Records show the original result, reasons for review and final action.
 
-## 26. Why did the bank refuse Rana’s application?
+**Agent example — A log of proposed actions alone cannot prove that a person approved them.**
 
-Follow the record from the customer to the final action. The uploaded invoices were available but the workflow ignored them. The score reflected a misrepresented input. The bank then allowed that score to trigger a refusal without an effective correction route. We have no evidence yet about whether Rana qualifies.
+**Discussion.** What is missing from the instruction to monitor quality?
 
-Rana is a freelance designer. She submits paid invoices and has no fixed salary.
+A measure, an owner, a review interval and a response to poor results. For example, a service lead reviews misrouted requests weekly and investigates any missed urgent case.
 
-- **Input.** The application leaves monthly salary blank. A data rule converts the blank to zero.
-- **Model.** LoanRank receives zero income and produces a low score.
-- **Decision.** The bank automatically refuses the loan. Staff cannot reopen the case.
+## 17. What should happen after a pattern of errors?
 
-**Think it through.** Would automatically approving Rana be a fair correction?
+Separate the immediate remedy from prevention. Correcting future output does little for people who already missed a deadline. Students should propose who can authorize a remedy and identify what evidence would justify resuming the service.
 
-The appropriate remedy is an informed reassessment using verified income and the same relevant lending criteria. A flawed refusal does not establish that approval is warranted.
+A translation tool omits deadlines from some notices. Several recipients miss a filing date.
 
-## 27. What should the bank do next?
+- **Respond** — Identify affected notices and arrange a route for individual remedies.
+- **Investigate** — Compare source and translated text across languages and formats.
+- **Verify** — Retest dates and deadlines before restoring automatic publication.
 
-Containment can be targeted to applications with missing salary data. A broader pause may be justified if the team cannot identify affected cases. Test genuine zero income, missing data and verified variable income separately. Keep a record of the approval decision and residual risks.
+**Agent example — Hold publication when an agent cannot verify a deadline against the source.**
 
-Separate the immediate customer remedy from the long-term system correction.
+**Discussion.** Would a high average translation score settle the issue?
 
-- **Correct the case.** A credit officer verifies the invoices, reassesses the file and explains the result.
-- **Limit further harm.** The lending owner pauses similar automated refusals and identifies past cases.
-- **Verify the fix.** IT corrects the data rule. Risk retests affected groups. Audit checks a sample.
+No. Test the specific failure that caused harm. Measure preservation of critical dates and review representative notices with qualified readers.
 
-**Think it through.** What would you ask for before restoring automatic processing?
+## 18. What should you take into Module 8?
 
-Request test cases showing that blanks remain distinct from zero, evidence that disputed cases reach an authorized reviewer, results across income groups and a plan to monitor repeat errors.
+Use the worksheet to connect one principle to an organizational element, a control and a record. Encourage students to defend why their evidence is relevant. A good answer distinguishes desired behavior from the process used to achieve it.
 
-## 28. Can you design a control that someone can verify?
+- **Governance** — Who sets direction, checks decisions and answers for outcomes?
+- **AI governance** — How do data, learned behavior and changing conditions affect those duties?
+- **Responsible AI** — Which qualities should guide the design and use of a system?
+- **Organizational elements** — Who can put safeguards in place and how can their work be verified?
 
-Have groups use the worksheet to compare all three cases, then focus on the loan example. Ask one student to defend the proposed safeguard and another to challenge the evidence. A useful answer should identify the specific decision, an authorized person and a way to verify the result.
+**Module 8 examines where external guidance and binding requirements come from.**
 
-- **Choose a failure.** Use a duplicate order, a repeated transfer or an incorrect loan refusal.
-- **Assign authority.** Who may act immediately? Who approves a change to the rule?
-- **Connect the concepts.** For the AI case, choose a principle and a governance element that supports it.
-- **Test your proposal.** Name a record that would show whether the control worked. Explain what the record cannot prove.
+**Discussion.** How would an external standard change this analysis?
 
-**Think it through.** What makes “monitor the model” an incomplete answer?
+It can provide criteria for organizing and assessing the process. The organization still needs to choose suitable controls for its context.
 
-It leaves the measure, reviewer and response undefined. A stronger answer names who checks missing-income refusals, how often they check and what happens when an error appears.
-
-## 29. What should you take into Module 8?
-
-Return to the opening purchase. The same questions about authority, checks and responsibility apply to the bank. AI adds uncertainty about learned behavior and data quality. The goal is to explain a decision and justify a control in a new situation.
-
-- **Governance.** Direction sets limits. Control checks decisions. Accountability identifies who must respond.
-- **AI governance.** Keep software safeguards and examine the data, predictions and effects on people.
-- **Responsible AI.** The 12 principles describe desired behavior. The 7 governance elements help put it into practice.
-- **Evidence.** Ask who can correct a decision and what would show that the correction worked.
-
-**Think it through.** What changes if BankAssist begins to evaluate borrowers?
-
-The purpose and consequences change. The bank should reassess permission, evidence, oversight and external requirements. Module 8 examines how to identify those requirements.
-
-## Further reading
+## References
 
 Hemang Doshi, *AI Governance in Practice* (Packt, 2026), chapter 2, especially pages 15–20 on governance elements and roles, and chapter 3, pages 28–29 on Responsible AI principles. The examples and numerical exercise are fictional teaching illustrations.

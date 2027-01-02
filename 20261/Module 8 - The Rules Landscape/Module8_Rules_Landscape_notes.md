@@ -1,252 +1,361 @@
-# Module 8 — AI governance laws, regulations and frameworks
+# Module 8 — AI Governance: Laws, Standards and Frameworks
 
-**University of Petra · 307307 BI Methods for Generative AI · 20261**
+University of Petra · 307307 BI Methods for Generative AI · 20261
 
-Use the five instruments to explain a banking decision. Be ready to distinguish binding rules from voluntary guidance, explain how a system’s purpose affects its risk, and propose evidence that a control works. The examples assume a fictional bank operating in the EU.
+How principles, public policy and organizational practices guide the use of AI.
 
-## The five questions
+Examples and test data are fictional. Agent examples illustrate the concepts and can be skipped during the lecture.
 
-| Instrument | Question | What the bank might produce |
+## 1. Why do external rules matter?
+
+Governance determines who may decide, how decisions are checked and who must respond to harm. External sources can shape these choices in different ways. Begin by asking students whether a professional recommendation and a legal obligation have the same force.
+
+**Discussion.** Can two sources support the same goal in different ways?
+
+Yes. A principle can encourage transparency, while a law can require a particular disclosure in a defined situation.
+
+## 2. What is AI governance?
+
+Module 7 introduced the internal arrangements that support responsible decisions. This lecture asks where expectations come from. An organization may adopt a principle voluntarily, follow a legal duty or use a standard to improve its processes.
+
+AI governance directs and oversees how organizations develop, acquire and use AI.
+
+- **Set direction** — Define the purpose, decision authority and limits on acceptable use.
+- **Check outcomes** — Evaluate errors, identify affected people and investigate possible harm.
+- **Assign accountability** — Name who must explain decisions, correct errors and review changes.
+
+**Agent example — An agent may prepare a report. A named editor decides whether to publish it.**
+
+**Discussion.** Why is a model accuracy report insufficient?
+
+It describes performance under particular conditions. It cannot establish whether the use is permitted, who approved it or how affected people can challenge errors.
+
+## 3. How does a principle influence everyday decisions?
+
+This example describes an illustrative organizational policy. Public policy has a broader purpose. Governments use tools such as funding, education, infrastructure and regulation to influence outcomes across society. The OECD offers guidance for both responsible AI behavior and public policy.
+
+A principle guides judgment. A policy sets a rule. A procedure explains what to do.
+
+- **Principle** — People should know when AI influences a decision.
+- **Internal policy** — Disclose the use of AI in all automated application reviews.
+- **Procedure** — Staff check for a clear notice before activating a new review system.
+
+**Agent example — A support agent identifies itself before collecting information.**
+
+**Discussion.** Which item would you check to see whether the procedure worked?
+
+Inspect a sample of actual notices and records of pre-release checks. A policy document alone cannot establish that users saw the notice.
+
+## 4. What kind of authority does each source have?
+
+A law can impose enforceable duties. A standard may be adopted voluntarily or required by contract. A framework helps organize work. Alignment with guidance alone cannot establish legal compliance. The next sections explain each source using a different question.
+
+| Source | What it provides | Question it helps answer |
 |---|---|---|
-| OECD | What would fair treatment mean? | A commitment to investigate unequal outcomes |
-| EU AI Act | What does this use require? | A documented classification and oversight plan |
-| GDPR | Why and how may we use personal information? | A record of purpose, legal basis and safeguards |
-| ISO/IEC 42001 | Who runs and reviews the process? | Named owners and review records |
-| NIST AI RMF | How will we find and reduce harm? | A risk assessment, test results and corrective actions |
+| OECD AI Principles | International guidance for AI actors and policymakers. | What should trustworthy AI aim to achieve? |
+| EU AI Act and GDPR | Binding EU laws within their respective scopes. | Which legal obligations apply to this activity? |
+| ISO/IEC 42001 | A standard for an AI management system. | How can an organization assign and review responsibilities? |
+| NIST AI RMF | A voluntary framework for managing AI risks. | How can teams identify, measure and respond to harm? |
 
-## 1. The bank’s decision
+**Start with the decision, the parties involved and the relevant jurisdiction.**
 
-A customer asks when a payment is due. Later, the same customer applies for a loan and receives an immediate refusal. Both interactions involve AI, but different people, data and decisions are involved. This lecture follows a fictional bank operating in the EU.
+**Discussion.** Does using a voluntary framework remove legal obligations?
 
-**Discussion.** Which outcome would you investigate first?
-
-A refusal can restrict access to credit. A wrong date can also cause real harm. Ask what happened to the customer before assigning priority.
-
-## 2. Why do banks need AI governance?
-
-BankAssist is a customer service agent. LoanRank is a separate scoring system. A bank can use either one without the other. For the loan example, distinguish the model’s score from the bank’s rule about what to do with that score.
-
-**Discussion.** Does a high score automatically approve a loan?
-
-Only if the bank has designed that decision rule. A credit officer could also use the score as one input alongside verified documents.
-
-## 3. What can go wrong at the bank?
-
-Separate the error, the harm and the control. A stale fee schedule is a source problem. An incorrect answer is the error. A customer paying an avoidable charge is the harm. A source expiry check is one possible control.
-
-**Discussion.** Could one event involve several risks?
-
-Yes. A wrong answer can become an accountability problem if no team owns the correction. A log helps reconstruct the event, while a named owner directs the response.
-
-## 4. Four kinds of guidance and rules
-
-There are four categories here and five instruments because two are regulations. The OECD offers values. The EU AI Act addresses AI uses and responsibilities. GDPR addresses personal data. ISO/IEC 42001 gives a structure for managing AI. NIST offers a way to work through risks.
-
-**Discussion.** Can a voluntary standard matter in a contract?
-
-Yes. A bank can require a supplier to meet a standard. The commitment then follows from the contract. It does not make the standard a law for everyone.
+No. Teams still need to determine the laws that apply to their activities and meet those obligations.
 
 ## 5. What are the OECD AI Principles?
 
-The Organisation for Economic Co-operation and Development brings governments together to develop policy guidance. A principle gives a direction for judgment. The organization still has to decide how to carry it out and how to check whether it worked.
+The OECD recommendation separates values for responsible stewardship from national policies and international cooperation. Its five principles group several ideas that Module 7 discussed separately. Different groupings explain why the counts differ.
 
-**Discussion.** How would a bank show that it takes fairness seriously?
+The Organisation for Economic Co-operation and Development offers two sets of guidance.
 
-It could compare outcomes among similarly situated applicants, examine disputed refusals and document changes after finding an avoidable disparity.
+- **Five principles** — What qualities should guide people and organizations developing or using AI?
+- **Five policy recommendations** — What can governments do to create conditions for trustworthy AI?
 
-## 6. Who uses the OECD guidance?
+**Agent example — An organization tests its agent for accessibility. A government funds accessibility research.**
 
-The recommendation has two audiences. The five values guide people who design, supply and use AI. The policy recommendations address governments and the conditions needed for responsible development. They are useful background for this course.
+**Discussion.** Is the list of five a replacement for the twelve principles in Module 7?
 
-**Discussion.** Who should train the bank’s credit reviewers?
+No. The course reading separates ideas such as privacy and fairness. The OECD includes both within a wider human rights principle. Compare the underlying ideas before comparing counts.
 
-The bank is responsible for preparing its own staff. A government can support that effort through wider education and workforce programs.
+## 6. Who benefits, whose rights matter and what is disclosed?
 
-## 7. Five OECD principles in banking
+Inclusion asks who gains access to benefits. Fairness asks whether treatment is justified. Transparency concerns what people know about the system. These questions overlap, but each calls for distinct evidence. Accessibility testing, group comparisons and explanations are examples of different checks.
 
-Inclusive growth asks who benefits and who could be excluded. Fairness asks whether differences are justified. Transparency and explainability help people understand the process and the result. Robustness asks whether the system works under difficult conditions. Accountability identifies who must act.
+| Principle | Plain meaning | General example |
+|---|---|---|
+| Inclusive growth, sustainable development and well-being | Share benefits widely and consider effects on society and the environment. | A public information service offers speech and text options for people with different needs. |
+| Human rights, democratic values and fairness | Protect rights, privacy and equal treatment. Preserve human agency. | A hiring team checks whether comparable qualifications receive similar scores across groups. |
+| Transparency and explainability | Make AI use visible and help people understand and challenge outcomes. | A course platform explains why it recommended an advanced class and lets the learner correct their profile. |
 
-**Discussion.** How do transparency and explainability differ?
+**Agent example — A study agent shows which completed courses informed its recommendation.**
 
-“We used a credit model” discloses the use of AI. “The bank counted a closed debt as outstanding” gives a reason the customer can check and challenge.
+**Discussion.** Can a transparent system still be unfair?
 
-## 8. How governments support trustworthy AI
+Yes. Disclosing that an algorithm ranks candidates does not correct an unjustified difference in rankings.
 
-Use this slide as background. The main distinction is between a public policy and a bank control. Funding research on bias testing helps many organizations. Running that test on LoanRank is an action for the bank or its provider.
+## 7. What happens when AI fails?
 
-**Discussion.** Which action is within a credit manager’s authority?
+Robustness concerns behavior under changing conditions. Security addresses threats such as unauthorized access. Safety focuses on preventing harm. Accountability asks who must act and what evidence allows others to examine that action.
 
-The manager can train staff, arrange reviews and escalate risks. National research funding is a public policy decision.
+| Principle | Plain meaning | General example |
+|---|---|---|
+| Robustness, security and safety | Handle unexpected conditions, resist misuse and limit harm when something fails. | A navigation tool detects outdated road data and withdraws unsafe directions until routes are verified. |
+| Accountability | People and organizations answer for the systems they develop and use according to their roles. | A service owner investigates incorrect notices, arranges corrections and records the outcome. |
 
-## 9. When does the EU AI Act apply?
+**Agent example — An agent pauses when instructions conflict. The service owner investigates the incident.**
 
-The Act has a defined scope. Supplying an AI system to the EU market, using it as an EU deployer or having its output used in the EU can bring an organization within scope. A bank operating only in Jordan would need a separate scope analysis.
+**Discussion.** What evidence would distinguish a safe response from an unexplained outage?
 
-**Discussion.** Does a vendor escape all duties by locating its headquarters abroad?
+A record should identify the triggering condition, the protective action, who reviewed it and when the service was judged safe to resume.
 
-No. A vendor marketing LoanRank in the EU can be covered. Establish what the vendor supplies, where the system operates and how the output is used.
+## 8. How can governments support trustworthy AI?
 
-## 10. What does the EU AI Act cover?
+Funding research creates knowledge. Shared infrastructure allows a wider range of participants to use it. A supportive policy environment clarifies how innovators can test and deploy responsibly. A supervised trial does not automatically waive legal obligations.
 
-These are questions for an initial review. Always start with the use and the people affected. A system’s marketing name can hide important features. Ask whether a recommendation actually determines which applications a human sees.
+| Policy recommendation | What government can do | Illustrative public action |
+|---|---|---|
+| Invest in AI research and development | Support research with long-term public benefits. | Fund university studies of speech recognition for underrepresented dialects. |
+| Foster an inclusive AI ecosystem | Expand access to data, infrastructure and tools with appropriate safeguards. | Offer shared computing facilities to smaller research teams. |
+| Shape an enabling governance and policy environment | Make expectations clear and allow supervised experimentation. | Create a supervised trial where new services are tested under defined conditions. |
 
-**Discussion.** Could several duties apply at once?
+**These examples illustrate possible policy choices. The OECD does not prescribe these specific programs.**
 
-Yes. A bank could have a customer disclosure duty, credit assessment obligations and personal data responsibilities in the same workflow.
+**Discussion.** How does a research grant differ from access to shared computing?
 
-## 11. How the intended use changes the risk
+The grant pays for an investigation. Shared computing provides infrastructure that many projects can use. One program can support both aims.
 
-The examples assume EU scope. Workplace emotion inference for productivity is prohibited. Medical or safety uses have a narrow exception. Individual creditworthiness assessment is a listed high-risk purpose. BankAssist should identify itself when its AI nature is unclear. Ordinary spam filtering generally attracts few AI-specific duties.
+## 9. How can societies prepare for change?
 
-**Discussion.** What if BankAssist starts assessing creditworthiness?
+These recommendations concern capabilities within societies and coordination across borders. A training program may include practical verification skills and support for career changes. Cooperation can reduce the cost of comparing evidence while allowing different legal systems.
 
-The bank must reassess the lending function. The chatbot interface has stayed the same, but its output now affects access to credit. Disclosure alone would be insufficient.
+| Policy recommendation | What government can do | Illustrative public action |
+|---|---|---|
+| Build human capacity and prepare for labor market change | Help people learn new skills and support workers whose tasks change. | Fund training for translators to evaluate machine translations and detect omissions. |
+| Promote international cooperation | Help countries share knowledge and develop compatible approaches. | Several countries agree on common ways to report AI incidents and compare findings. |
 
-## 12. Which AI practices cross the line?
+**Agent example — A public training program teaches workers to verify an agent’s proposed actions.**
 
-For manipulation, identify the deception, how it undermines informed choice, the decision that changes and the significant harm that results or is reasonably likely. For social scoring, identify what behavior was tracked over time and why the adverse treatment is unrelated or disproportionate.
+**Discussion.** Is an internal staff training rule itself a national policy?
 
-**Discussion.** Is an ordinary credit score a prohibited social score?
+No. It is an organizational decision. A government funding training across industries is a public policy action. Both can contribute to the same goal.
 
-A score based on repayment history estimates creditworthiness. Compare that with denying a loan because of unrelated social behavior tracked over months. The information used and its connection to the decision matter.
+## 10. Is it a principle or a policy recommendation?
 
-## 13. Which decisions can make AI high risk?
+The actor alone is an imperfect guide. A ministry can use AI in its own services and also formulate national policy. Look at the purpose of the action. An organization can implement a principle through an internal policy.
 
-These are potential high-risk uses when the legal criteria are met. A bank’s product FAQ and a personal credit assessment have very different consequences. A tool used only to detect financial fraud is excluded from the specific creditworthiness listing. It may still face other obligations.
+| Scenario | Which idea applies? | Why? |
+|---|---|---|
+| A platform explains why content was recommended. | Transparency and explainability | The example describes what users learn about a particular outcome. |
+| A ministry funds a public research laboratory. | Investment in research and development | The action builds research capacity across society. |
+| A company names an owner for AI complaints. | Accountability | The organization assigns responsibility for responding to harm. |
+| Countries share a common testing method. | International cooperation | The action helps different jurisdictions compare evidence. |
 
-**Discussion.** Does review by a person automatically remove high-risk status?
+**Ask whether the example describes desired AI behavior or a public measure that supports it.**
 
-No. Ask whether the system evaluates creditworthiness and materially influences the decision. Human oversight is itself an important safeguard.
+**Discussion.** A ministry explains its automated recommendations. Which category fits?
 
-## 14. What must a high-risk AI provider put in place?
+Transparency and explainability. The ministry is acting as the user of a particular system. Funding a national program for explanation research would be a policy measure.
 
-Assume the vendor supplies LoanRank under its own name. Group the requirements around anticipating harm, building safeguards and keeping evidence. The technical file describes design and validation. Operational logs help reconstruct individual events. Other provider duties include conformity assessment and monitoring after release.
+## 11. What does the EU AI Act regulate?
 
-**Discussion.** What evidence helps investigate a sudden increase in refusals?
+An organization outside the EU may still fall within scope in defined circumstances, including certain uses of output in the EU. The Act also contains exclusions, phased application dates and rules for general-purpose AI models. Check the current legal text for a real deployment.
 
-Request model versions, test reports and dated scores. Check whether the increase coincides with a release, a change in input quality or a new lending rule.
+The EU AI Act sets legal requirements for AI within its scope. Begin with three questions.
 
-## 15. The customer interface and the underlying model
+- **Scope** — Where is the system offered or used? Does the activity have a relevant EU connection?
+- **Purpose** — What task does the system perform and how can its output affect people?
+- **Role** — Who provides the system and who deploys it in practice?
 
-BankAssist is the application a customer sees. Its underlying language model could also support translation or summarization. A clear greeting can satisfy the need to identify an AI interaction when that would otherwise be unclear. A transfer to staff is an additional service safeguard in this example.
+**Agent example — Drafting a vacancy announcement and ranking applicants are different intended uses.**
 
-**Discussion.** Does a greeting explain why a loan was refused?
+**Discussion.** Can the product name alone establish legal risk?
 
-No. It identifies the interface. Understanding a refusal requires information about the lending decision and the reasons behind it.
+No. Examine the intended purpose, actual workflow, affected people and statutory conditions. The same underlying model can support very different applications.
 
-## 16. Who is responsible for LoanRank?
+## 12. How does the intended use affect the rules?
 
-The provider puts the system on the market or into service under its name. The deployer uses it under its authority. Importers and distributors have supply-chain checks. The bank should follow instructions, assign competent oversight, monitor performance and respond to problems. Roles can change if a bank substantially modifies a system.
+Avoid treating these rows as four mutually exclusive legal boxes. A system may involve more than one obligation. For the prohibited example, the relevant practice involves inferring emotions from biometric data. Ordinary written feedback surveys are different.
 
-**Discussion.** If the vendor made the error, what should the bank do?
+| Type of use | Meaning | Illustrative example |
+|---|---|---|
+| Prohibited practices | Specific uses are forbidden when legal conditions are met. | An employer uses AI to infer emotions from facial expressions at work outside medical or safety exceptions. |
+| High-risk uses | Specified uses carry enhanced safeguards. | AI ranks job applicants for selection and materially influences who advances. |
+| Transparency duties | Certain interactions or outputs require disclosure. | A person chats with AI and its artificial nature is not obvious. |
+| Minimal or low risk | Many ordinary uses have few AI Act duties specific to that use. | A filter sorts unwanted promotional email. |
 
-Protect affected customers, preserve evidence, investigate with the vendor and correct decisions where necessary. Contractual remedies do not remove the bank’s own duties.
+**This is an introductory map. Transparency duties can overlap with other requirements.**
 
-## 17. What does GDPR protect?
+**Discussion.** Is every use of AI by an employer high risk?
 
-Personal data relates to an identified or identifiable person. Input records, chat transcripts and a score linked to an applicant can all qualify. Even a low-risk FAQ service can raise privacy concerns if the bank stores identifiable chats.
+No. Correcting spelling in a vacancy notice differs from scoring applicants. Classification depends on the function and relevant legal conditions.
 
-**Discussion.** Does the bank need consent for every use of data?
+## 13. What safeguards support high-risk uses?
 
-Consent is one possible lawful basis. The appropriate basis depends on the purpose and circumstances. The bank must identify and document the applicable basis.
+Providers generally handle system design, technical documentation and applicable conformity procedures. Deployers have duties relating to use, oversight and monitoring. This summary introduces the purpose of safeguards. Detailed requirements depend on the role and system.
 
-## 18. How should a bank handle personal data?
+- **Risk and data quality** — Identify likely harms. Examine whether data are suitable for the intended population.
+- **Documentation and records** — Describe intended use, limitations and tests. Keep logs that enable investigation.
+- **Human oversight** — Give trained people enough information and authority to intervene.
+- **Performance and security** — Check accuracy, resilience and cybersecurity. Monitor problems after deployment.
 
-Imagine a closed loan still appears as unpaid. Accuracy and correction matter because a stale record can change a decision. The bank should also set retention periods, control access and carry out a data protection impact assessment when processing is likely to pose high risk to people.
+**Agent example — A reviewer must be able to challenge a ranking before an agent sends rejection messages.**
 
-**Discussion.** Why keep an access record?
+**Discussion.** Why should a deployer review a provider’s test population?
 
-A record helps the bank investigate who viewed or changed a file. Access to the record itself also needs a purpose, protection and a retention limit.
+A model tested on one population may encounter different qualifications or languages locally. The local team needs evidence that the intended use fits the conditions of deployment.
 
-## 19. Can a bank automatically refuse a loan?
+## 14. Who provides a system and who uses it?
 
-First ask whether the decision is solely automated and significant. If so, the bank must establish a permitted exception before relying on it. A general lawful basis for processing data is a separate issue. Where required, the customer must be able to obtain human intervention, give their view and contest the decision.
+A general-purpose model is a component. A deployed system includes workflow, interface, data and permissions. Roles can overlap. Rebranding, substantial modifications or changes in intended purpose can affect legal responsibilities under specified conditions.
 
-**Discussion.** Would a reviewer who always clicks “confirm” provide meaningful oversight?
+| Role | What the role involves | Example |
+|---|---|---|
+| Provider | Develops or commissions a system and supplies it or puts it into service under its own name. | A software firm supplies a recruitment ranking tool under its brand. |
+| Deployer | Uses an AI system under its authority in a professional setting. | An employer uses the ranking tool to select candidates for interviews. |
+| General-purpose model provider | Supplies a model capable of supporting many different tasks. | A model developer supplies the language model used in several products. |
 
-A meaningful reviewer needs relevant evidence, time, competence and authority to change the outcome. Here the reviewer could verify repayment, correct the record and reconsider the application.
+**Agent example — The agent developer, model supplier and organization using the agent may be different parties.**
 
-## 20. What does ISO/IEC 42001 help a bank manage?
+**Discussion.** Who knows whether a recommendation effectively determines the outcome?
 
-The standard provides requirements for managing AI within a defined organizational scope. Certification is generally voluntary. A contract may require it. Check the scope of the certificate before drawing conclusions about a particular service.
+The deploying organization can inspect its actual process. It should check whether reviewers consider other evidence and can disagree with the recommendation.
 
-**Discussion.** Does certification guarantee a correct score for every applicant?
+## 15. What does data protection add?
 
-No. The management system can be audited while individual decisions still need testing, monitoring and correction.
+Personal data concern an identified or identifiable person. A name, location trail or combination of indirect identifiers may qualify. GDPR can apply to ordinary databases as well as AI. Consent is one possible legal basis among several. Accuracy, fairness, transparency and accountability also matter.
 
-## 21. How the bank improves its AI management system
+The General Data Protection Regulation governs processing of personal data within its scope.
 
-Plan, Do, Check and Act provide a way to teach continuous improvement. The bank plans a review procedure, runs it, checks whether reviewers identify incorrect debt records and fixes the data source. The cycle repeats after the change.
+- **Purpose and lawful basis** — State why information is needed and identify a valid legal basis.
+- **Data minimization** — Collect only relevant information needed for that purpose.
+- **Retention and security** — Limit storage, protect records and support applicable individual rights.
 
-**Discussion.** What is the difference between checking and acting?
+**Agent example — A public timetable agent needs a route and date. It rarely needs a passport number.**
 
-Counting repeated debt errors is checking. Changing the data feed and verifying that the errors stop is corrective action.
+**Discussion.** Does replacing a name with an ID always make information anonymous?
 
-## 22. What would the bank show an auditor?
+No. If someone can reasonably reconnect the ID to a person, the data may remain personal. Consider what other information is available.
 
-A control is an action that helps meet an objective or reduce risk. A policy sets expectations. Evidence shows whether the control actually ran. Use these as examples of control areas and leave the detailed selection process for Module 9.
+## 16. When does automated decision-making need scrutiny?
 
-**Discussion.** Which is stronger evidence of monitoring, a policy or a dated report?
+GDPR generally restricts solely automated decisions with legal or similarly significant effects. Limited exceptions involve contractual necessity, authorization by law or explicit consent, subject to conditions and safeguards. A routine rubber stamp may leave the decision effectively automated. Other data protection duties still apply when this restriction does not.
 
-The policy establishes what should happen. A dated report with investigated exceptions shows that someone performed the check. Both are useful.
+Examine the actual effect of the decision and the role of human judgment.
 
-## 23. What is the NIST AI Risk Management Framework?
+- **Automation** — Does a person genuinely evaluate the evidence before the decision takes effect?
+- **Significance** — Does the outcome have legal or similarly significant effects on the person?
+- **Safeguards** — Check the legal conditions, exceptions and applicable rights to review and challenge.
 
-A gap in refusal rates deserves investigation. It does not, by itself, tell us whether the model is wrong or which factor caused the difference. Examine the data, the model and the bank’s decision rules separately.
+**Agent example — Automatically declining a job application differs from suggesting a meeting time.**
 
-**Discussion.** Where could the problem arise before the model runs?
+**Discussion.** Would a reviewer who approves every suggestion in two seconds establish meaningful review?
 
-An income form may expect a fixed monthly salary and treat an irregular but documented income as missing. The data pipeline can create the problem.
+That pattern raises doubts. Look for access to relevant evidence, adequate time, competence and authority to change the result.
 
-## 24. What makes AI trustworthy, and how do we check?
+## 17. What is an AI management system?
 
-The trustworthy AI characteristics describe qualities. The four functions organize work. A quality such as reliability needs an observable test. For instance, reviewers could compare model results with independently checked files across income types.
+ISO/IEC 42001 specifies requirements for an AI management system. The plan, do, check and act cycle is a way to explain continual improvement. Certification concerns a defined management system scope. It cannot guarantee every output is accurate or every legal duty is satisfied.
 
-**Discussion.** Is “our AI is fair” enough to assess a bank?
+An AI management system organizes how an organization sets policy and improves its AI practices.
 
-Ask which groups were compared, what was measured, what benchmark was used and what the team did when results differed.
+- **Plan** — Define scope, objectives, responsibilities and risks.
+- **Do** — Implement procedures, train staff and operate controls.
+- **Check** — Review performance, incidents and audit findings.
+- **Act** — Correct weaknesses and verify improvement.
 
-## 25. How could the bank test trustworthiness?
+**Agent example — Review agent permissions periodically and remove tools that are no longer needed.**
 
-Use these questions as a reference. Accuracy alone can hide uneven error rates. A reliable model can still cause harm if the bank has no way to pause a faulty process. Privacy and transparency can also create trade-offs when teams share information.
+**Discussion.** What evidence would show that an incident led to improvement?
 
-**Discussion.** How can the bank explain a decision without exposing other customers?
+A record of the cause, an assigned corrective action, a changed procedure and a follow-up test showing the failure is less likely to recur.
 
-Explain the individual’s relevant factors, use group-level statistics for comparisons and restrict access to identifiable records.
+## 18. What would an auditor look for?
 
-## 26. How the four NIST functions work together
+An auditor examines evidence against criteria. Reading a policy establishes what the organization intended. Sampling records and interviewing staff helps establish what happened. One successful example cannot establish consistent operation across all uses.
 
-Govern sets responsibility and decision authority throughout. Map follows the applicant’s journey and locates potential harm. Measure compares outcomes with an independent reference. Manage reduces exposure and tests the remedy. These activities can repeat in any order as evidence develops.
+| Question | Evidence | What to verify |
+|---|---|---|
+| Who is responsible? | Approved policy and role assignments. | Staff can identify who has authority to suspend a system. |
+| What risks were considered? | Assessment and treatment decisions. | Controls address actual uses and affected groups. |
+| Do safeguards operate? | A sample of review records and logs. | Required checks occurred before action was taken. |
+| Did the organization learn? | Corrective actions and follow-up tests. | The same issue is less likely to recur. |
 
-**Discussion.** If the error rate falls after a fix, is the work complete?
+**Agent example — Compare the tools an agent can actually access with its approved permissions.**
 
-Check performance on fresh applications and across affected groups. Assign someone to investigate if the problem returns.
+**Discussion.** What would you do if a policy required approval but the logs showed none?
 
-## 27. How the five instruments work together
+Investigate whether approvals occurred elsewhere, whether logging failed or whether staff bypassed review. The missing record warrants investigation before drawing a conclusion.
 
-Use one event to connect the instruments. An incorrect refusal raises a fairness concern under OECD principles. The EU AI Act directs attention to the system’s purpose and responsibilities. GDPR directs attention to the record and decision. ISO identifies the management process. NIST organizes investigation and response.
+## 19. How can teams manage AI risk?
 
-**Discussion.** Can the same evidence support more than one purpose?
+These functions organize work and can be revisited in any order as context changes. A new complaint can reveal a previously missed harm. The team then updates its understanding, measures frequency and decides what action is justified.
 
-Yes. A documented review can show that an assigned owner acted, provide material for monitoring and help investigate an individual complaint. Each obligation still needs to be checked separately.
+The US National Institute of Standards and Technology offers a voluntary AI Risk Management Framework.
 
-## 28. Case study — Who is being refused in error?
+- **Govern** — Set responsibilities, policies and acceptable risk limits.
+- **Map** — Identify the context, affected people and potential harms.
+- **Measure** — Evaluate risk using tests, observations and feedback.
+- **Manage** — Prioritize responses, act and check remaining risk.
 
-In this fictional sample, the share of reviewed refusals found to be wrong was 12% versus 4%, a gap of 8 percentage points. The denominator is reviewed refusals. These figures cannot tell us the overall rejection rate among all applicants or establish the cause of the gap.
+**Govern applies across the other functions. Teams revisit them as evidence changes.**
 
-**Discussion.** Should the bank conclude that LoanRank discriminated?
+**Discussion.** What is the difference between measuring risk and managing it?
 
-The gap warrants investigation. Check sample selection, how reviewers judged errors and how income was recorded. Route disputed cases to trained staff, correct verified errors and repeat the comparison on a fresh sample. The Head of Lending should document the decision with risk and compliance teams.
+Measuring estimates the problem. Managing involves choosing and implementing a response, such as limiting use until performance improves.
 
-## 29. What should you remember?
+## 20. What makes AI trustworthy?
 
-Return to BankAssist and LoanRank. A wrong due date requires accurate sources and a correction process. An unfair loan refusal adds questions about credit assessment, data quality and meaningful review. The bank needs owners and evidence for both services.
+The table groups NIST characteristics for discussion. Explainability and interpretability concern how a system works and how people make sense of its outputs. Properties may conflict. Detailed records can help accountability while increasing exposure of personal information.
 
-**Discussion.** What would you request before the bank expands LoanRank?
+| Quality | Question to investigate | Possible evidence |
+|---|---|---|
+| Validity and reliability | Does it perform the intended task consistently? | Representative test results across different conditions. |
+| Safety, security and resilience | Can it limit harm and recover from disruption? | Failure simulations and recovery tests. |
+| Accountability, transparency and explainability | Can people understand results and identify responsibility? | User explanations, decision records and assigned owners. |
+| Privacy and fairness | Does it protect data and address harmful bias? | Data reviews and error comparisons across affected groups. |
 
-A defensible answer identifies a specific risk, an owner, test results and a decision about unresolved concerns. Students should be able to explain why each item matters.
+**Agent example — Check whether the agent cites a valid source and respects access permissions.**
 
-## Official references
+**Discussion.** How might a team balance accountability and privacy?
+
+Record the decision, justification and minimum necessary identifiers. Restrict access, set retention limits and check that reviewers can reconstruct the event.
+
+## 21. What if automatic captions omit safety warnings?
+
+Average word accuracy may hide the loss of a single critical word such as “never.” Evaluate the preservation of safety instructions and include users who depend on captions. Review whether the response actually reduces missed warnings.
+
+| Function | Action | Evidence or decision |
+|---|---|---|
+| Govern | Assign a publication owner and require verification of warnings. | A written release rule and authority to pause publication. |
+| Map | Identify viewers who depend on captions and the harm from missing a warning. | Examples of omitted warnings in noisy recordings. |
+| Measure | Compare captions with verified transcripts across recording conditions. | A count of missing or altered warnings by condition. |
+| Manage | Require manual checks for affected recordings and retest after changes. | Documented corrections and a decision about resuming automation. |
+
+**Agent example — A publishing agent holds a video until a reviewer confirms the warning is present.**
+
+**Discussion.** If 99% of words are correct, what remains unknown?
+
+Which words were missed, how the meaning changed and who was affected. A high aggregate score can coexist with serious harm.
+
+## 22. Which source helps answer each question?
+
+An organization may consult several sources at once. Start by describing the activity, location, affected people, data and decision. Identify applicable obligations, then choose an appropriate way to organize and test safeguards. Module 9 explores management systems in greater depth.
+
+| Question | Source | Reason |
+|---|---|---|
+| What values should guide AI? | OECD AI Principles | Describe goals and public policy directions. |
+| Which laws may apply? | EU AI Act and GDPR | Address AI uses and personal data processing respectively. |
+| How do we organize ongoing oversight? | ISO/IEC 42001 | Specifies requirements for a management system. |
+| How do we investigate a concrete risk? | NIST AI RMF | Organizes risk identification, evaluation and response. |
+
+**Agent example — A single agent may raise questions about rights, lawful use, oversight and risk.**
+
+**Discussion.** What should you remember if the names are confusing?
+
+Ask what question you need to answer. Values, legal duties, organizational arrangements and risk analysis serve distinct purposes.
+
+## References
 
 - [OECD AI Principles](https://www.oecd.org/en/topics/sub-issues/ai-principles.html)
 
